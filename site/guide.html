@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find your Siege sens | Siege Sens Lab</title>
+<meta name="description" content="A plain-English guide to Rainbow Six Siege sensitivity: cm/360, eDPI, vertical sens and ADS.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0d1720);--panel:light-dark(#fff,#15232f);--line:light-dark(#d4dbe1,#26394a);--ink:light-dark(#0d1720,#eef3f7);--mute:light-dark(#53636f,#9fb1bf);--red:#e8352a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif}
+nav.site{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.site a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav.site .brand{font:700 24px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.site .links::-webkit-scrollbar{display:none}
+nav.site a:hover{color:var(--red)}
+@media(max-width:640px){nav.site{padding:12px 16px}nav.site .links{width:100%;gap:16px;padding-bottom:2px}nav.site .links a{font-size:15px}}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.1}h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px}h2{font-size:26px;margin:32px 0 8px}
+a{color:var(--red)}.mute{color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}.hint{font-weight:400;color:var(--mute);font-size:14px}
+input,select{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]{text-align:right}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.lab{font-size:14px;color:var(--mute)}
+.big{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}.big.r{color:var(--red)}.big small{font-size:18px;color:var(--mute);margin-left:4px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+code{overflow-wrap:anywhere;font-size:15px;background:var(--bg);padding:2px 6px;border-radius:4px}
+main.wide{max-width:1000px}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/">Calculator</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
+<main>
+<h1>How to find your perfect Siege sens</h1>
+<p>Most players set their sens once, copy a pro, and never think about it again. But the right sens depends on your mouse, your mousepad and how you aim. This guide explains what each setting actually does so you can make your own call.</p>
+<h2>Compare sens with cm/360, not the number</h2>
+<p>The number in your settings means nothing on its own. 10 sens at 400 DPI and 5 sens at 800 DPI feel identical. The best way to compare is <b>cm/360</b>: how far you move your mouse to spin all the way around. The <a href="/">calculator</a> works it out for you.</p>
+<p>Roughly: under 25 cm is fast, 25 to 40 cm is medium, and over 40 cm is slow. Siege rewards holding angles and precise head-level aim more than huge flicks, so most competitive players sit in the medium to slow range.</p>
+<h2>What eDPI means</h2>
+<p>eDPI is your DPI multiplied by your in-game sens. It's a quick way to compare two players' settings, but cm/360 is more useful because it tells you the physical distance.</p>
+<h2>Your mousepad matters</h2>
+<p>If a 180° turn takes more space than your mousepad has, you'll be lifting your mouse mid-fight. The calculator shows how much of your pad a 180° turn uses so you can tell if your sens fits your setup.</p>
+<h2>Vertical sensitivity</h2>
+<p>Siege lets you set vertical sens separately. 1:1 (the same as horizontal) is the easiest to build muscle memory with. Some players lower vertical slightly, around 80 to 90%, so pulling down against recoil takes more mouse movement and feels smoother. Go too low and aiming at stairs, hatches and vertical angles starts to feel sluggish.</p>
+<h2>How ADS works</h2>
+<p>Your ADS speed is your hipfire sens multiplied by your ADS value. That means if you change hipfire, your ADS changes too. Always lock in hipfire first, then tune ADS.</p>
+<p>Siege has two ADS modes. <b>Standard</b> uses one value for every zoom level. <b>Advanced</b> lets you set 1.0x, 2.5x, 3.5x and 8.0x separately. Siege's ADS system is designed so the same value feels consistent at every zoom, so start equal and only change the scopes that feel off.</p>
+<h2>Overflicking or underflicking?</h2>
+<p>The fastest way to tune is to watch your flicks. If you keep going past the target, your sens is too high. If you keep stopping short, it's too low. The <a href="/">sens finder</a> uses exactly this: you report what's happening, and it adjusts in smaller and smaller steps until it lands on your sweet spot.</p>
+<h2>Give it time</h2>
+<p>Any new sens feels weird for the first few sessions. Once you've found a sens that tests well, stick with it for at least a week before changing again. Consistency beats a "perfect" number you keep switching.</p>
+<h2>More tools</h2>
+<p><a href="/edpi.html">eDPI calculator</a>: get your eDPI and cm/360, and keep the same feel when you change DPI.<br>
+<a href="/fov.html">FOV converter</a>: see your Siege FOV in horizontal degrees and match the FOV from other games.<br>
+<a href="/pros.html">Pro settings</a>: compare your sens with pro players and find whose setup is closest to yours.<br>
+<a href="/share.html">Share code</a>: turn your whole setup into one code or link for your team.</p>
+</main>
+<footer><span>© 2026 Siege Sens Lab</span><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
+</body>
+</html>

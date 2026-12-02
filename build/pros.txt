@@ -1,0 +1,172 @@
+Shaiiko|EU|G2 Esports|6|400|12|12|0.02|1X=28;2.5X=28|84|4:3|N/A|May 27, 2026
+Adrian|NA|Wildcard|118|400|77|77|0.00223|1X=57;2.5X=97|90|3:2|Razer Viper V4 Pro|September 18, 2026
+Aidentax|NA|Spacestation Gaming|126|800|6|6|0.02|1X=36;2.5X=59|84|4:3|Logitech G Pro X Superlight 2|October 8, 2026
+Alem40|EU|G2 Esports|10|400|12|12|0.02|1X=31;2.5X=45|90|3:2|Logitech G Pro X Superlight|September 18, 2026
+Ambi|NA|Shopify Rebellion|122|800|12|12|0.02|1X=42;2.5X=42|84|4:3|Logitech G Pro X Superlight 2|October 20, 2026
+Angelzz|SA|IntZ|98|400|12|12|0.02|1X=38;2.5X=67|90|3:2|Pulsar eS FS-1 Medium|September 18, 2026
+Aokayu|APAC North|KINOTROPE|184|800|6|6|0.02|1X=40;2.5X=61|90|3:2|Logitech G Pro X2 Superstrike|June 4, 2026
+Ar7hr|SA|IntZ|97|400|7|7|0.02|1X=28;2.5X=51|90|4:3|Logitech G Pro X Superlight 2|October 20, 2026
+Asa|EU|Rebel Gaming|47|400|10|10|0.02|1X=28;2.5X=48|84|4:3|Logitech G Pro X2 Superstrike|September 18, 2026
+Ashn|NA|M80|111|400|9|9|0.02|1X=42;2.5X=78|90|4:3|Logitech G Pro X Superlight 2|October 17, 2026
+Ask|EU|Geekay Esports|31|400|12|12|0.02|1X=30;2.5X=50|90|4:3|Razer Viper V3 (Faker Edition)|September 18, 2026
+Asvel|APAC North|Be My Enemy|182|800|4|4|0.02|1X=59;2.5X=100|84|4:3|VSPO! GEAR gaming mouse|September 18, 2026
+Atom|NA|100 Thieves|135|400|95|95|0.002|1X=42;2.5X=62|87|4:3|N/A|May 12, 2026
+AZuKi|Asia|Daystar|154|1600|54|54|0.001|1X=35;2.5X=55|90|4:3|Razer Viper V3 Pro|October 21, 2026
+Bae94|NA|Shopify Rebellion|116|400|12|12|0.02|1X=24;2.5X=42|90|3:2|Razer Viper V3 Pro (Dragon Lore Edition)|October 20, 2026
+Baele|OCE|Barbie Boys|171|800|8|8|0.02|1X=17;2.5X=30|75|16:9|Logitech G Pro X2 Superstrike|September 18, 2026
+Bapn|OCE|Edward Gaming|159|800|6|6|0.02|1X=19;2.5X=43|84|4:3|Logitech G Pro X2 Superstrike|September 18, 2026
+Basseto|SA|Lucky 5|78|400|10|10|0.02|1X=28;2.5X=49|84|4:3|N/A|May 12, 2026
+Bbysharkk|NA|Wildcard|117|800|21|21|0.02|1X=38;2.5X=45|90|16:10|N/A|May 12, 2026
+Beeno|NA|For Fun|142|400|12|12|0.02|1X=22;2.5X=44|84|4:3|Razer Viper V3 Pro|September 20, 2026
+Beers|OCE|MAN LFO|167|800|8|8|0.02|1X=31;2.5X=48|90|4:3|Razer Viper V3 Pro|September 18, 2026
+Benjamaster2k|EU|G2 Esports|9|800|6|6|0.02|1X=58;2.5X=102|90|3:2|Zowie EC2-A|October 20, 2026
+Blaz|EU|Twisted Minds|21|400|9|9|0.02|1X=28;2.5X=48|90|4:3|Logitech G Pro X Superlight 2c|October 16, 2026
+Bokzera|SA|Furia|83|800|6|6|0.02|1X=35;2.5X=60|84|4:3|Logitech G Pro X Superlight 2|September 18, 2026
+Box|OCE|CHIEFS|162|800|5|5|0.02|1X=27;2.5X=36|90|3:2|Razer Viper V4 Pro|October 16, 2026
+Brendo|OCE|ENTERPRISE Esports|155|400|11|11|0.02|1X=28;2.5X=52|90|4:3|Zowie S2-DW|May 30, 2026
+Brid|EU|Team Falcons|14|400|6|6|0.02|1X=58;2.5X=102|90|4:3|Logitech G Pro X2 Superstrike|September 18, 2026
+Canadian|NA|Shopify Rebellion|5|400|12|12|0.02|1X=35;2.5X=60|90|4:3|N/A|May 12, 2026
+Carpe|China|Edward Gaming|199|400|7|7|0.02|1X=35;2.5X=58|90|16:10|Logitech G Pro X Superlight 2|October 28, 2026
+Centir|NA|Cloud9|202|800|6|6|0.02|1X=28;2.5X=51|87|4:3|Logitech G Pro X2 Superstrike|October 9, 2026
+Croqson|EU|Team Secret|41|800|52|52|0.002|1X=31;2.5X=51|90|3:2|Logitech G Pro X Superlight 2|June 9, 2026
+Ctzn|EU|Shifters|27|800|6|6|0.02|1X=31;2.5X=54|84|4:3|Logitech G Pro X Superlight 2|September 16, 2026
+Cyber|SA|FaZe Clan|4|800|7|7|0.02|1X=35;2.5X=59|90|16:9|N/A|October 20, 2026
+Daffodil|SA|LOS|66|400|12|12|0.02|1X=35;2.5X=59|90|4:3|N/A|May 12, 2026
+Dan|EU|Virtus.pro|16|1600|2|2|0.02|1X=35;2.5X=55|90|3:2|Attack Shark Yorick FP|October 19, 2026
+Dash|SA|LOS|67|400|12|12|0.02|1X=28;2.5X=50|90|3:2|N/A|May 12, 2026
+Deadsht|EU|Shifters|44|400|12|12|0.02|1X=33;2.5X=57|87|16:10|Razer DeathAdder V4 Pro|September 16, 2026
+Deapek|EU|Fnatic|43|800|5|5|0.02|1X=58;2.5X=102|90|16:10|Logitech G Pro X2 Superstrike|October 22, 2026
+Dfuzr|NA|M80|112|400|82|82|0.00223|1X=45;2.5X=80|90|16:9|Logitech G Pro X Superlight 2|October 24, 2026
+Dias|SA|Furia|79|400|10|10|0.02|1X=28;2.5X=51|87|3:2|Zowie EC2-DW|October 10, 2026
+Dodez|SA|LOS|60|400|10|10|0.02|1X=24;2.5X=45|90|4:3|Logitech G Pro X Superlight|September 16, 2026
+Doki|EU|G2 Esports|8|400|12|12|0.02|1X=28;2.5X=61|84|4:3|Logitech G Pro X Superlight 2 or Pulsar Xlite V3|October 8, 2026
+Dotz|SA|Fluxo W7M|61|400|7|7|0.02|1X=34;2.5X=58|90|4:3|Logitech G Pro X2 Superstrike|May 27, 2026
+Dream|NA|Spacestation Gaming|124|800|6|6|0.02|1X=24;2.5X=42|90|3:2|N/A|September 6, 2026
+Duo|APAC North|RRX|176|800|6|7|0.02|1X=27;2.5X=54|90|3:2|Logitech G Pro X Superlight 2|June 4, 2026
+Eddy|NA|Cloud9|195|400|12|12|0.02|1X=27;2.5X=43|84|4:3|N/A|June 15, 2026
+Elemzje|EU|Rebel Gaming|46|400|8|8|0.02|1X=35;2.5X=58|90|4:3|Logitech G Pro X2|October 20, 2026
+Erazer|OCE|Rival Esports|165|800|12|12|0.02|1X=45;2.5X=86|90|4:3|Logitech G Pro X2 Superstrike|June 2, 2026
+Eupor|EU|Geekay Esports|156|800|5|5|0.02|1X=35;2.5X=75|90|4:3|Razer Viper V3 Pro|September 16, 2026
+Ewzy|NA|Cloud9|194|400|10|10|0.02|1X=32;2.5X=55|84|4:3|N/A|June 15, 2026
+Felipox|SA|Team Liquid|71|400|10|10|0.02|1X=28;2.5X=45|90|3:2|N/A|May 12, 2026
+Feno|EU|Rebel Gaming|48|400|10|10|0.02|1X=32;2.5X=63|90|4:3|N/A|May 27, 2026
+Fenz|NA|Five Fears|131|800|6|6|0.02|1X=28;2.5X=54|87|16:10|N/A|May 12, 2026
+Flastry|SA|LOUD|84|400|9|9|0.02|1X=28;2.5X=48|90|4:3|Logitech G Pro X2 Superstrike|October 28, 2026
+Fntzy|SA|Fluxo W7M|77|400|9|9|0.02|1X=58;2.5X=75|90|4:3|Logitech G Pro X Superlight|October 20, 2026
+Forrest|NA|Five Fears|129|400|10|10|0.02|1X=40;2.5X=65|90|4:3|N/A|May 12, 2026
+Freq|EU|Shifters|23|800|5|5|0.02|1X=33;2.5X=58|90|4:3|Logitech G Pro X2 Superstrike|May 27, 2026
+Fultz|NA|DarkZero|108|400|10|10|0.02|1X=28;2.5X=60|90|4:3|Logitech G Pro X2 Superstrike|October 20, 2026
+Gabu|SA|LOUD|85|800|5|5|0.02|1X=35;2.5X=50|90|4:3|N/A|May 12, 2026
+Gaveni|NA|M80|109|800|4|4|0.02|1X=35;2.5X=61|84|4:3|N/A|May 12, 2026
+Gmz|NA|100 Thieves|136|800|54|54|0.002|1X=26;2.5X=46|87|4:3|N/A|October 27, 2026
+Goppi|APAC North|Be My Enemy|183|800|5|3|0.02|1X=38;2.5X=48|84|3:2|Logitech G Pro X Superlight|June 4, 2026
+Gruby|EU|Geekay Esports|150|800|12|12|0.02|1X=24;2.5X=42|90|3:2 or 4:3|Logitech G Pro X2 Superstrike / Superlight 2|November 20, 2026
+Gunnar|NA|M80|113|800|5|5|0.02|1X=35;2.5X=60|90|3:2|Logitech G Pro X Superlight 2|November 3, 2026
+Guto|BR|Black Dragons|192|800|5|5|0.02|1X=32;2.5X=58|90|3:2|N/A|June 15, 2026
+Handyy|SA|FaZe Clan|56|400|9|9|0.02|1X=26;2.5X=41|90|4:3|Razer Viper V4 Pro|September 16, 2026
+Hashom|EU|Twisted Minds|54|400|12|12|0.02|1X=35;2.5X=59|84|4:3|N/A|May 12, 2026
+Hatez|SA|Fluxo W7M|74|400|9|9|0.02|1X=30;2.5X=50|90|4:3|Logitech G Pro X Superlight 2|May 27, 2026
+Herdz|SA|Furia|80|400|12|12|0.02|1X=25;2.5X=50|90|4:3|N/A|May 12, 2026
+Hotandcold|NA|100 Thieves|110|800|6|6|0.02|1X=23;2.5X=49|84|16:10|N/A|June 9, 2026
+Hungry|EU|Team Secret|35|400|9|9|0.02|1X=37;2.5X=55|84|4:3|N/A|September 16, 2026
+J9O|NA|DarkZero|104|400|9|9|0.02|1X=51;2.5X=88|90|4:3|N/A|May 12, 2026
+Jigsaw|OCE|ENTERPRISE Esports|203|3200|1|1|0.02|1X=30;2.5X=47|90|5:4|N/A|October 28, 2026
+JiNm|APAC North|RRX|175|1600|2|2|0.02|1X=28;2.5X=45|90|5:4|Lamzu Atlantis Mini|June 4, 2026
+Jlad|EU|Twisted Minds|53|400|13|13|0.02|1X=31;2.5X=56|90|4:3|N/A|May 12, 2026
+Jume|EU|Team Falcons|15|800|35|35|0.002|1X=30;2.5X=55|87|3:2|Logitech G Pro X2 Superstrike|May 29, 2026
+Jv92|SA|Team Liquid|70|400|7|7|0.02|1X=30;2.5X=53|84|4:3|N/A|May 12, 2026
+Kanzen|NA|Wildcard|115|800|5|5|0.02|1X=32;2.5X=55|86|3:2|N/A|September 16, 2026
+Kason|NA|100 Thieves|190|800|6|6|0.02|1X=34;2.5X=42|84|3:2|N/A|June 9, 2026
+Kds|SA|FaZe Clan|57|400|9|9|0.02|1X=24;2.5X=40|90|4:3|N/A|May 12, 2026
+Kheyze|SA|Team Liquid|69|400|10|10|0.02|1X=30;2.5X=50|84|4:3|Finalmouse Frostlord|September 16, 2026
+Killerman|OCE|Rival Esports|164|400|9|9|0.02|1X=28;2.5X=50|90|3:2|Razer Viper V4 Pro|June 2, 2026
+KKin|OCE|Shaiikademy|168|800|6|6|0.002|1X=30;2.5X=52|84|4:3|Razer DeathAdder V4 Pro|June 2, 2026
+KoroMomo|APAC North|Be My Enemy|181|800|37|37|0.002|1X=58;2.5X=100|82|4:3|Lamzu Maya|June 4, 2026
+Kqrma|OCE|6Targets|172|1600|20|20|0.002|1X=58;2.5X=112|85|4:3|Logitech G Pro X2 Superstrike|June 2, 2026
+Kyno|NA|DarkZero|105|800|4|4|0.02|1X=35;2.5X=60|87|4:3|N/A|May 12, 2026
+Kyro|OCE|ENTERPRISE Esports|160|800|6|12|0.02|1X=25;2.5X=38|87|3:2|Logitech G Pro X2 Superstrike|June 2, 2026
+Lasmoo|EU|Team Heretics|24|800|17|17|0.02|1X=37;2.5X=62|90|4:3|N/A|September 16, 2026
+Leadjay|EU|Rebel Gaming|198|400|12|12|0.02|1X=24;2.5X=42|90|4:3|Logitech G Pro X Superlight 2|September 18, 2026
+Legacy|SA|Imperium of Man|96|400|10|10|0.02|1X=37;2.5X=57|84|4:3|Pulsar Xlite V3 Size 2|May 27, 2026
+Likefac|EU|Team Falcons|11|400|8|8|0.02|1X=27;2.5X=42|84|4:3|Razer DeathAdder V4|October 18, 2026
+Linkoo|EU|Rebel Gaming|50|800|11|11|0.02|1X=31;2.5X=53|84|4:3|Razer DeathAdder V4 Pro|May 27, 2026
+Live|SA|LOUD|86|400|9|9|0.02|1X=28;2.5X=45|90|4:3|N/A|May 12, 2026
+Lobin|SA|Fluxo W7M|62|400|12|12|0.02|1X=42;2.5X=56|90|4:3|Razer DeathAdder V3|May 27, 2026
+Loira|SA|Furia|81|400|9|9|0.02|1X=32;2.5X=58|90|16:10|N/A|May 12, 2026
+Lollo|EU|Team Heretics|40|400|12|12|0.02|1X=24;2.5X=43|90|4:3|N/A|May 12, 2026
+Lycolis|Asia|Sharper Esports|153|1600|2|2|0.02|1X=60;2.5X=90|90|4:3|WLmouse Beast X Mini|September 16, 2026
+Maia|SA|Team Liquid|73|400|10|10|0.02|1X=32;2.5X=52|90|16:10|Finalmouse (Large)|October 10, 2026
+Marimo|APAC North|Be My Enemy|180|400|17|17|0.01|1X=40;2.5X=70|87|4:3|Lamzu Atlantis|June 4, 2026
+Marteau|EU|Rebel Gaming|49|400|9|9|0.02|1X=30;2.5X=54|90|3:2|Logitech G Pro X Superlight 2|May 27, 2026
+Mcie|China|All Gamers|186|6400|4|4|0.002|1X=60;2.5X=105|85|3:2|Razer Viper V4 Pro|June 4, 2026
+MikeW|NA|For Fun|140|400|10|10|0.02|1X=38;2.5X=68|90|3:2|N/A|May 17, 2026
+Misa|APAC North|BNK FearX|177|400|12|12|0.02|1X=30;2.5X=45|87|4:3|Logitech G Pro X2 Superstrike|June 4, 2026
+Mitrix|SA|Imperium of Man|101|400|8|8|0.02|1X=31;2.5X=43|90|3:2|N/A|May 12, 2026
+Mo5quito|China|Edward Gaming|185|4000|1|1|0.02|1X=58;2.5X=100|90|3:2|Razer Viper V3 Pro / Pozy Mo5quito Edition|June 4, 2026
+Mowwwgli|EU|Twisted Minds|30|400|12|12|0.02|1X=23;2.5X=47|84|4:3|N/A|September 16, 2026
+Mr6otlaw|SA|Black Dragons|89|400|12|12|0.02|1X=24;2.5X=44|84|4:3|N/A|May 12, 2026
+Nade|SA|Team Liquid|72|400|10|10|0.02|1X=29;2.5X=48|90|4:3|Finalmouse ULX Sakura|October 24, 2026
+Nafe|EU|Shifters|26|400|66|66|0.002|1X=58;2.5X=102|90|4:3|N/A|June 9, 2026
+Nayqo|EU|Virtus.pro|17|400|12|12|0.02|1X=39;2.5X=63|84|4:3|N/A|May 12, 2026
+Njr|NA|DarkZero|107|1600|3|3|0.01|1X=72;2.5X=134|90|16:10|N/A|September 16, 2026
+Noa|EU|Team Secret|28|800|6|6|0.02|1X=35;2.5X=60|88|4:3|N/A|May 12, 2026
+Nuers|NA|DarkZero|106|400|9|9|0.02|1X=47;2.5X=75|90|4:3|N/A|May 12, 2026
+Nuxxga|SA|LOS|65|400|10|10|0.02|1X=30;2.5X=50|90|3:2|N/A|May 12, 2026
+Onjuly|China|One Coin|187|1600|3|3|0.02|1X=30;2.5X=54|90|4:3|Logitech G Pro X Superlight 2c|June 4, 2026
+Orion|OCE|6Targets|173|400|10|10|0.02|1X=42;2.5X=71|84|4:3|Logitech G Pro X Superlight 2|June 2, 2026
+P4sha|EU|Virtus.pro|19|800|35|35|0.002|1X=57;2.5X=100|90|3:2|N/A|September 16, 2026
+Packer|NA|For Fun|139|800|6|6|0.02|1X=58;2.5X=103|90|4:3|N/A|May 12, 2026
+Paluh|SA|Fluxo W7M|3|400|12|12|0.02|1X=24;2.5X=43|90|4:3|Logitech G Pro X Superlight 2|October 16, 2026
+Panbazou|NA|Cloud9|134|1600|29|29|0.001|1X=36;2.5X=62|90|4:3|Lamzu Inca|June 9, 2026
+Peeps|Asia|Sharper Esports|200|800|15|15|0.02|1X=42;2.5X=82|90|4:3|N/A|September 16, 2026
+Peres|SA|LOS|64|400|7|7|0.02|1X=58;2.5X=96|84|4:3|N/A|May 12, 2026
+Pino|SA|Lucky 5|75|800|5|5|0.02|1X=31;2.5X=54|84|4:3|Logitech G Pro X Superlight 2c|October 27, 2026
+Pluto|OCE|MAN LFO|166|1600|28|3|0.002|1X=32;2.5X=54|87|3:2|Logitech G Pro X2 Superstrike|June 2, 2026
+R4re|SA|Black Dragons|92|400|8|8|0.02|1X=28;2.5X=45|90|3:2|N/A|May 12, 2026
+Raidbullys|NA|Spacestation Gaming|127|800|6|6|0.02|1X=33;2.5X=57|90|4:3|N/A|June 4, 2026
+Rappz|SA|IntZ|95|400|7|7|0.02|1X=28;2.5X=48|84|4:3|N/A|May 12, 2026
+Reif|China|Edward Gaming|191|800|14|15|0.02|1X=22;2.5X=33|90|16:10|N/A|October 28, 2026
+Relaes|OCE|CHIEFS|161|400|10|10|0.02|1X=32;2.5X=54|90|3:2|Razer Viper V4 Pro / Zowie G-SR Rouge|October 16, 2026
+Resetz|SA|LOUD|88|400|8|8|0.02|1X=23;2.5X=41|90|3:2|N/A|May 12, 2026
+Rhqnz|OCE|Shaiikademy|169|800|6|7|0.02|1X=33;2.5X=65|84|4:3|Razer Viper V3 Pro|June 2, 2026
+Rival|NA|Five Fears|132|800|7|7|0.02|1X=41;2.5X=53|90|4:3|N/A|May 12, 2026
+Rivalgn|NA|Spacestation Gaming|123|400|6|6|0.02|1X=50;2.5X=58|90|4:3|N/A|May 12, 2026
+Robby|EU|Shifters|22|400|12|12|0.02|1X=26;2.5X=45|84|4:3|Pulsar OP1 Wireless|May 27, 2026
+Romeo|BR|Black Dragons|193|800|6|6|0.02|1X=36;2.5X=54|90|3:2|N/A|June 15, 2026
+Rorick|EU|Virtus.pro|20|400|60|60|0.002|1X=37;2.5X=61|90|4:3|N/A|September 16, 2026
+Sarks|EU|Geekay Esports|34|1600|53|53|0.001|1X=32;2.5X=57|90|3:2|Pulsar OP1 4K V2|June 4, 2026
+Savage|NA|M80|29|400|10|10|0.02|1X=28;2.5X=48|84|4:3|Razer DeathAdder V4 Pro|June 9, 2026
+Schont|OCE|Shaiikademy|170|800|57|57|0.02|1X=34;2.5X=65|85|3:2|Logitech G Pro X Superlight 2|June 2, 2026
+sdgundam|China|One Coin|149|400|12|12|0.02|1X=35;2.5X=55|87|4:3|Logitech G Pro X Superlight 2|May 27, 2026
+Sexycake|SA|Imperium of Man|102|800|4|4|0.02|1X=32;2.5X=32|90|5:4|N/A|June 2, 2026
+SikiNNGO|APAC North|Be My Enemy|179|800|40|40|0.00223|1X=40;2.5X=67|83|3:2|Zowie EC2-CW|June 4, 2026
+Sk1per|EU|Team Heretics|205|800|6|6|0.02|1X=37;2.5X=61|84|4:3|Logitech G Pro X2 Superstrike|December 2, 2026
+Skeptic|EU|Team Heretics|204|400|8|8|0.02|1X=40;2.5X=60|88|4:3|Logitech G Pro X Superlight 2|September 18, 2026
+Skyzs|EU|Virtus.pro|18|400|12|12|0.02|1X=28;2.5X=47|84|4:3|N/A|September 16, 2026
+Sm1ss|EU|Fnatic|196|1600|3|3|0.02|1X=25;2.5X=38|90|3:2|Razer DeathAdder V4 Pro|July 8, 2026
+Snakesaremeta|NA|Five Fears|130|400|11|11|0.02|1X=30;2.5X=51|87|4:3|N/A|June 15, 2026
+Solotov|EU|Team Falcons|13|400|12|12|0.02|1X=30;2.5X=46|84|4:3|Logitech G Pro X2 Superstrike|May 29, 2026
+Soulz|SA|FaZe Clan|58|400|9|9|0.02|1X=34;2.5X=47|90|4:3|Logitech G Pro X2 Superstrike|September 16, 2026
+Spiker|NA|Shopify Rebellion|114|800|6|6|0.02|1X=28;2.5X=49|90|16:10|N/A|May 12, 2026
+Spiritz|NA|100 Thieves|138|400|9|9|0.02|1X=34;2.5X=70|90|4:3|N/A|May 12, 2026
+Spoit|NA|Shopify Rebellion|121|1600|55|55|0.001|1X=35;2.5X=65|87|3:2|N/A|October 18, 2026
+Stemp|SA|LOUD|87|400|7|7|0.02|1X=30;2.5X=50|83|4:3|Logitech G Pro X Superlight 2|May 27, 2026
+Stk|SA|IntZ|94|400|8|8|0.02|1X=58;2.5X=102|84|4:3|N/A|May 12, 2026
+Stompn|EU|G2 Esports|7|800|6|6|0.02|1X=37;2.5X=61|90|4:3|N/A|May 12, 2026
+Surf|NA|Shopify Rebellion|119|400|11|11|0.02|1X=35;2.5X=50|90|4:3|N/A|September 16, 2026
+Swag|SA|Black Dragons|90|800|5|5|0.02|1X=42;2.5X=58|90|4:3|N/A|May 12, 2026
+Syrro|OCE|Rock LFO|174|800|5|5|0.02|1X=38;2.5X=69|90|4:3|Lamzu Maya X|June 2, 2026
+Tr1ixd|EU|Twisted Minds|55|400|11|11|0.02|1X=28;2.5X=39|90|4:3|Logitech G Pro X2 Superstrike|June 2, 2026
+Tuhan|OCE|ENTERPRISE Esports|158|400|11|11|0.02|1X=28;2.5X=52|90|4:3|Zowie S2-DW|June 2, 2026
+Tyrant|NA|Outlast|197|400|7|7|0.02|1X=36;2.5X=51|90|4:3|Razer Viper V3|September 8, 2026
+vDrillz|EU|Team Secret|157|1600|3|3|0.02|1X=35;2.5X=61|84|4:3|Logitech G Pro X Superlight 2|June 1, 2026
+Vitaking|SA|FaZe Clan|59|400|7|7|0.02|1X=28;2.5X=51|90|4:3|Razer Viper V3 Pro|May 27, 2026
+Volpz|SA|Furia|82|400|8|8|0.02|1X=28;2.5X=48|90|4:3|N/A|September 16, 2026
+Vulspur|NA|For Fun|141|400|9|9|0.02|1X=30;2.5X=54|90|4:3|N/A|May 12, 2026
+Wettables|OCE|Rival Esports|163|800|5|5|0.02|1X=30;2.5X=58|87|16:10|Logitech G Pro X2 Superstrike|June 2, 2026
+Wizard|EU|Fnatic|45|800|6|6|0.02|1X=34;2.5X=57|90|4:3|Logitech G Pro X2 Superstrike|August 12, 2026
+Wizard|SA|Lucky 5|76|400|7|7|0.02|1X=41;2.5X=63|84|4:3|Logitech G Pro X Superlight 2|September 16, 2026
+Woogiman|APAC North|BNK FearX|178|400|30|55|0.002|1X=53;2.5X=83|87|3:2|Razer DeathAdder V4|June 4, 2026
+Yoggah|NA|Geekay Esports|137|800|4|4|0.02|1X=42;2.5X=68|90|4:3|Razer Viper V2|June 9, 2026
+Yuzus|EU|Team Falcons|12|400|12|12|0.02|1X=30;2.5X=54|84|4:3|Logitech G Pro X2 Superstrike|July 8, 2026
+Zaaramy|EU|Team Heretics|39|800|7|7|0.02|1X=41;2.5X=75|90|3:2|Logitech G Pro X2 Superstrike / Superlight 2|July 8, 2026

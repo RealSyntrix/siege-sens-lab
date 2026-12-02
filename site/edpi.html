@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siege eDPI calculator | Siege Sens Lab</title>
+<meta name="description" content="Free Rainbow Six Siege eDPI calculator. Work out your eDPI and cm/360, compare with a friend, and keep the same feel when you change DPI.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0d1720);--panel:light-dark(#fff,#15232f);--line:light-dark(#d4dbe1,#26394a);--ink:light-dark(#0d1720,#eef3f7);--mute:light-dark(#53636f,#9fb1bf);--red:#e8352a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif}
+nav.site{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.site a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav.site .brand{font:700 24px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.site .links::-webkit-scrollbar{display:none}
+nav.site a:hover{color:var(--red)}
+@media(max-width:640px){nav.site{padding:12px 16px}nav.site .links{width:100%;gap:16px;padding-bottom:2px}nav.site .links a{font-size:15px}}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.1}h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px}h2{font-size:26px;margin:32px 0 8px}
+a{color:var(--red)}.mute{color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}.hint{font-weight:400;color:var(--mute);font-size:14px}
+input,select{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]{text-align:right}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.lab{font-size:14px;color:var(--mute)}
+.big{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}.big.r{color:var(--red)}.big small{font-size:18px;color:var(--mute);margin-left:4px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+code{overflow-wrap:anywhere;font-size:15px;background:var(--bg);padding:2px 6px;border-radius:4px}
+main.wide{max-width:1000px}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/">Calculator</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
+<main>
+<h1>Siege eDPI calculator</h1>
+<p>Enter your mouse DPI and in-game sensitivity to get your eDPI and cm/360. Use the second tool to keep the exact same feel when you switch DPI.</p>
+
+<div class="tool">
+  <div class="g3">
+    <div><label for="dpi">Mouse DPI</label><input type="number" id="dpi" value="800" min="50" step="50"></div>
+    <div><label for="sens">Horizontal sens</label><input type="number" id="sens" value="10" min="1" step="1"></div>
+    <div><label for="mult">Multiplier <span class="hint">· default 0.02</span></label><input type="number" id="mult" value="0.02" min="0.001" step="0.001"></div>
+  </div>
+  <div class="reads" style="margin-top:18px">
+    <div><div class="lab">eDPI</div><div class="big r" id="o-edpi">–</div></div>
+    <div><div class="lab">cm per 360°</div><div class="big" id="o-cm">–</div></div>
+    <div><div class="lab">Inches per 360°</div><div class="big" id="o-in">–</div></div>
+    <div><div class="lab">Speed</div><div class="big" id="o-band" style="font-size:32px">–</div></div>
+  </div>
+  <p class="lab" id="o-norm" style="margin-top:10px"></p>
+</div>
+
+<div class="tool">
+  <h2 style="margin-top:0">Changing DPI? Keep the same feel</h2>
+  <div class="g3">
+    <div><label for="newdpi">New DPI</label><input type="number" id="newdpi" value="1600" min="50" step="50"></div>
+  </div>
+  <div class="reads" style="margin-top:18px">
+    <div><div class="lab">New sens to set</div><div class="big r" id="o-new">–</div></div>
+    <div><div class="lab">cm/360 after rounding</div><div class="big" id="o-newcm">–</div></div>
+  </div>
+  <p class="lab" id="o-newnote"></p>
+</div>
+
+<div class="tool">
+  <h2 style="margin-top:0">Compare with a friend or a pro</h2>
+  <div class="g3">
+    <div><label for="dpi2">Their DPI</label><input type="number" id="dpi2" value="400" min="50" step="50"></div>
+    <div><label for="sens2">Their sens</label><input type="number" id="sens2" value="9" min="1" step="1"></div>
+    <div><label for="mult2">Their multiplier</label><input type="number" id="mult2" value="0.02" min="0.001" step="0.001"></div>
+  </div>
+  <p style="margin:16px 0 0;font-size:19px" id="o-cmp"></p>
+</div>
+
+<h2>What is eDPI?</h2>
+<p>eDPI (effective DPI) is your mouse DPI multiplied by your in-game sensitivity. It lets you compare two setups that use different DPI. 400 DPI at 12 sens and 800 DPI at 6 sens are both 4,800 eDPI, and they feel exactly the same in game.</p>
+<h2>Why cm/360 is better than eDPI</h2>
+<p>eDPI only works when both players use the same game and the same multiplier. cm/360 is the physical distance you move your mouse to turn all the way around, so it means the same thing for everyone. It also tells you whether your sens fits your mousepad. For a full breakdown, see the <a href="/guide.html">sens guide</a>.</p>
+<h2>What about the multiplier?</h2>
+<p>Siege has a hidden setting called MouseSensitivityMultiplierUnit in GameSettings.ini. The default is 0.02. Some pros lower it to 0.002 so they can use bigger sens numbers for finer control, for example 90 at 0.002 feels the same as 9 at 0.02. This calculator converts everything back to the default so you can compare fairly.</p>
+<h2>Which DPI should I use?</h2>
+<p>400 and 800 are the most common in Siege, and 1600 is growing. Higher DPI with a lower in-game sens gives slightly smoother tracking, but the difference is small. What matters most is your cm/360. When you switch DPI, use the tool above so your aim doesn't change.</p>
+<h2>Typical Siege ranges</h2>
+<div class="scroll"><table><thead><tr><th>cm/360</th><th>eDPI at 0.02</th><th>Feel</th></tr></thead><tbody>
+<tr><td>Under 25 cm</td><td>Over about 6,300</td><td>Fast, wrist aim, aggressive entry</td></tr>
+<tr><td>25 to 40 cm</td><td>About 4,000 to 6,300</td><td>Medium, where most competitive players sit</td></tr>
+<tr><td>Over 40 cm</td><td>Under about 4,000</td><td>Slow, arm aim, precise holds</td></tr>
+</tbody></table></div>
+</main>
+<footer><span>© 2026 Siege Sens Lab</span><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const K=0.28647889757;
+const cm360=(sens,dpi,unit=0.02)=>360/(sens*unit*K)/dpi*2.54;
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'–';
+const num=id=>parseFloat($(id).value);
+
+const band=c=>c<25?'Fast':c<=40?'Medium':'Slow';
+function go(){
+  const dpi=num('dpi'),s=num('sens'),m=num('mult')||0.02;
+  const eq=s*m/0.02, edpi=dpi*eq, c=cm360(s,dpi,m);
+  $('o-edpi').textContent=Number.isFinite(edpi)?Math.round(edpi).toLocaleString():'–';
+  $('o-cm').innerHTML=fmt(c)+'<small>cm</small>';
+  $('o-in').innerHTML=fmt(c/2.54)+'<small>in</small>';
+  $('o-band').textContent=Number.isFinite(c)?band(c):'–';
+  $('o-norm').textContent=Math.abs(m-0.02)>1e-9?`Same as ${fmt(eq,2)} sens at the default 0.02 multiplier.`:'';
+  const nd=num('newdpi'), exact=s*dpi/nd, r=Math.max(1,Math.round(exact));
+  $('o-new').textContent=Number.isFinite(exact)?r:'–';
+  $('o-newcm').innerHTML=fmt(cm360(r,nd,m))+'<small>cm</small>';
+  $('o-newnote').textContent=Number.isFinite(exact)&&Math.abs(exact-r)>0.05?`The exact match is ${fmt(exact,2)}, but Siege only takes whole numbers. Your feel changes by about ${fmt(Math.abs(r-exact)/exact*100,0)}%.`:'This is an exact match.';
+  const c2=cm360(num('sens2'),num('dpi2'),num('mult2')||0.02);
+  if(Number.isFinite(c)&&Number.isFinite(c2)){
+    const diff=(c2-c)/c*100;
+    const r=c2/c;
+    $('o-cmp').textContent=Math.abs(diff)<2?`You're basically identical: ${fmt(c)} cm vs ${fmt(c2)} cm per 360.`:
+      `They turn at ${fmt(c2)} cm/360 and you turn at ${fmt(c)} cm. Their sens is ${r>1?'slower':'faster'}: they move the mouse ${r>1?fmt(r,2)+'× as far as you':'only '+fmt(r*100,0)+'% as far as you'} for the same turn.`;
+  }
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',go));go();
+
+}
+</script>
+</body>
+</html>

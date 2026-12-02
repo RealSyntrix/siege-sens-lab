@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siege Sens Lab</title>
+<meta name="description" content="Free Rainbow Six Siege sensitivity calculator and sens finder. Get your cm/360, eDPI, vertical ratio and ADS values for every zoom level.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tactical, confident, plain-spoken like a range officer
+   IDEA: an operator's settings terminal on the shooting range
+   PICTURE: a mousepad strip showing how far one 180° turn drags your mouse, plus big live readouts
+   COLOUR and TYPE: deep gunmetal field, white text, breach-charge red accent; Barlow Condensed + Barlow
+   LAYOUT: tabs (Calculator / Sens finder), readout panel up top, inputs in one column below */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0d1720);--panel:light-dark(#ffffff,#15232f);--line:light-dark(#d4dbe1,#26394a);--ink:light-dark(#0d1720,#eef3f7);--mute:light-dark(#53636f,#9fb1bf);--red:#e8352a;--pad:light-dark(#1b2833,#05090d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05}
+h1{font-size:clamp(32px,5vw,48px);margin:0 0 6px;text-wrap:balance}
+h2{font-size:26px;margin:0 0 10px}
+.lede{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button,.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+@media(max-width:520px){.reads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.read .lab{font-size:14px;color:var(--mute)}
+.big{font-size:clamp(34px,6vw,52px);white-space:nowrap}
+.big small{font-size:18px;color:var(--mute);margin-left:4px}
+.hero .big{color:var(--red)}
+.padwrap{margin-top:6px}
+.pad{position:relative;height:74px;background:var(--pad);border-radius:8px;overflow:hidden}
+.swipe{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(232,53,42,.25),rgba(232,53,42,.75));border-right:3px solid var(--red);transition:width .35s ease}
+.mouse{position:absolute;top:50%;width:26px;height:40px;margin:-20px 0 0 -13px;border-radius:13px 13px 11px 11px;background:#eef3f7;box-shadow:0 3px 0 #9fb1bf;transition:left .35s ease}
+.padnote{font-size:14px;color:var(--mute);margin-top:8px}
+.over{color:var(--red);font-weight:600}
+label{display:block;font-weight:600;margin:14px 0 4px}
+label .hint{font-weight:400;color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center}
+input[type=number]{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.presets button{font:500 14px Barlow,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.presets button.on{border-color:var(--red);color:var(--red)}
+.tip{border-left:3px solid var(--red);padding:2px 0 2px 12px;margin:14px 0 0;color:var(--mute);font-size:15px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;white-space:nowrap}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.duel button{min-height:150px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:14px}
+.duel button:hover{border-color:var(--red)}
+.duel .big{display:block}
+.steps{display:flex;gap:4px;margin:10px 0}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.done{background:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.foot{font-size:13px;color:var(--mute);margin-top:22px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.swipe,.mouse{transition:none}}
+</style>
+</head>
+<body>
+<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
+<style>nav.site{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.site a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav.site .brand{font:700 24px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.site .links::-webkit-scrollbar{display:none}nav.site a:hover{color:var(--red)}
+@media(max-width:640px){nav.site{padding:12px 16px}nav.site .links{width:100%;gap:16px}nav.site .links a{font-size:15px}}</style>
+<main class="band">
+  <h1>Siege Sens Lab</h1>
+  <p class="lede">Dial in hipfire, vertical and ADS for Rainbow Six Siege, then use the sens finder to narrow down the sens that actually fits your aim. Enter your own DPI and in-game values below. Your settings are remembered on this device.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-calc" aria-selected="true">Calculator</button>
+    <button role="tab" id="t-find" aria-selected="false">Sens finder</button>
+  </div>
+
+  <!-- CALCULATOR -->
+  <section id="p-calc">
+    <div class="card">
+      <div class="reads">
+        <div class="read hero"><div class="lab">Hipfire 360°</div><div class="big" id="r-cm">–<small>cm</small></div></div>
+        <div class="read"><div class="lab">eDPI</div><div class="big" id="r-edpi">–</div></div>
+        <div class="read"><div class="lab">Vertical vs horizontal</div><div class="big" id="r-ads">–<small>%</small></div></div>
+      </div>
+      <div class="padwrap">
+        <div class="pad" aria-hidden="true"><div class="swipe" id="swipe"></div><div class="mouse" id="mouse"></div></div>
+        <div class="padnote" id="padnote"></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h2>Hipfire</h2>
+        <label for="dpi">Mouse DPI</label>
+        <div class="row"><input type="range" id="dpi-r" min="200" max="3200" step="50"><input type="number" id="dpi" min="100" max="32000" step="50"></div>
+        <div class="presets" data-for="dpi"><button>400</button><button>800</button><button>1600</button></div>
+
+        <label for="hori">Horizontal sens</label>
+        <div class="row"><input type="range" id="hori-r" min="1" max="40" step="1"><input type="number" id="hori" min="1" max="100" step="1"></div>
+
+        <label for="vert">Vertical sens <span class="hint">· <span id="vratio"></span></span></label>
+        <div class="row"><input type="range" id="vert-r" min="1" max="40" step="1"><input type="number" id="vert" min="1" max="100" step="1"></div>
+        <div class="presets" id="vpresets"><button data-v="1">1:1</button><button data-v="0.9">90%</button><button data-v="0.8">80%</button><button data-v="0.7">70%</button></div>
+        <p class="tip" id="vtip"></p>
+
+        <label for="pad">Mousepad width <span class="hint">· cm</span></label>
+        <div class="row"><input type="range" id="pad-r" min="20" max="120" step="1"><input type="number" id="pad" min="10" max="200" step="1"></div>
+        <div class="presets" data-for="pad"><button data-p="32">Small 32</button><button data-p="45">Large 45</button><button data-p="90">XL desk mat 90</button></div>
+
+        <details><summary>Advanced: GameSettings.ini multiplier</summary>
+          <label for="unit">MouseSensitivityMultiplierUnit <span class="hint">· leave at 0.02 unless you changed the file</span></label>
+          <input type="number" id="unit" min="0.001" max="1" step="0.001">
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>Aim down sights</h2>
+        <label for="base">Standard ADS Sensitivity <span class="hint">· in game: Mouse ADS Sensitivity → Standard. One value for every zoom (default 50)</span></label>
+        <div class="row"><input type="range" id="base-r" min="1" max="200" step="1"><input type="number" id="base" min="1" max="200" step="1"></div>
+        <div class="presets" id="fpresets"><button data-b="40">Slower 40</button><button data-b="50">Default 50</button><button data-b="60">Faster 60</button></div>
+
+        <table style="margin-top:16px"><thead><tr><th>Advanced mode</th><th style="text-align:right">Value</th></tr></thead><tbody id="scopes"></tbody></table>
+        <div class="actions"><button class="btn" id="sreset">Reset all to Standard value</button></div>
+        <p class="tip">Want different speeds per scope? Switch Mouse ADS Sensitivity to <b>Advanced</b> in game and set each magnification from this table. Siege's ADS system is built so the same value feels consistent at every zoom, so start equal and only tweak the scopes that feel off in a T-Hunt.</p>
+
+        <table style="margin-top:12px"><tbody>
+          <tr><td>Vertical ratio</td><td class="n" id="o-vr">–</td></tr>
+          <tr><td>Vertical 180° (floor to ceiling)</td><td class="n" id="o-v180">–</td></tr>
+        </tbody></table>
+        <div class="actions"><button class="btn primary" id="copy">Copy my settings</button><span id="copied" class="hint" aria-live="polite"></span></div>
+      </div>
+    </div>
+
+    <details class="card" style="margin-top:20px"><summary>What the numbers mean</summary>
+      <table class="stack"><thead><tr><th>Hipfire 360°</th><th>Style</th><th>Who it suits</th></tr></thead><tbody>
+        <tr><td>Under 25 cm</td><td>Fast</td><td>Wrist aimers, small pads, aggressive entry</td></tr>
+        <tr><td>25–40 cm</td><td>Medium</td><td>Where most Siege pros sit. Good balance of flicks and holds</td></tr>
+        <tr><td>Over 40 cm</td><td>Slow</td><td>Big arm aimers who prioritise micro-adjusting and holding angles</td></tr>
+      </tbody></table>
+      <p class="tip">Siege rewards precise holds and head-level crosshair placement more than huge flicks, which is why most players land on the slower side compared to other shooters.</p>
+    </details>
+  </section>
+
+  <!-- SENS FINDER -->
+  <section id="p-find" hidden>
+    <div class="card">
+      <h2>Sens finder</h2>
+      <p class="lede" style="margin-bottom:8px">Your ADS speed is your hipfire sens times your ADS value, so changing hipfire also changes how ADS feels. That's why this goes in order: lock in hipfire first, then tune ADS on top of it. Each round, play a few minutes of T-Hunt and say how your flicks feel. The steps get smaller until you land on your sweet spot.</p>
+      <div id="f-start">
+        <label for="fstart">Current horizontal sens</label>
+        <div class="row"><input type="range" id="fstart-r" min="1" max="40" step="1"><input type="number" id="fstart" min="1" max="100" step="1"></div>
+        <label>ADS mode in game</label>
+        <div class="presets" id="fmode"><button data-m="std" class="on">Standard (one value)</button><button data-m="adv">Advanced (per zoom)</button></div>
+        <label>What to tune</label>
+        <div class="presets" id="fwhat"><button data-w="both" class="on">Hipfire, then ADS</button><button data-w="hip">Hipfire only</button><button data-w="ads">ADS only</button></div>
+        <p class="tip">Your starting ADS values come from the Calculator tab, so set them there first if you want to start from your current ones.</p>
+        <div class="actions"><button class="btn primary" id="fgo">Start finding</button></div>
+      </div>
+      <div id="f-run" hidden>
+        <div class="presets" id="fstages" aria-label="Stages"></div>
+        <div class="steps" id="fsteps"></div>
+        <div class="lab" id="fround"></div>
+        <div class="card" style="text-align:center;margin:12px 0"><span class="lab" id="fwhatset"></span><span class="big" id="fcur" style="display:block;color:var(--red)">–</span><span class="lab" id="fcur-c"></span></div>
+        <p class="lab" style="margin:0" id="fhow"></p>
+        <div class="duel">
+          <button id="fover"><span class="big" style="font-size:28px">Overflicking</span><span class="lab">Going past the target, so lower it</span></button>
+          <button id="funder"><span class="big" style="font-size:28px">Underflicking</span><span class="lab">Stopping short, so raise it</span></button>
+        </div>
+        <div class="actions"><button class="btn primary" id="fright">Feels right, lock it in</button><button class="btn" id="fundo">Undo</button><button class="btn" id="fskip">Skip this one</button><button class="btn" id="freset">Start over</button></div>
+      </div>
+      <div id="f-done" hidden>
+        <h2>Your settings</h2>
+        <table><tbody id="fsum"></tbody></table>
+        <div class="actions"><button class="btn primary" id="fapply">Use these in the calculator</button><button class="btn" id="fundo2">Undo</button><button class="btn" id="freset2">Start over</button></div>
+        <p class="tip">Siege's sliders only go in whole numbers. If hipfire lands between two numbers, nudge your DPI a little instead, for example 800 to 850.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Hipfire math: degrees per mouse count = sens × multiplier × 0.2865 (0.00573 per sens at the default 0.02). ADS values are starting points, not exact matches. Always confirm in game.</p>
+</main>
+<footer class="sitefoot" style="border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap"><span>© 2026 Siege Sens Lab</span><a style="color:var(--mute)" href="/about.html">About</a><a style="color:var(--mute)" href="/guide.html">Sens guide</a><a style="color:var(--mute)" href="/edpi.html">eDPI calculator</a><a style="color:var(--mute)" href="/fov.html">FOV converter</a><a style="color:var(--mute)" href="/pros.html">Pro settings</a><a style="color:var(--mute)" href="/share.html">Share code</a><a style="color:var(--mute)" href="/contact.html">Contact</a><a style="color:var(--mute)" href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft.</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const K=0.28647889757; // deg per count per (sens×unit)
+const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{}};
+// zoom levels currently in Siege's ADS menu
+const SCOPES=['1.0x','2.5x','3.5x','8.0x'];const SNAME=z=>z+' Magnification';
+const clampA=v=>Math.max(1,Math.min(200,Math.round(v)));
+const allScopes=()=>SCOPES.map(z=>[z,S.sc[z]??S.base]);
+try{Object.assign(S,JSON.parse(localStorage.getItem('sensLab')||'{}'))}catch(e){}
+// load a settings share code from ?c=
+try{const c=new URLSearchParams(location.search).get('c');if(c){const p=c.split('-');if(p[0]==='SSL1'&&p.length>=8){const [dpi,hh,vv,mm]=p.slice(1,5).map(Number);const mode=p[7][0],ads=p[7].slice(1).split('_').map(Number);
+  if([dpi,hh,vv,mm].every(Number.isFinite)){Object.assign(S,{dpi,hori:hh,vert:vv,unit:mm});
+  if(mode==='S'&&Number.isFinite(ads[0])){S.base=ads[0];S.sc={}}
+  else if(mode==='A'&&ads.length>=1&&Number.isFinite(ads[0])){S.base=ads[0];S.sc={};['1.0x','2.5x','3.5x','8.0x'].forEach((z,i)=>{if(Number.isFinite(ads[i]))S.sc[z]=ads[i]})}}}}}catch(e){}
+const save=()=>{try{localStorage.setItem('sensLab',JSON.stringify(S))}catch(e){}};
+const cm360=(sens,dpi,unit)=>360/(sens*unit*K)/dpi*2.54;
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'–';
+
+function pair(key){
+  const n=$(key),r=$(key+'-r');
+  n.value=S[key]; if(r) r.value=S[key];
+  const set=v=>{v=parseFloat(v);if(!Number.isFinite(v)||v<=0)return;S[key]=v;n.value=v;if(r)r.value=v;render()};
+  n.addEventListener('input',()=>set(n.value));
+  if(r) r.addEventListener('input',()=>set(r.value));
+  return set;
+}
+const setDpi=pair('dpi'),setHori=pair('hori'),setVert=pair('vert'),setBase=pair('base'),setPad=pair('pad');
+document.querySelectorAll('[data-for=pad] button').forEach(b=>b.onclick=()=>setPad(b.dataset.p));
+$('unit').value=S.unit;$('unit').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){S.unit=v;render()}});
+
+document.querySelectorAll('[data-for=dpi] button').forEach(b=>b.onclick=()=>setDpi(b.textContent));
+document.querySelectorAll('#vpresets button').forEach(b=>b.onclick=()=>setVert(Math.max(1,Math.round(S.hori*b.dataset.v))));
+document.querySelectorAll('#fpresets button').forEach(b=>b.onclick=()=>{S.sc={};setBase(b.dataset.b)});
+$('sreset').onclick=()=>{S.sc={};render()};
+$('base').addEventListener('input',()=>{S.sc={};render()});$('base-r').addEventListener('input',()=>{S.sc={};render()});
+
+function render(){
+  const hc=cm360(S.hori,S.dpi,S.unit), vr=S.vert/S.hori;
+  $('r-cm').innerHTML=fmt(hc)+'<small>cm</small>';
+  $('r-edpi').textContent=Math.round(S.dpi*S.hori);
+  const sc=allScopes();
+  $('r-ads').innerHTML=Math.round(vr*100)+'<small>%</small>';
+  $('vratio').textContent=Math.round(vr*100)+'% of horizontal';
+  const tb=$('scopes');
+  if(document.activeElement?.closest?.('#scopes')){}else tb.innerHTML=sc.map(([z,v])=>`<tr><td>${SNAME(z)}</td><td class="n"><input type="number" min="1" max="200" step="1" data-z="${z}" value="${v}" aria-label="${z} ADS value" style="width:96px"></td></tr>`).join('');
+  $('o-vr').textContent=fmt(vr,2)+' : 1';
+  $('o-v180').textContent=fmt(cm360(S.vert,S.dpi,S.unit)/2)+' cm';
+  $('vtip').textContent= vr>=0.98
+    ? 'Default 1:1. Up and down feels the same as left and right. Easiest to build muscle memory with.'
+    : vr>=0.85
+    ? 'Slightly lower vertical. You drag the mouse a bit further to pull down, which can make recoil control smoother.'
+    : 'Low vertical. Recoil is easier to pull down, but aiming at stairs, hatches and vertical angles will feel sluggish.';
+  // pad picture: a 180° turn
+  const half=hc/2, pct=Math.min(100,half/S.pad*100);
+  $('swipe').style.width=pct+'%';
+  $('mouse').style.left=`calc(${pct}% - ${pct>=100?14:0}px)`;
+  $('padnote').innerHTML= half>S.pad
+    ? `A 180° turn takes <span class="over">${fmt(half)} cm</span>, more than a ${S.pad} cm wide pad. You'll be lifting your mouse to turn around.`
+    : `A 180° turn takes ${fmt(half)} cm, about ${Math.round(pct)}% of a ${S.pad} cm wide pad.`;
+  save();
+}
+
+$('copy').onclick=async()=>{
+  const ads=allScopes().map(([z,v])=>`${z} ${v}`).join(', ');
+  const t=`Siege settings: ${S.dpi} DPI | Horizontal ${S.hori} | Vertical ${S.vert} | ADS ${ads} | eDPI ${Math.round(S.dpi*S.hori)} | ${fmt(cm360(S.hori,S.dpi,S.unit))} cm/360`;
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('copied').textContent=t}
+};
+
+// tabs
+const tabs=[['t-calc','p-calc'],['t-find','p-find']];
+tabs.forEach(([t,p])=>$(t).onclick=()=>tabs.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',t2===t);$(p2).hidden=p2!==p}));
+
+// sens finder: staged (hipfire, then ADS), overflick lowers, underflick raises, steps shrink
+const ROUNDS=8;let F=null,fMode='std',fWhat='both';
+const fs=$('fstart'),fr=$('fstart-r');fs.value=fr.value=S.hori;
+fs.oninput=()=>fr.value=fs.value;fr.oninput=()=>fs.value=fr.value;
+const pick=(id,cb)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));cb(b)});
+pick('fmode',b=>fMode=b.dataset.m);pick('fwhat',b=>fWhat=b.dataset.w);
+function mkStage(key,label,start,min,max,how){start=Math.max(min,Math.min(max,Math.round(start)));return{key,label,how,min,max,lo:Math.max(min,start*0.5),hi:Math.min(max,start*1.5),cur:start,hist:[],done:false}}
+function fstart(){
+  const hip=Math.max(1,Math.round(parseFloat(fs.value)||S.hori));const st=[];
+  if(fWhat!=='ads')st.push(mkStage('hip','Hipfire',hip,1,100,'Flick between targets from the hip, without aiming down sights.'));
+  if(fWhat!=='hip'){
+    if(fMode==='std')st.push(mkStage('std','ADS (Standard)',S.base,1,200,'Aim down sights with a 1.0x sight (red dot, holo or reflex) and flick between heads.'));
+    else SCOPES.forEach(z=>st.push(mkStage(z,'ADS '+z,S.sc[z]??S.base,1,200,`Aim down sights with a ${z} sight and flick between heads.`)));
+  }
+  F={st,i:0,hip};fshow()
+}
+const cur=()=>F.st[F.i];
+function fmove(dir){
+  const g=cur();g.hist.push({lo:g.lo,hi:g.hi,cur:g.cur});
+  if(dir<0){g.hi=g.cur;let n=Math.round((g.lo+g.cur)/2);if(n>=g.cur)n=g.cur-1;g.cur=Math.max(g.min,n)}
+  else{g.lo=g.cur;let n=Math.round((g.cur+g.hi)/2);if(n<=g.cur)n=g.cur+1;g.cur=Math.min(g.max,n)}
+  if(g.hi-g.lo<=1||g.hist.length>=ROUNDS)fnext();else fshow()
+}
+function fnext(){cur().done=true;if(F.st.every(x=>x.done))return fshow();F.i=F.st.findIndex(x=>!x.done);fshow()}
+function fshow(){
+  $('f-start').hidden=true;
+  if(F.st.every(x=>x.done)){$('f-run').hidden=true;$('f-done').hidden=false;
+    $('fsum').innerHTML=F.st.map(g=>`<tr><td>${g.label}</td><td class="n"><b>${g.skipped?'skipped':g.cur}</b></td></tr>`).join('')+
+      (F.st[0].key==='hip'&&!F.st[0].skipped?`<tr><td>Hipfire 360°</td><td class="n">${fmt(cm360(F.st[0].cur,S.dpi,S.unit))} cm</td></tr>`:'');return}
+  $('f-done').hidden=true;$('f-run').hidden=false;
+  const g=cur(),r=g.hist.length;
+  $('fstages').innerHTML=F.st.map((x,j)=>`<button class="${j===F.i?'on':''}" tabindex="-1">${x.done?'✓ ':''}${x.label}</button>`).join('');
+  $('fwhatset').textContent=`Set in game: ${g.key==='hip'?'horizontal sens':g.key==='std'?'Standard ADS Sensitivity':g.key+' Magnification'}`;
+  $('fcur').textContent=g.cur;
+  const hipNow=F.st[0].key==='hip'?F.st[0].cur:F.hip;
+  $('fcur-c').textContent=g.key==='hip'?fmt(cm360(g.cur,S.dpi,S.unit))+' cm/360 at '+S.dpi+' DPI':`Keep hipfire locked at ${hipNow}`;
+  $('fhow').textContent=g.how+' How are your flicks?';
+  $('fround').textContent=`${g.label}: round ${r+1} of up to ${ROUNDS}`;
+  $('fsteps').innerHTML=Array.from({length:ROUNDS},(_,i)=>`<i class="${i<r?'done':''}"></i>`).join('');
+  $('fundo').disabled=r===0&&F.i===0;
+}
+function fundo(){
+  if(!F)return;
+  if(F.st.every(x=>x.done)){const g=F.st[F.st.length-1];g.done=false;g.skipped=false;F.i=F.st.length-1;if(g.hist.length)Object.assign(g,g.hist.pop());return fshow()}
+  const g=cur();
+  if(g.hist.length){Object.assign(g,g.hist.pop());return fshow()}
+  if(F.i>0){F.i--;const p=cur();p.done=false;p.skipped=false;if(p.hist.length)Object.assign(p,p.hist.pop());fshow()}
+}
+const freset=()=>{F=null;$('f-run').hidden=$('f-done').hidden=true;$('f-start').hidden=false};
+$('fgo').onclick=fstart;$('fover').onclick=()=>fmove(-1);$('funder').onclick=()=>fmove(1);
+$('fright').onclick=fnext;$('fskip').onclick=()=>{cur().skipped=true;fnext()};
+$('fundo').onclick=fundo;$('fundo2').onclick=fundo;$('freset').onclick=freset;$('freset2').onclick=freset;
+$('fapply').onclick=()=>{
+  for(const g of F.st){if(g.skipped)continue;
+    if(g.key==='hip'){const ratio=S.vert/S.hori;setHori(g.cur);setVert(Math.max(1,Math.round(g.cur*ratio)))}
+    else if(g.key==='std'){S.sc={};setBase(g.cur)}
+    else{S.sc[g.key]=g.cur}}
+  render();$('t-calc').click()};
+
+$('scopes').addEventListener('input',e=>{const z=e.target.dataset.z;const v=parseFloat(e.target.value);if(z&&v>0){S.sc[z]=clampA(v);render()}});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siege settings share code | Siege Sens Lab</title>
+<meta name="description" content="Turn your Rainbow Six Siege sensitivity, ADS, FOV and aspect ratio into one short code or link you can share with teammates, or load someone else's.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0d1720);--panel:light-dark(#fff,#15232f);--line:light-dark(#d4dbe1,#26394a);--ink:light-dark(#0d1720,#eef3f7);--mute:light-dark(#53636f,#9fb1bf);--red:#e8352a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif}
+nav.site{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.site a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav.site .brand{font:700 24px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.site .links::-webkit-scrollbar{display:none}
+nav.site a:hover{color:var(--red)}
+@media(max-width:640px){nav.site{padding:12px 16px}nav.site .links{width:100%;gap:16px;padding-bottom:2px}nav.site .links a{font-size:15px}}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.1}h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px}h2{font-size:26px;margin:32px 0 8px}
+a{color:var(--red)}.mute{color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}.hint{font-weight:400;color:var(--mute);font-size:14px}
+input,select{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]{text-align:right}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.lab{font-size:14px;color:var(--mute)}
+.big{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}.big.r{color:var(--red)}.big small{font-size:18px;color:var(--mute);margin-left:4px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+code{overflow-wrap:anywhere;font-size:15px;background:var(--bg);padding:2px 6px;border-radius:4px}
+main.wide{max-width:1000px}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/">Calculator</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
+<main>
+<h1>Siege settings share code</h1>
+<p>Siege doesn't have built-in share codes, so here's one. Turn your whole aim setup into a single code or link, drop it in Discord, and your teammates can load it into the calculator in one tap.</p>
+
+<div class="tool" id="maker">
+  <h2 style="margin-top:0">Make your code</h2>
+  <div class="g3">
+    <div><label for="dpi">DPI</label><input type="number" id="dpi" value="800" min="50" step="50"></div>
+    <div><label for="h">Horizontal sens</label><input type="number" id="h" value="10" min="1"></div>
+    <div><label for="v">Vertical sens</label><input type="number" id="v" value="10" min="1"></div>
+    <div><label for="m">Multiplier</label><input type="number" id="m" value="0.02" min="0.001" step="0.001"></div>
+    <div><label for="fov">FOV</label><input type="number" id="fov" value="90" min="60" max="90"></div>
+    <div><label for="ar">Aspect ratio</label><select id="ar"><option>16:9</option><option>16:10</option><option>4:3</option><option>5:4</option><option>21:9</option></select></div>
+  </div>
+  <label for="mode">ADS mode</label>
+  <select id="mode" style="max-width:280px"><option value="S">Standard (one value)</option><option value="A">Advanced (per zoom)</option></select>
+  <div class="g3" id="adsStd"><div><label for="ads">Standard ADS</label><input type="number" id="ads" value="50" min="1" max="200"></div></div>
+  <div class="g3" id="adsAdv" hidden>
+    <div><label for="a1">1.0x</label><input type="number" id="a1" value="50" min="1" max="200"></div>
+    <div><label for="a25">2.5x</label><input type="number" id="a25" value="50" min="1" max="200"></div>
+    <div><label for="a35">3.5x</label><input type="number" id="a35" value="50" min="1" max="200"></div>
+    <div><label for="a8">8.0x</label><input type="number" id="a8" value="50" min="1" max="200"></div>
+  </div>
+  <label for="name">Name or tag <span class="hint">· optional</span></label><input type="text" id="name" maxlength="24" placeholder="e.g. your IGN">
+  <div class="box" style="margin-top:18px">
+    <div class="lab">Your code</div>
+    <p style="margin:4px 0 0"><code id="code">–</code></p>
+    <div class="actions"><button class="btn p" id="copyCode">Copy code</button><button class="btn" id="copyLink">Copy link</button><button class="btn" id="copyText">Copy for Discord</button><span class="lab" id="msg" aria-live="polite"></span></div>
+  </div>
+</div>
+
+<div class="tool">
+  <h2 style="margin-top:0">Load a code</h2>
+  <label for="paste">Paste a code</label><input type="text" id="paste" placeholder="SSL1-…">
+  <div id="view" style="margin-top:14px"></div>
+</div>
+
+<h2>How share codes work</h2>
+<p>The code stores your DPI, sensitivity, multiplier, FOV, aspect ratio and ADS values in one short line. Nothing is uploaded or saved on a server, so the code itself is the whole setup. Anyone who opens your link sees your settings and can load them into the <a href="/">calculator</a> to compare cm/360 with their own.</p>
+<h2>Does Siege have crosshair codes?</h2>
+<p>Not like Valorant or CS2. Siege only lets you change the crosshair color and opacity in the settings, so there's nothing to export. A settings code is the closest thing, and it covers the part that matters most for aim: your sens.</p>
+<h2>Good ways to use it</h2>
+<p>Pin your team's codes in your Discord so new players can see what everyone runs. Post yours when someone asks "what's your sens?" instead of typing out eight numbers. Or save your own code somewhere safe so you can get your setup back after a reinstall.</p>
+</main>
+<footer><span>© 2026 Siege Sens Lab</span><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const K=0.28647889757;
+const cm360=(sens,dpi,unit=0.02)=>360/(sens*unit*K)/dpi*2.54;
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'–';
+const num=id=>parseFloat($(id).value);
+
+const F=['dpi','h','v','m','fov'];
+const enc=s=>s.replace(/[^A-Za-z0-9_]/g,'');
+function build(){
+  const mode=$('mode').value;
+  const ads=mode==='S'?[num('ads')]:['a1','a25','a35','a8'].map(num);
+  const ar=$('ar').value.replace(':','x');
+  const parts=['SSL1',...F.map(k=>String(+$(k).value)),ar,mode+ads.map(x=>Math.round(x)).join('_')];
+  const nm=enc($('name').value);if(nm)parts.push(nm);
+  return parts.join('-');
+}
+function parse(c){
+  const p=String(c).trim().split('-');if(p[0]!=='SSL1'||p.length<8)return null;
+  const [dpi,h,v,m,fov]=p.slice(1,6).map(Number);const ar=p[6].replace('x',':');
+  const mode=p[7][0],ads=p[7].slice(1).split('_').map(Number);
+  if([dpi,h,v,m,fov].some(x=>!Number.isFinite(x))||!/^[SA]$/.test(mode)||ads.some(x=>!Number.isFinite(x)))return null;
+  return{dpi,h,v,m,fov,ar,mode,ads,name:p[8]||''};
+}
+function show(){
+  const c=build();$('code').textContent=c;
+  $('adsStd').hidden=$('mode').value!=='S';$('adsAdv').hidden=$('mode').value!=='A';
+}
+function view(c){
+  const s=parse(c),el=$('view');
+  if(!c){el.textContent='';return}
+  if(!s){el.innerHTML='<p class="mute">That code doesn\'t look right. Codes start with SSL1-.</p>';return}
+  const scopes=s.mode==='S'?[['Standard ADS',s.ads[0]]]:['1.0x','2.5x','3.5x','8.0x'].slice(0,s.ads.length).map((z,i)=>['ADS '+z,s.ads[i]]);
+  const rows=[['DPI',s.dpi],['Sens H/V',s.h+'/'+s.v],['Multiplier',s.m],['eDPI',Math.round(s.dpi*s.h*s.m/0.02).toLocaleString()],['cm/360',fmt(cm360(s.h,s.dpi,s.m))+' cm'],['FOV',s.fov],['Aspect ratio',s.ar],...scopes];
+  el.innerHTML=(s.name?`<h3 style="margin:0 0 6px"></h3>`:'')+'<table><tbody>'+rows.map(r=>`<tr><td></td><td class="n"></td></tr>`).join('')+'</tbody></table><div class="actions"><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" id="loadLink">Load into calculator</a></div>';
+  if(s.name)el.querySelector('h3').textContent=s.name+"'s settings";
+  el.querySelectorAll('tbody tr').forEach((tr,i)=>{tr.cells[0].textContent=rows[i][0];tr.cells[1].textContent=rows[i][1]});
+  $('loadLink').href='/?c='+encodeURIComponent(c.trim());
+}
+const msg=t=>{$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',2500)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);msg('Copied')}catch(e){msg('Copy failed, select and copy it manually')}};
+$('copyCode').onclick=()=>copy(build());
+$('copyLink').onclick=()=>copy(location.origin+'/share.html?c='+encodeURIComponent(build()));
+$('copyText').onclick=()=>{const s=parse(build());const ads=s.mode==='S'?'ADS '+s.ads[0]:'ADS '+['1.0x','2.5x','3.5x','8.0x'].slice(0,s.ads.length).map((z,i)=>z+' '+s.ads[i]).join(' / ');
+  copy(`${s.name?s.name+"'s ":''}Siege settings: ${s.dpi} DPI | ${s.h}/${s.v} sens | ${ads} | FOV ${s.fov} | ${s.ar} | ${fmt(cm360(s.h,s.dpi,s.m))} cm/360\nLoad it: ${location.origin}/share.html?c=${encodeURIComponent(build())}`)};
+document.querySelectorAll('#maker input,#maker select').forEach(i=>i.addEventListener('input',show));
+$('paste').addEventListener('input',e=>view(e.target.value));
+const q=new URLSearchParams(location.search).get('c');if(q){$('paste').value=q;view(q)}
+show();
+
+}
+</script>
+</body>
+</html>

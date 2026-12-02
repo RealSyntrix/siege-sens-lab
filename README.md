@@ -1,0 +1,13 @@
+# Siege Sens Lab
+
+Free Rainbow Six Siege sensitivity tools at [siegesenslab.com](https://siegesenslab.com).
+
+- `site/` is the live website. Netlify publishes this folder on every push to `main`.
+- `build/` holds the scripts that generate the guide, tool and pro settings pages.
+  - `python3 build/pages.py` rebuilds About, Contact, Privacy and the Guide.
+  - `python3 build/tools.py` rebuilds the eDPI, FOV and Share code pages.
+  - `python3 build/pros_build.py` rebuilds the pro settings page, every player page and the sitemap from `build/pros.txt`.
+- `site/index.html` (the main calculator) is edited directly.
+
+`build/pros.txt` has one player per line:
+`name|region|team|id|dpi|hsens|vsens|multiplier|ADS (1X=..;2.5X=..)|fov|aspect ratio|mouse|last updated`

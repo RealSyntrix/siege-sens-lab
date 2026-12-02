@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baele R6 settings: sens, DPI & ADS | Siege Sens Lab</title>
+<link rel="canonical" href="https://siegesenslab.com/pros/baele.html">
+<meta name="description" content="Baele (Barbie Boys) Rainbow Six Siege settings: 8 sens at 800 DPI, 24.9 cm/360, ADS 17/30, FOV 75, 16:9, Logitech G Pro X2 Superstrike.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0d1720);--panel:light-dark(#fff,#15232f);--line:light-dark(#d4dbe1,#26394a);--ink:light-dark(#0d1720,#eef3f7);--mute:light-dark(#53636f,#9fb1bf);--red:#e8352a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif}
+nav.site{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.site a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav.site .brand{font:700 24px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.site .links::-webkit-scrollbar{display:none}
+nav.site a:hover{color:var(--red)}
+@media(max-width:640px){nav.site{padding:12px 16px}nav.site .links{width:100%;gap:16px;padding-bottom:2px}nav.site .links a{font-size:15px}}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.1}h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px}h2{font-size:26px;margin:32px 0 8px}
+a{color:var(--red)}.mute{color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}.hint{font-weight:400;color:var(--mute);font-size:14px}
+input,select{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]{text-align:right}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.lab{font-size:14px;color:var(--mute)}
+.big{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}.big.r{color:var(--red)}.big small{font-size:18px;color:var(--mute);margin-left:4px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+code{overflow-wrap:anywhere;font-size:15px;background:var(--bg);padding:2px 6px;border-radius:4px}
+main.wide{max-width:1000px}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
+
+.av,.av-l{display:inline-grid;place-items:center;flex:none;border-radius:12px;color:#fff;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;
+ background:linear-gradient(140deg,hsl(var(--h) 72% 52%),hsl(calc(var(--h) + 35) 70% 30%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.25);width:42px;height:42px}
+.av-l{width:84px;height:84px;border-radius:20px;font-size:36px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .big{font-size:clamp(28px,4vw,40px)}.tile .sub{font-size:14px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip .n{opacity:.7;margin-left:4px;font-weight:400}
+.ctrl{display:grid;grid-template-columns:110px 110px minmax(0,1fr) 190px;gap:12px;align-items:end}
+@media(max-width:760px){.ctrl{grid-template-columns:1fr 1fr}.ctrl .wide{grid-column:1/-1}}
+.plist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.prow{display:grid;grid-template-columns:minmax(190px,2fr) 62px 74px 78px minmax(130px,1.3fr) 72px 92px minmax(120px,1.4fr);gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.prow:first-child{border-top:0}
+a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.prow.head{background:light-dark(#eef2f5,#112029);font-size:13px;color:var(--mute);padding-block:6px}
+.prow.head button{font:600 13px Barlow,sans-serif;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0;min-height:32px;text-align:left}
+.prow.head button[aria-sort]{color:var(--red)}
+.who{display:flex;gap:12px;align-items:center;min-width:0}.who b{display:block;font-size:16px}.who small{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center}
+.bar{height:8px;border-radius:4px;background:light-dark(#e3e8ec,#24384a);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.mouse{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.warn{color:#d98a00;font-weight:600}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+@media(max-width:760px){
+ .prow.head{display:none}
+ .prow{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"who who who" "dpi sens cm" "ads fov edpi";gap:8px 10px;padding:14px}
+ .prow>*{grid-area:auto}.c-who{grid-area:who}.c-dpi{grid-area:dpi}.c-sens{grid-area:sens}.c-cm{grid-area:cm}.c-ads{grid-area:ads}.c-fov{grid-area:fov}.c-edpi{grid-area:edpi}.c-mouse{display:none}
+ .prow .num{text-align:left}.prow [data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}
+ .cmc{grid-template-columns:minmax(0,1fr);gap:0}.cmc .bar{display:none}.c-cm .num{color:var(--red);font-weight:700}
+}
+.fig{position:relative;height:190px}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mtxt{font-size:24px!important;white-space:normal!important;line-height:1.15}
+@media(max-width:600px){.mtxt{font-size:18px!important}.tile .big{font-size:30px}}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 16px}.crumbs a{color:var(--mute)}
+.pt{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.pt .feat{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,hsl(var(--h) 60% 40% / .28),transparent 70%),var(--panel)}
+.pt .feat .big{font-size:clamp(44px,7vw,64px)!important}
+.pt .wtile{grid-column:span 2}
+@media(max-width:760px){.pt{grid-template-columns:repeat(2,minmax(0,1fr))}.pt .feat{grid-column:1/-1;grid-row:auto}}
+.phead{flex-wrap:nowrap!important}.phead>div{min-width:0}
+@media(max-width:600px){.av-l{width:60px;height:60px;font-size:26px;border-radius:15px}.phead{gap:14px!important}}
+.phead{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.phead h1{margin:0}.phead .meta{color:var(--mute)}
+.plist2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.mini{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none}
+.mini:hover{border-color:var(--red)}.mini>span{min-width:0}.mini b{display:block}.mini small{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{border-left:3px solid #d98a00;padding:8px 12px;background:light-dark(#fff7e6,#2a2210);border-radius:0 8px 8px 0;margin:14px 0}
+.cmp{font-size:19px;margin:14px 0 0}
+.src{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/">Calculator</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
+<main style="max-width:1000px">
+<p class="crumbs"><a href="/pros.html">Pro settings</a> › <a href="/pros.html#oce">Oceania</a> › Baele</p>
+<div class="phead"><span class="av-l" style="--h:36" aria-hidden="true">BA</span><div><h1>Baele R6 settings</h1><div class="meta">Barbie Boys · Oceania · Updated September 18, 2026</div></div></div>
+
+<div class="pt"><div class="tile feat" style="--h:36"><div class="lab">cm per 360°</div><div class="big r">24.9<small>cm</small></div><div class="sub">Fast sens · pro median is 39.9 cm</div></div><div class="tile"><div class="lab">eDPI</div><div class="big" style="font-size:30px">6,400</div></div><div class="tile"><div class="lab">DPI</div><div class="big" style="font-size:30px">800</div></div><div class="tile"><div class="lab">Sens</div><div class="big" style="font-size:30px">8</div></div><div class="tile"><div class="lab">Multiplier</div><div class="big" style="font-size:30px">0.02</div></div><div class="tile"><div class="lab">ADS 1x</div><div class="big" style="font-size:30px">17</div></div><div class="tile"><div class="lab">ADS 2.5x</div><div class="big" style="font-size:30px">30</div></div><div class="tile"><div class="lab">FOV</div><div class="big" style="font-size:30px">75</div></div><div class="tile"><div class="lab">Aspect ratio</div><div class="big" style="font-size:30px">16:9</div></div></div>
+<div class="tile" style="margin-top:12px"><div class="lab">Mouse</div><div style="font-size:19px;font-weight:600">Logitech G Pro X2 Superstrike</div></div>
+<div class="actions"><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="/?c=SSL1-800-8-8-0.02-75-16x9-A17_30-Baele">Load Baele's settings into the calculator</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="/share.html?c=SSL1-800-8-8-0.02-75-16x9-A17_30-Baele">Share code</a></div>
+
+<div class="tool">
+  <h2 style="margin-top:0">Compare with your sens</h2>
+  <div class="g3">
+    <div><label for="dpi">Your DPI</label><input type="number" id="dpi" min="50" step="50" placeholder="800"></div>
+    <div><label for="sens">Your sens</label><input type="number" id="sens" min="1" step="1" placeholder="10"></div>
+  </div>
+  <p class="cmp" id="out" aria-live="polite">Enter your DPI and sens to compare with Baele.</p>
+</div>
+
+<h2>About Baele's setup</h2>
+<p>Baele plays for Barbie Boys in Oceania. They use 800 DPI with an in-game sensitivity of 8 and a 0.02 multiplier. That works out to <b>24.9 cm per 360°</b> and an eDPI of 6,400, a fast sens by Siege standards. Of the 169 pros we track, 5% use a faster sens and 94% use a slower one.</p><p>For ADS they run 17 on 1x and 30 on 2.5x, with a field of view of 75 on a 16:9 aspect ratio. Their mouse is the Logitech G Pro X2 Superstrike.</p>
+
+<h2>Pros with a similar sens</h2>
+<div class="plist2"><a class="mini" href="/pros/beers.html"><span class="av" style="--h:327" aria-hidden="true">BE</span><span><b>Beers</b><small>MAN LFO · 24.9 cm</small></span></a><a class="mini" href="/pros/cyber.html"><span class="av" style="--h:352" aria-hidden="true">CY</span><span><b>Cyber</b><small>FaZe Clan · 28.5 cm</small></span></a><a class="mini" href="/pros/rival.html"><span class="av" style="--h:173" aria-hidden="true">RI</span><span><b>Rival</b><small>Five Fears · 28.5 cm</small></span></a><a class="mini" href="/pros/zaaramy.html"><span class="av" style="--h:136" aria-hidden="true">ZA</span><span><b>Zaaramy</b><small>Team Heretics · 28.5 cm</small></span></a><a class="mini" href="/pros/jlad.html"><span class="av" style="--h:199" aria-hidden="true">JL</span><span><b>Jlad</b><small>Twisted Minds · 30.7 cm</small></span></a><a class="mini" href="/pros/linkoo.html"><span class="av" style="--h:217" aria-hidden="true">LI</span><span><b>Linkoo</b><small>Rebel Gaming · 18.1 cm</small></span></a></div>
+
+<h2>What is Baele's R6 sens?</h2>
+<p>Baele uses 8 sensitivity at 800 DPI with a 0.02 multiplier, with ADS at 17 (1x) and 30 (2.5x).</p>
+<h2>What DPI does Baele use?</h2>
+<p>Baele plays on 800 DPI.</p>
+<h2>What mouse does Baele use?</h2>
+<p>Baele uses the Logitech G Pro X2 Superstrike.</p>
+
+<p class="src">Settings last updated September 18, 2026. Pros change their settings often, so these may not be their very latest. cm/360 and eDPI are calculated by Siege Sens Lab at the default 0.02 multiplier. <a href="/pros.html">See all 172 pros</a>.</p>
+</main>
+<footer><span>© 2026 Siege Sens Lab</span><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
+<script>
+{
+const PCM=24.9364,PN="Baele",FLAG=false;
+const $=id=>document.getElementById(id);const K=0.28647889757,cm360=(s,d,m=0.02)=>360/(s*m*K)/d*2.54;
+try{const s=JSON.parse(localStorage.getItem('sensLab')||'{}');if(s.dpi)$('dpi').value=s.dpi;if(s.hori)$('sens').value=s.hori}catch(e){}
+function go(){
+  const d=parseFloat($('dpi').value),s=parseFloat($('sens').value);
+  if(!(d>0&&s>0))return;
+  const me=cm360(s,d),r=PCM/me,match=360/(PCM/2.54*d)/(0.02*K);
+  const rel=Math.abs(r-1)<0.03?`You and ${PN} turn at almost exactly the same speed.`:
+    `${PN}'s sens is ${r>1?'slower':'faster'} than yours: they move the mouse ${r>1?r.toFixed(2)+'× as far as you':'only '+Math.round(r*100)+'% as far as you'} for a full turn.`;
+  $('out').innerHTML=FLAG?`You turn at <b>${me.toFixed(1)} cm/360</b>. ${PN}'s listed settings look unusual, so this comparison may not be accurate.`:
+    `You turn at <b>${me.toFixed(1)} cm/360</b>, ${PN} turns at <b>${PCM.toFixed(1)} cm</b>. ${rel} To match ${PN} at ${d} DPI, set your sens to <b>${match.toFixed(2)}</b>${Math.abs(match-Math.round(match))>0.05?` (closest whole number: ${Math.max(1,Math.round(match))})`:''}.`;
+  try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=d;st.hori=s;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
+}
+['dpi','sens'].forEach(id=>$(id).addEventListener('input',go));go();
+
+}
+</script>
+</body>
+</html>
