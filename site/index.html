@@ -439,7 +439,7 @@ function screen(kind){
       <p>Testing <b>${A.sens}</b> horizontal sens at <b>${S.dpi} DPI</b>${mult}. That's <b>${fmt(rateCm())} cm/360</b>, exactly how it turns in Siege.</p>
       <p>A target pops up to the side. Flick to it in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. ${FLICKS} targets.</p>`;
     box.innerHTML+=`
-      <label for="aimfov">Your Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="aimfov" min="60" max="90" step="1" value="${A.fov}">
+      <label for="aimfov">Your Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="aimfov" min="60" max="90" step="1" value="${A.baseFov}">
       <p style="font-size:14px;margin-top:12px">For accurate results, turn off mouse acceleration (on Windows, untick "Enhance pointer precision").</p>
       <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
     $('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.baseFov=v;S.fov=v;setRate();save()}};
