@@ -150,6 +150,29 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
       </div>
     </div>
 
+    <div class="card" style="margin-top:20px">
+      <h2>Display</h2>
+      <p class="tip" style="margin-top:0">Resolution doesn't change your cm/360. It changes how much you see, how fast things move across your screen, and whether your DPI is high enough for clean small adjustments. The aim test in the sens finder uses these too.</p>
+      <div class="two">
+        <div><label for="gw">In-game resolution · width</label><input type="number" id="gw" min="320" max="7680" step="1"></div>
+        <div><label for="gh">Height</label><input type="number" id="gh" min="240" max="4320" step="1"></div>
+      </div>
+      <div class="presets" id="respre"><button data-r="1920x1080">1920×1080</button><button data-r="2560x1440">2560×1440</button><button data-r="1440x1080">1440×1080 · 4:3</button><button data-r="1280x960">1280×960 · 4:3</button><button data-r="1620x1080">1620×1080 · 3:2</button><button data-r="1728x1080">1728×1080 · 16:10</button></div>
+      <div class="two">
+        <div><label>Monitor</label><div class="presets" id="monpre"><button data-m="16:9">16:9</button><button data-m="16:10">16:10</button><button data-m="21:9">21:9</button></div></div>
+        <div><label>Letterbox <span class="hint">· in game display settings</span></label><div class="presets" id="lbpre"><button data-l="0">Off · stretched</button><button data-l="1">On · black bars</button></div></div>
+      </div>
+      <label for="fov">Field of view <span class="hint">· 60 to 90</span></label>
+      <div class="row"><input type="range" id="fov-r" min="60" max="90" step="1"><input type="number" id="fov" min="60" max="90" step="1"></div>
+      <table style="margin-top:14px"><tbody>
+        <tr><td>Aspect ratio</td><td class="n" id="o-ar">–</td></tr>
+        <tr><td>Horizontal FOV you see</td><td class="n" id="o-hfov">–</td></tr>
+        <tr><td>Left and right speed on screen</td><td class="n" id="o-str">–</td></tr>
+        <tr><td>Pixels per mouse count <span class="hint">· hipfire, screen center</span></td><td class="n" id="o-ppc">–</td></tr>
+      </tbody></table>
+      <p class="tip" id="restip"></p>
+    </div>
+
     <details class="card" style="margin-top:20px"><summary>What the numbers mean</summary>
       <table class="stack"><thead><tr><th>Hipfire 360°</th><th>Style</th><th>Who it suits</th></tr></thead><tbody>
         <tr><td>Under 25 cm</td><td>Fast</td><td>Wrist aimers, small pads, aggressive entry</td></tr>
@@ -178,6 +201,7 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
         <div class="presets" id="fmode"><button data-m="std" class="on">Standard (one value)</button><button data-m="adv">Advanced (per zoom)</button></div>
         <label>What to tune</label>
         <div class="presets" id="fwhat"><button data-w="both" class="on">Hipfire, then ADS</button><button data-w="hip">Hipfire only</button><button data-w="ads">ADS only</button></div>
+        <p class="tip" id="fdisp"></p>
         <p class="tip">Your starting ADS values come from the Calculator tab, so set them there first if you want to start from your current ones.</p>
         <div class="actions"><button class="btn primary" id="fgo">Start finding</button></div>
       </div>
@@ -223,7 +247,7 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
 {
 const $=id=>document.getElementById(id);
 const K=0.28647889757; // deg per count per (sens×unit)
-const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{}};
+const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{},fov:90,gw:1920,gh:1080,mon:'16:9',lb:0};
 // zoom levels currently in Siege's ADS menu
 const SCOPES=['1.0x','2.5x','3.5x','8.0x'];const SNAME=z=>z+' Magnification';
 const clampA=v=>Math.max(1,Math.min(200,Math.round(v)));
@@ -246,7 +270,18 @@ function pair(key){
   if(r) r.addEventListener('input',()=>set(r.value));
   return set;
 }
-const setDpi=pair('dpi'),setHori=pair('hori'),setVert=pair('vert'),setBase=pair('base'),setPad=pair('pad');
+const setDpi=pair('dpi'),setHori=pair('hori'),setVert=pair('vert'),setBase=pair('base'),setPad=pair('pad'),setFov=pair('fov'),setGw=pair('gw'),setGh=pair('gh');
+// display: in-game resolution, monitor, letterbox, FOV
+const ratio=t=>{const [a,b]=String(t).split(':').map(Number);return a/b};
+const fovC=()=>Math.min(90,Math.max(60,S.fov||90));
+const gAR=()=>S.gw>0&&S.gh>0?S.gw/S.gh:16/9;
+const stretchF=()=>S.lb?1:ratio(S.mon)/gAR(); // >1: wider on screen than it's rendered
+const arName=a=>{const k=[['4:3',4/3],['5:4',5/4],['3:2',3/2],['16:10',1.6],['16:9',16/9],['21:9',64/27]].find(x=>Math.abs(x[1]-a)<0.012);return k?k[0]:fmt(a,2)+':1'};
+const hFov=()=>2*Math.atan(Math.tan(fovC()*Math.PI/360)*gAR())*180/Math.PI;
+const dispTxt=()=>`${S.gw}×${S.gh} (${arName(gAR())})${Math.abs(stretchF()-1)<0.01?'':S.lb?' with black bars':` stretched on ${S.mon}`}, FOV ${fovC()}`;
+document.querySelectorAll('#respre button').forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.r.split('x');S.gw=+w;S.gh=+h;$('gw').value=w;$('gh').value=h;render()});
+document.querySelectorAll('#monpre button').forEach(b=>b.onclick=()=>{S.mon=b.dataset.m;render()});
+document.querySelectorAll('#lbpre button').forEach(b=>b.onclick=()=>{S.lb=+b.dataset.l;render()});
 document.querySelectorAll('[data-for=pad] button').forEach(b=>b.onclick=()=>setPad(b.dataset.p));
 $('unit').value=S.unit;$('unit').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){S.unit=v;$('funit').value=v;render()}});
 const isDef=()=>Math.abs(S.unit-0.02)<1e-9;
@@ -268,6 +303,23 @@ function render(){
   if(document.activeElement!==$('funit'))$('funit').value=S.unit;
   document.querySelectorAll('#funitp button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.u-S.unit)<1e-9));
   fnorm();
+  // display readouts
+  {const a=gAR(),st=stretchF(),hf=hFov(),degPx=Math.atan(2*Math.tan(hf*Math.PI/360)/S.gw)*180/Math.PI,ppc=S.hori*S.unit*K/degPx;
+   document.querySelectorAll('#respre button').forEach(b=>b.classList.toggle('on',b.dataset.r===S.gw+'x'+S.gh));
+   document.querySelectorAll('#monpre button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mon));
+   document.querySelectorAll('#lbpre button').forEach(b=>b.classList.toggle('on',+b.dataset.l===S.lb));
+   $('o-ar').textContent=arName(a)+(Math.abs(st-1)<0.01?'':S.lb?' · black bars':' · stretched');
+   $('o-hfov').textContent=fmt(hf)+'°';
+   $('o-str').textContent=Math.abs(st-1)<0.01?'Native':`${st>1?'+':''}${Math.round((st-1)*100)}% vs native`;
+   $('o-ppc').textContent=fmt(ppc,2);
+   const tips=[];
+   if(st>1.01)tips.push(`Stretching ${arName(a)} to fill a ${S.mon} monitor makes everything ${Math.round((st-1)*100)}% wider, so left and right movement looks ${Math.round((st-1)*100)}% faster on screen than up and down, even at 1:1. Your cm/360 is exactly the same. Heads also look wider, which is why so many pros play stretched.`);
+   else if(st<0.99)tips.push(`A ${arName(a)} resolution on a ${S.mon} monitor without black bars gets squished, so left and right looks ${Math.round((1-st)*100)}% slower on screen.`);
+   else if(S.lb&&Math.abs(ratio(S.mon)/a-1)>0.01)tips.push(`Black bars keep everything its normal shape. You just see ${fmt(hf)}° across instead of the full width.`);
+   if(ppc>1){const d2=[800,1600,3200,6400].find(d=>ppc*S.dpi/d<=1)||6400;tips.push(`At ${S.dpi} DPI one mouse count moves your view ${fmt(ppc,2)} pixels, so tiny adjustments skip pixels. Try ${d2} DPI and lower your sens to keep the same cm/360 (the multiplier in Advanced helps you land on an exact match).`)}
+   else tips.push(`No pixel skipping: one mouse count moves your view less than a pixel, so your smallest adjustments stay smooth.`);
+   $('restip').textContent=tips.join(' ');
+   $('fdisp').textContent=`Aim test display: ${dispTxt()}. Change it under Display in the Calculator tab.`;}
   const sc=allScopes();
   $('r-ads').innerHTML=Math.round(vr*100)+'<small>%</small>';
   $('vratio').textContent=Math.round(vr*100)+'% of horizontal';
@@ -292,7 +344,7 @@ function render(){
 
 $('copy').onclick=async()=>{
   const ads=allScopes().map(([z,v])=>`${z} ${v}`).join(', ');
-  const t=`Siege settings: ${S.dpi} DPI | Horizontal ${S.hori} | Vertical ${S.vert}${isDef()?'':' | Multiplier '+S.unit} | ADS ${ads} | eDPI ${eDPI()} | ${fmt(cm360(S.hori,S.dpi,S.unit))} cm/360`;
+  const t=`Siege settings: ${S.dpi} DPI | Horizontal ${S.hori} | Vertical ${S.vert}${isDef()?'':' | Multiplier '+S.unit} | ADS ${ads} | eDPI ${eDPI()} | ${fmt(cm360(S.hori,S.dpi,S.unit))} cm/360 | ${dispTxt()}`;
   try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('copied').textContent=t}
 };
 
@@ -393,7 +445,7 @@ const TR=0.22,TRM=0.13,WALL=10,EYE=1.6,TIMEOUT=5000;
 // 8 flicks (big moves) and 6 micro adjustments (small corrections onto a head just off your crosshair)
 const PLAN='ffmfmfmfmfmfmf'.split(''),TOTAL=PLAN.length;
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,wrap=a=>((a%360)+540)%360-180;
-const hfov=()=>deg(2*Math.atan(Math.tan(rad(A.fov)/2)*innerWidth/innerHeight));
+const hfov=()=>deg(2*Math.atan(Math.tan(rad(A.fov)/2)*A.ar));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const locked=()=>document.pointerLockElement===cv;
 
@@ -409,7 +461,7 @@ function setRate(){
 const rateCm=()=>360/A.rate/S.dpi*2.54;
 function aimOpen(){
   if(!F)return;const g=cur();if(!g)return;
-  Object.assign(A,{on:true,stage:g,baseFov:Math.min(90,Math.max(60,S.fov||90)),yaw:0,pitch:0,trials:[],t:null});setRate();
+  Object.assign(A,{on:true,stage:g,baseFov:fovC(),ar:gAR(),lb:S.lb,yaw:0,pitch:0,trials:[],t:null});setRate();
   $('aim').hidden=false;document.body.style.overflow='hidden';size();screen('intro');requestAnimationFrame(loop);
 }
 function aimClose(){
@@ -441,10 +493,11 @@ function screen(kind){
       <p>Testing <b>${A.sens}</b> horizontal sens at <b>${S.dpi} DPI</b>${mult}. That's <b>${fmt(rateCm())} cm/360</b>, exactly how it turns in Siege.</p>
       <p>A target pops up to the side. Flick to it in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. Some heads pop up just off your crosshair. Adjust onto those with one small, clean move. ${TOTAL} targets.</p>`;
     box.innerHTML+=`
+      <p style="font-size:14px">Display: <b>${dispTxt()}</b>. Change resolution and letterbox under Display in the Calculator tab.</p>
       <label for="aimfov">Your Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="aimfov" min="60" max="90" step="1" value="${A.baseFov}">
       <p style="font-size:14px;margin-top:12px">For accurate results, turn off mouse acceleration (on Windows, untick "Enhance pointer precision").</p>
       <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
-    $('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.baseFov=v;S.fov=v;setRate();save()}};
+    $('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.baseFov=v;setFov(v);setRate()}};
     $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
   }
   if(kind==='paused'){
@@ -562,10 +615,13 @@ function loop(){
   draw();requestAnimationFrame(loop);
 }
 function draw(){
-  const W=cv.width,H=cv.height,cx=W/2,cy=H/2,f=(H/2)/Math.tan(rad(A.fov)/2),cyw=rad(A.yaw),cp=rad(A.pitch);
+  const W=cv.width,H=cv.height,cx=W/2,cy=H/2,cyw=rad(A.yaw),cp=rad(A.pitch);
+  // stretched: the game's aspect is stretched to fill the screen. Letterbox: drawn at its real shape with black bars
+  let vw=W,vh=H;if(A.lb){if(W/H>A.ar)vw=H*A.ar;else vh=W/A.ar}
+  const tv=Math.tan(rad(A.fov)/2),fy=(vh/2)/tv,fx=(vw/2)/(tv*A.ar),L=cx-vw/2,T=cy-vh/2;
   const C1=Math.cos(cyw),S1=Math.sin(cyw),C2=Math.cos(cp),S2=Math.sin(cp);
-  const proj=(x,y,z)=>{y-=EYE;const X=x*C1-z*S1,Z=x*S1+z*C1,Y=y*C2-Z*S2,Z2=y*S2+Z*C2;return Z2<0.05?null:[cx+f*X/Z2,cy-f*Y/Z2,Z2]};
-  const hy=cy+f*Math.tan(cp);
+  const proj=(x,y,z)=>{y-=EYE;const X=x*C1-z*S1,Z=x*S1+z*C1,Y=y*C2-Z*S2,Z2=y*S2+Z*C2;return Z2<0.05?null:[cx+fx*X/Z2,cy-fy*Y/Z2,Z2]};
+  const hy=cy+fy*Math.tan(cp);
   ctx.fillStyle='#1b2a36';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#0b1218';ctx.fillRect(0,hy,W,H-hy);
   // floor spokes
@@ -584,20 +640,21 @@ function draw(){
   const d=Math.min(2,devicePixelRatio||1);
   if(A.t){
     const ta=rad(A.t.yaw),R=WALL*0.95,ty=EYE+R*Math.tan(rad(A.t.pitch)),p=proj(Math.sin(ta)*R,ty,Math.cos(ta)*R);
-    if(p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){const r=Math.max(4,f*Math.tan(rad(A.t.r)));
-      ctx.fillStyle='#e8352a';ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();
-      ctx.strokeStyle='#fff';ctx.lineWidth=2*d;ctx.beginPath();ctx.arc(p[0],p[1],r*0.45,0,7);ctx.stroke();
-    }else{const side=wrap(A.t.yaw-A.yaw)>0?1:-1,x=side>0?W-30*d:30*d;
+    if(p&&p[0]>L&&p[0]<L+vw&&p[1]>T&&p[1]<T+vh){const tr=Math.tan(rad(A.t.r)),ry=Math.max(4,fy*tr),rx=Math.max(4,fx*tr);
+      ctx.fillStyle='#e8352a';ctx.beginPath();ctx.ellipse(p[0],p[1],rx,ry,0,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='#fff';ctx.lineWidth=2*d;ctx.beginPath();ctx.ellipse(p[0],p[1],rx*0.45,ry*0.45,0,0,Math.PI*2);ctx.stroke();
+    }else{const side=wrap(A.t.yaw-A.yaw)>0?1:-1,x=side>0?L+vw-30*d:L+30*d;
       ctx.fillStyle='#e8352a';ctx.beginPath();ctx.moveTo(x+side*14*d,cy);ctx.lineTo(x-side*8*d,cy-14*d);ctx.lineTo(x-side*8*d,cy+14*d);ctx.closePath();ctx.fill()}
   }
+  if(A.lb){ctx.fillStyle='#000';ctx.fillRect(0,0,L,H);ctx.fillRect(L+vw,0,W-L-vw,H);ctx.fillRect(0,0,W,T);ctx.fillRect(0,T+vh,W,H-T-vh)}
   const fl=A.flash&&performance.now()<A.flash.until,fc=fl?(A.flash.hit?'#9be59b':'#ff8a80'):null;
   if(A.z>1){ // scope: dark outside the glass, thin crosshair lines, red dot
-    const R=Math.min(W,H)*0.46;
-    ctx.fillStyle='#000';ctx.beginPath();ctx.rect(0,0,W,H);ctx.moveTo(cx+R,cy);ctx.arc(cx,cy,R,0,Math.PI*2,true);ctx.fill('evenodd');
-    ctx.strokeStyle='#111';ctx.lineWidth=10*d;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    const R=Math.min(vw/(fx/fy),vh)*0.46,Rx=R*fx/fy; // stretched res stretches the scope too
+    ctx.fillStyle='#000';ctx.beginPath();ctx.rect(0,0,W,H);ctx.moveTo(cx+Rx,cy);ctx.ellipse(cx,cy,Rx,R,0,0,Math.PI*2,true);ctx.fill('evenodd');
+    ctx.strokeStyle='#111';ctx.lineWidth=10*d;ctx.beginPath();ctx.ellipse(cx,cy,Rx,R,0,0,Math.PI*2);ctx.stroke();
     ctx.strokeStyle='rgba(0,0,0,.85)';ctx.lineWidth=1.5*d;ctx.beginPath();
-    if(A.z>=6)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{ctx.moveTo(cx+x*R*0.02,cy+y*R*0.02);ctx.lineTo(cx+x*R,cy+y*R)}); // sniper: thin full crosshair
-    else{[[1,0],[-1,0]].forEach(([x])=>{ctx.moveTo(cx+x*R*0.12,cy);ctx.lineTo(cx+x*R,cy)});ctx.moveTo(cx,cy+R*0.12);ctx.lineTo(cx,cy+R)} // magnified: posts
+    if(A.z>=6)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{ctx.moveTo(cx+x*Rx*0.02,cy+y*R*0.02);ctx.lineTo(cx+x*Rx,cy+y*R)}); // sniper: thin full crosshair
+    else{[[1,0],[-1,0]].forEach(([x])=>{ctx.moveTo(cx+x*Rx*0.12,cy);ctx.lineTo(cx+x*Rx,cy)});ctx.moveTo(cx,cy+R*0.12);ctx.lineTo(cx,cy+R)} // magnified: posts
     ctx.stroke();
   }
   if(A.z){
