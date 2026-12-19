@@ -148,6 +148,7 @@ const v2h=(v,a)=>deg(2*Math.atan(Math.tan(rad(v)/2)*a));
 const h2v=(h,a)=>deg(2*Math.atan(Math.tan(rad(h)/2)/a));
 const ar=id=>{const[a,b]=$(id).value.split('/').map(Number);return a/b};
 function fan(h){
+  if(!Number.isFinite(h)){$('fan').innerHTML='';return}
   const cx=200,cy=200,r=180,a=Math.min(h,179)/2;
   const p=s=>[cx+r*Math.sin(rad(s)),cy-r*Math.cos(rad(s))];
   const [x1,y1]=p(-a),[x2,y2]=p(a),large=h>180?1:0;
@@ -160,7 +161,7 @@ function go(){
   const hv=num('hfov'),ev=h2v(hv,ar('ar2')),set=Math.round(ev);
   $('o-exact').innerHTML=fmt(ev)+'<small>°</small>';
   $('o-set').textContent=Number.isFinite(ev)?Math.min(90,Math.max(60,set)):'–';
-  $('o-note').textContent=ev>90.5?`That's wider than Siege allows. 90 is the max, which gives ${fmt(v2h(90,ar('ar2')))}° horizontal on your screen.`:ev<59.5?"That's narrower than Siege allows. 60 is the minimum.":`At ${Math.min(90,Math.max(60,set))} you'll get ${fmt(v2h(Math.min(90,Math.max(60,set)),ar('ar2')))}° horizontal.`;
+  $('o-note').textContent=!Number.isFinite(ev)?'Enter a horizontal FOV above to see the closest Siege setting.':ev>90.5?`That's wider than Siege allows. 90 is the max, which gives ${fmt(v2h(90,ar('ar2')))}° horizontal on your screen.`:ev<59.5?"That's narrower than Siege allows. 60 is the minimum.":`At ${Math.min(90,Math.max(60,set))} you'll get ${fmt(v2h(Math.min(90,Math.max(60,set)),ar('ar2')))}° horizontal.`;
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',go));
 document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{$('hfov').value=b.dataset.h;$('ar2').value=b.dataset.a;go()});
@@ -216,7 +217,14 @@ page('share.html', 'Siege settings share code',
 COMMON_JS + r"""
 const F=['dpi','h','v','m','fov'];
 const enc=s=>s.replace(/[^A-Za-z0-9_]/g,'');
+// limits for a valid code; anything outside them (or blank) means no code yet
+const LIM={dpi:[50,32000],h:[1,100],v:[1,100],m:[0.0001,1],fov:[60,90]},ok=(x,[a,b])=>Number.isFinite(x)&&x>=a&&x<=b;
+function bad(){
+  const mode=$('mode').value,ids=[...F,...(mode==='S'?['ads']:['a1','a25','a35','a8'])];
+  return ids.filter(k=>!ok(num(k),LIM[k]||[1,200]));
+}
 function build(){
+  if(bad().length)return null;
   const mode=$('mode').value;
   const ads=mode==='S'?[num('ads')]:['a1','a25','a35','a8'].map(num);
   const ar=$('ar').value.replace(':','x');
@@ -228,11 +236,14 @@ function parse(c){
   const p=String(c).trim().split('-');if(p[0]!=='SSL1'||p.length<8)return null;
   const [dpi,h,v,m,fov]=p.slice(1,6).map(Number);const ar=p[6].replace('x',':');
   const mode=p[7][0],ads=p[7].slice(1).split('_').map(Number);
-  if([dpi,h,v,m,fov].some(x=>!Number.isFinite(x))||!/^[SA]$/.test(mode)||ads.some(x=>!Number.isFinite(x)))return null;
+  if([dpi,h,v,m,fov].some(x=>!Number.isFinite(x)||x<=0)||!/^[SA]$/.test(mode)||!ads.length||ads.some(x=>!Number.isFinite(x)||x<=0))return null;
   return{dpi,h,v,m,fov,ar,mode,ads,name:p[8]||''};
 }
 function show(){
-  const c=build();$('code').textContent=c;
+  const c=build(),b=bad();
+  document.querySelectorAll('#maker input').forEach(i=>i.style.borderColor=b.includes(i.id)?'var(--red)':'');
+  $('code').textContent=c||'Fix the boxes outlined in red to get your code (DPI 50 to 32000, sens 1 to 100, FOV 60 to 90, ADS 1 to 200).';
+  ['copyCode','copyLink','copyText'].forEach(id=>$(id).disabled=!c);
   $('adsStd').hidden=$('mode').value!=='S';$('adsAdv').hidden=$('mode').value!=='A';
 }
 function view(c){
@@ -248,9 +259,9 @@ function view(c){
 }
 const msg=t=>{$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',2500)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);msg('Copied')}catch(e){msg('Copy failed, select and copy it manually')}};
-$('copyCode').onclick=()=>copy(build());
-$('copyLink').onclick=()=>copy(location.origin+'/share.html?c='+encodeURIComponent(build()));
-$('copyText').onclick=()=>{const s=parse(build());const ads=s.mode==='S'?'ADS '+s.ads[0]:'ADS '+['1.0x','2.5x','3.5x','8.0x'].slice(0,s.ads.length).map((z,i)=>z+' '+s.ads[i]).join(' / ');
+$('copyCode').onclick=()=>{const c=build();if(c)copy(c)};
+$('copyLink').onclick=()=>{const c=build();if(c)copy(location.origin+'/share.html?c='+encodeURIComponent(c))};
+$('copyText').onclick=()=>{const c=build();if(!c)return;const s=parse(c);const ads=s.mode==='S'?'ADS '+s.ads[0]:'ADS '+['1.0x','2.5x','3.5x','8.0x'].slice(0,s.ads.length).map((z,i)=>z+' '+s.ads[i]).join(' / ');
   copy(`${s.name?s.name+"'s ":''}Siege settings: ${s.dpi} DPI | ${s.h}/${s.v} sens | ${ads} | FOV ${s.fov} | ${s.ar} | ${fmt(cm360(s.h,s.dpi,s.m))} cm/360\nLoad it: ${location.origin}/share.html?c=${encodeURIComponent(build())}`)};
 document.querySelectorAll('#maker input,#maker select').forEach(i=>i.addEventListener('input',show));
 $('paste').addEventListener('input',e=>view(e.target.value));

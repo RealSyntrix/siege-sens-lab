@@ -94,6 +94,7 @@ const v2h=(v,a)=>deg(2*Math.atan(Math.tan(rad(v)/2)*a));
 const h2v=(h,a)=>deg(2*Math.atan(Math.tan(rad(h)/2)/a));
 const ar=id=>{const[a,b]=$(id).value.split('/').map(Number);return a/b};
 function fan(h){
+  if(!Number.isFinite(h)){$('fan').innerHTML='';return}
   const cx=200,cy=200,r=180,a=Math.min(h,179)/2;
   const p=s=>[cx+r*Math.sin(rad(s)),cy-r*Math.cos(rad(s))];
   const [x1,y1]=p(-a),[x2,y2]=p(a),large=h>180?1:0;
@@ -106,7 +107,7 @@ function go(){
   const hv=num('hfov'),ev=h2v(hv,ar('ar2')),set=Math.round(ev);
   $('o-exact').innerHTML=fmt(ev)+'<small>°</small>';
   $('o-set').textContent=Number.isFinite(ev)?Math.min(90,Math.max(60,set)):'–';
-  $('o-note').textContent=ev>90.5?`That's wider than Siege allows. 90 is the max, which gives ${fmt(v2h(90,ar('ar2')))}° horizontal on your screen.`:ev<59.5?"That's narrower than Siege allows. 60 is the minimum.":`At ${Math.min(90,Math.max(60,set))} you'll get ${fmt(v2h(Math.min(90,Math.max(60,set)),ar('ar2')))}° horizontal.`;
+  $('o-note').textContent=!Number.isFinite(ev)?'Enter a horizontal FOV above to see the closest Siege setting.':ev>90.5?`That's wider than Siege allows. 90 is the max, which gives ${fmt(v2h(90,ar('ar2')))}° horizontal on your screen.`:ev<59.5?"That's narrower than Siege allows. 60 is the minimum.":`At ${Math.min(90,Math.max(60,set))} you'll get ${fmt(v2h(Math.min(90,Math.max(60,set)),ar('ar2')))}° horizontal.`;
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',go));
 document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{$('hfov').value=b.dataset.h;$('ar2').value=b.dataset.a;go()});
