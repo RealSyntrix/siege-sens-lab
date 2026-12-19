@@ -404,7 +404,7 @@ function go(){
     open(os.path.join(D, 'pros', p['slug'] + '.html'), 'w').write(out)
 
 # ---------------- sitemap ----------------
-pages = ['', 'edpi.html', 'fov.html', 'pros.html', 'share.html', 'guide.html', 'about.html', 'contact.html', 'privacy.html'] + ['pros/%s.html' % p['slug'] for p in players]
+pages = ['', 'edpi.html', 'fov.html', 'graphics.html', 'pros.html', 'share.html', 'guide.html', 'about.html', 'contact.html', 'privacy.html'] + ['pros/%s.html' % p['slug'] for p in players]
 x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>https://siegesenslab.com/{pg}</loc><lastmod>2026-12-02</lastmod></url>\n' for pg in pages) + '</urlset>\n'
 open(os.path.join(D, 'sitemap.xml'), 'w').write(x)

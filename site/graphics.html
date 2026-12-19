@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Siege graphics settings for your graphics card | Siege Sens Lab</title>
+<meta name="description" content="Rainbow Six Siege graphics settings for your graphics card, resolution and refresh rate, with shadows and the other settings that help you spot enemies kept where they need to be.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0d1720);--panel:light-dark(#fff,#15232f);--line:light-dark(#d4dbe1,#26394a);--ink:light-dark(#0d1720,#eef3f7);--mute:light-dark(#53636f,#9fb1bf);--red:#e8352a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif}
+nav.site{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.site a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav.site .brand{font:700 24px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.site .links::-webkit-scrollbar{display:none}
+nav.site a:hover{color:var(--red)}
+@media(max-width:640px){nav.site{padding:12px 16px}nav.site .links{width:100%;gap:16px;padding-bottom:2px}nav.site .links a{font-size:15px}}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.1}h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px}h2{font-size:26px;margin:32px 0 8px}
+a{color:var(--red)}.mute{color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}.hint{font-weight:400;color:var(--mute);font-size:14px}
+input,select{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]{text-align:right}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.lab{font-size:14px;color:var(--mute)}
+.big{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}.big.r{color:var(--red)}.big small{font-size:18px;color:var(--mute);margin-left:4px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+code{overflow-wrap:anywhere;font-size:15px;background:var(--bg);padding:2px 6px;border-radius:4px}
+main.wide{max-width:1000px}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tag.vis{background:var(--red);color:#fff}.tag.cl{background:light-dark(#dbe8f3,#22384b);color:var(--ink)}.tag.fps{background:light-dark(#e6e9ec,#1d2c38);color:var(--mute)}
+td.val{font-weight:700;white-space:nowrap}td .why{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+tr.vis td.val{color:var(--red)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.presets button{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button.on{border-color:var(--red);color:var(--red)}
+.note{border-left:3px solid var(--red);padding:2px 0 2px 12px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/">Calculator</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/graphics.html">Graphics</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
+<main class="wide">
+<h1>Siege graphics settings for your PC</h1>
+<p>Pick your graphics card, resolution and monitor refresh rate. You'll get every setting to use, and why. Settings that help you <b>see enemies</b>, like shadows and LOD, stay at a minimum even on weaker cards. The FPS savings come from settings that only make the game look prettier.</p>
+
+<div class="tool">
+  <label for="gpu">Graphics card</label>
+  <select id="gpu"></select>
+  <div class="g2">
+    <div><label>Resolution</label><div class="presets" id="res"><button data-v="0">1080p</button><button data-v="1">1440p</button><button data-v="2">4K</button></div></div>
+    <div><label>Monitor refresh rate</label><div class="presets" id="hz"><button data-v="60">60 Hz</button><button data-v="144">144 Hz</button><button data-v="165">165 Hz</button><button data-v="240">240 Hz</button><button data-v="360">360 Hz+</button></div></div>
+  </div>
+  <p class="note" id="summary" style="margin-top:16px"></p>
+  <p style="font-size:14px"><span class="tag vis">Visibility</span> helps you spot enemies, so don't lower it to gain FPS. <span class="tag cl">Clarity</span> removes blur and clutter. <span class="tag fps">FPS</span> mostly costs performance and looks.</p>
+  <h2 style="margin-top:20px">Graphics</h2>
+  <div class="scroll"><table><tbody id="gfx"></tbody></table></div>
+  <h2>Display</h2>
+  <div class="scroll"><table><tbody id="disp"></tbody></table></div>
+  <div class="actions"><button class="btn p" id="copy">Copy these settings</button><span class="hint" id="copied" aria-live="polite"></span></div>
+</div>
+<p class="mute" style="font-size:14px">Siege's menus change between seasons. If an option is named a little differently in your game, use the closest match.</p>
+
+<h2>Why shadows should never be on Low</h2>
+<p>Shadows are information. An enemy walking past a doorway, holding an angle near a light or coming down stairs often throws a shadow before you can see them. Lower shadow settings cut back how much shadow detail gets drawn, so you can miss those cues completely. Keep Shadow Quality on <b>Medium at the very least</b>, and on <b>High</b> if your card can handle it. It's worth losing a few frames to see a player before they see you.</p>
+
+<h2>Other settings that help you see enemies</h2>
+<p><b>LOD Quality: High or Ultra.</b> LOD controls how much detail objects and models keep at a distance. Lower it and things further away get simplified, which makes players blend into the map more easily. It's light on performance for what it gives you.</p>
+<p><b>Texture Filtering: Anisotropic.</b> This keeps floors and walls sharp when you look at them at an angle, which is most of the time in Siege. It costs almost nothing on modern cards.</p>
+<p><b>Field of view.</b> A wider FOV shows more of the edges of your screen, which helps you catch rotations and flanks. Most competitive players run 85 to 90. See the <a href="/fov.html">FOV converter</a> for what that looks like on your screen.</p>
+
+<h2>Settings to turn down or off for a clearer picture</h2>
+<p><b>Ambient Occlusion: Off.</b> It darkens corners and edges, which is exactly where players like to hold.</p>
+<p><b>Lens Effects and Zoom-In Depth of Field: Off.</b> Lens effects add glare and flares. Depth of field blurs the edges of the screen when you aim down sights.</p>
+<p><b>VFX and Reflections: Low.</b> Fewer particles and shiny surfaces means less clutter competing with player models, plus more FPS.</p>
+
+<h2>Still not getting enough FPS?</h2>
+<p>Lower things in this order: Texture Quality, then Shading Quality, then turn on DLSS or FSR at Quality. Keep Shadows at Medium or higher and LOD at High the whole time. Avoid FSR 1.0, which looks noticeably blurrier than the newer upscalers.</p>
+<p>Siege also leans hard on your CPU at high frame rates. If lowering graphics settings barely changes your FPS, your CPU is likely the limit, not your graphics card, and the visibility settings above cost you almost nothing.</p>
+
+<h2>Stretched or native?</h2>
+<p>Lots of Siege players run 4:3 or 16:10 stretched because it makes models wider on screen. It doesn't change your graphics settings or your cm/360, but it does change how fast your aim looks left and right. Check your setup under <b>Display</b> in the <a href="/">calculator</a>.</p>
+</main>
+<footer><span>© 2026 Siege Sens Lab</span><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/graphics.html">Graphics settings</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+// tiers: 0 entry (4 GB), 1 budget, 2 mid, 3 high, 4 top
+const GPUS=[
+ ['Entry level (about 4 GB VRAM)',0,['GTX 1050 Ti','GTX 1650 / 1650 Super','GTX 970 / 980','RX 570 / 580 (4 GB)','RX 6400 / 6500 XT','Laptop or integrated graphics']],
+ ['Budget',1,['GTX 1060 6 GB','GTX 1660 / Super / Ti','RTX 2060','RTX 3050','RX 580 / 590 (8 GB)','RX 5500 XT / 5600 XT / 5700','Arc A580 / A750']],
+ ['Mid range',2,['GTX 1070 / 1080 / 1080 Ti','RTX 2070 / 2080','RTX 3060 / 3060 Ti','RTX 4060 / 4060 Ti','RTX 5060 / 5060 Ti','RX 6600 / 6650 XT / 7600','Arc A770 / B570 / B580']],
+ ['High end',3,['RTX 2080 Ti','RTX 3070 / 3070 Ti / 3080','RTX 4070 / 4070 Super / 4070 Ti','RTX 5070','RX 6700 XT / 6800','RX 7700 XT / 7800 XT','RX 9060 XT']],
+ ['Top end',4,['RTX 3080 Ti / 3090','RTX 4080 / 4090','RTX 5070 Ti / 5080 / 5090','RX 6800 XT / 6900 XT','RX 7900 XT / XTX','RX 9070 / 9070 XT']]];
+const sel=$('gpu');
+GPUS.forEach(([g,t,list])=>{const og=document.createElement('optgroup');og.label=g;list.forEach(n=>{const o=document.createElement('option');o.value=t+'|'+n;o.textContent=n;og.appendChild(o)});sel.appendChild(og)});
+let st={gpu:'2|RTX 3060 / 3060 Ti',res:0,hz:144};
+try{Object.assign(st,JSON.parse(localStorage.getItem('sslGfx')||'{}'))}catch(e){}
+if([...sel.options].some(o=>o.value===st.gpu))sel.value=st.gpu;
+const pick=(id,key)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{st[key]=+b.dataset.v;go()});
+pick('res','res');pick('hz','hz');sel.onchange=()=>{st.gpu=sel.value;go()};
+const row=(name,val,tag,why)=>`<tr class="${tag}"><td>${name}<span class="tag ${tag==='vis'?'vis':tag==='cl'?'cl':'fps'}">${tag==='vis'?'Visibility':tag==='cl'?'Clarity':'FPS'}</span><span class="why">${why}</span></td><td class="n val">${val}</td></tr>`;
+let rows=[];
+function go(){
+  document.querySelectorAll('#res button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.res));
+  document.querySelectorAll('#hz button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.hz));
+  const tier=+st.gpu.split('|')[0],card=st.gpu.split('|')[1];
+  // looks settings scale with how much the card has to spare; visibility settings only drop on 4 GB entry cards
+  const raw=tier-st.res-(st.hz>=360?1:0),e=Math.max(0,Math.min(4,raw));
+  const short=st.res-tier,up=short>=2?'Balanced':short>=1?'Quality':'';
+  const nv=/RTX|GTX/.test(card),rtx=/RTX/.test(card),intel=/Arc/.test(card);
+  const upName=rtx?'DLSS':intel?'XeSS':'FSR (2.0 or newer)';
+  const pickv=a=>a[e];
+  const g=[
+    ['Texture Quality',pickv(['Low','Medium','Medium','High','High']),'fps','Mostly looks. Drop it first if you need FPS.'],
+    ['Texture VRAM Limit',tier===0?'Low':'Normal','fps',tier===0?'Keeps a 4 GB card from running out of VRAM, which causes stutters.':'Normal is fine with 6 GB or more.'],
+    ['Texture Filtering',tier===0?'Anisotropic 4x':tier===1?'Anisotropic 8x':'Anisotropic 16x','vis','Keeps floors and walls sharp at an angle. Very cheap.'],
+    ['LOD Quality',tier>=3?'Ultra':'High','vis','Keeps models and objects detailed at a distance so players don\'t blend in. Never below High.'],
+    ['Shading Quality',pickv(['Low','Low','Low','Medium','Medium']),'fps','Lighting detail on surfaces. Looks nicer, doesn\'t help you spot anyone.'],
+    ['Shadow Quality',tier===0?'Medium':'High','vis','Enemy shadows give away pushes and angles before you see the player. Never below Medium.'],
+    ['Reflection Quality','Low','cl','Shiny surfaces add clutter and cost FPS.'],
+    ['VFX Quality','Low','cl','Fewer particles competing with player models.'],
+    ['Ambient Occlusion','Off','cl','Darkens corners and edges, right where players hold.'],
+    ['Lens Effects','Off','cl','Removes glare and flares.'],
+    ['Zoom-In Depth of Field','Off','cl','Stops the screen edges blurring when you aim down sights.'],
+    ['Upscaling',up?`${upName} · ${up}`:'Off','fps',up?`Your card needs help at this resolution and refresh rate. ${up} keeps it sharp enough. Avoid FSR 1.0.`:'Not needed. Native resolution is the sharpest.'],
+    ['Anti-Aliasing',up?'Set by the upscaler':'T-AA, or Off for the sharpest image','cl',up?'Greyed out while upscaling is on.':'Off is sharpest but jaggier. T-AA smooths edges with a little blur.'],
+    ['Render Scaling',up?'Set by the upscaler':'100','cl',up?'The upscaler handles this.':'Full resolution. Lower values blur the whole picture.'],
+    ['Adaptive Render Scaling Target FPS','0 (off)','cl','Stops your resolution dropping in the middle of a fight.'],
+    ['T-AA Sharpness','About 50','cl','Only matters with T-AA or upscaling on. Raise it if things look soft.']];
+  const d=[
+    ['Display Mode','Full Screen','fps','Lowest input lag.'],
+    ['Refresh Rate',st.hz>=360?'Your monitor\'s max':st.hz+' Hz','fps','Match your monitor.'],
+    ['VSync','Off','fps','Adds input lag.'],
+    [nv?'NVIDIA Reflex':'Low latency mode',nv?'On + Boost':'On (AMD Anti-Lag if available)','fps','Cuts input lag.'],
+    ['FPS Limit','Off, or a few under your refresh rate with G-Sync/FreeSync','fps','Uncapped feels most responsive. A small cap keeps adaptive sync working.'],
+    ['Field of View','85 to 90','vis','More of the screen edges, so you catch flanks and rotations.'],
+    ['Aspect Ratio','Your choice','vis','Stretched 4:3 or 16:10 makes models wider. Check it under Display in the calculator.']];
+  $('gfx').innerHTML=g.map(r=>row(...r)).join('');
+  $('disp').innerHTML=d.map(r=>row(...r)).join('');
+  rows=[...g,...d];
+  const resN=['1080p','1440p','4K'][st.res];
+  $('summary').textContent=`${card} at ${resN}, ${st.hz>=360?'360 Hz or more':st.hz+' Hz'}. `+(up?`That's a lot to ask of this card, so upscaling is on. Visibility settings still stay at their minimum, and the FPS comes from everything else.`:raw>=2?`Plenty of headroom. Visibility settings are covered and the rest stays low for a clean picture and high FPS.`:`Visibility settings are where they need to be, and the FPS comes from the settings that only affect looks.`);
+  try{localStorage.setItem('sslGfx',JSON.stringify(st))}catch(e){}
+}
+$('copy').onclick=async()=>{const t='Siege graphics settings ('+st.gpu.split('|')[1]+', '+['1080p','1440p','4K'][st.res]+', '+st.hz+' Hz): '+rows.map(r=>r[0]+' '+r[1]).join(' | ');
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('copied').textContent=t}};
+go();
+
+}
+</script>
+</body>
+</html>
