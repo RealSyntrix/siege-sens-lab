@@ -139,8 +139,8 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
         <div class="presets" id="fpresets"><button data-b="40">Slower 40</button><button data-b="50">Default 50</button><button data-b="60">Faster 60</button></div>
 
         <table style="margin-top:16px"><thead><tr><th>Advanced mode</th><th style="text-align:right">Value</th></tr></thead><tbody id="scopes"></tbody></table>
-        <div class="actions"><button class="btn" id="sreset">Reset all to Standard value</button></div>
-        <p class="tip">Want different speeds per scope? Switch Mouse ADS Sensitivity to <b>Advanced</b> in game and set each magnification from this table. Siege's ADS system is built so the same value feels consistent at every zoom, so start equal and only tweak the scopes that feel off in a T-Hunt.</p>
+        <div class="actions"><button class="btn" id="sratio">Set scopes from 1.0x like the pros</button><button class="btn" id="sreset">Reset all to Standard value</button></div>
+        <p class="tip">Want different speeds per scope? Switch Mouse ADS Sensitivity to <b>Advanced</b> in game and set each magnification from this table. The same value moves your view at the same speed on screen at every zoom, but almost every pro runs magnified sights higher anyway, because enemies are still the same distance away. On the pro list, the 2.5x is usually about 1.6 to 1.8 times the 1.0x. <b>Set scopes from 1.0x like the pros</b> fills that in from your 1.0x value, then tweak in T-Hunt. The 3.5x and 8.0x follow the same curve as an estimate.</p>
 
         <table style="margin-top:12px"><tbody>
           <tr><td>Vertical ratio</td><td class="n" id="o-vr">–</td></tr>
@@ -245,7 +245,10 @@ const $=id=>document.getElementById(id);
 const K=0.28647889757; // deg per count per (sens×unit)
 const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{},fov:90,ar:'16:9',mon:'16:9',lb:0};
 // zoom levels currently in Siege's ADS menu
-const SCOPES=['1.0x','2.5x','3.5x','8.0x'];const SNAME=z=>z+' Magnification';
+const SCOPES=['1.0x','2.5x','3.5x','8.0x'];
+// How much higher players run magnified sights than their 1.0x. Fitted to the pro list: 169 of 172 pros run 2.5x higher,
+// median 1.71x their 1.0x. Same curve extended to 3.5x and 8.0x (estimate, no pro data for those).
+const ZEXP=Math.log(1.71)/Math.log(2.5),zRatio=z=>{const m=parseFloat(z);return m>1?Math.pow(m,ZEXP):1};const SNAME=z=>z+' Magnification';
 const clampA=v=>Math.max(1,Math.min(200,Math.round(v)));
 const allScopes=()=>SCOPES.map(z=>[z,S.sc[z]??S.base]);
 try{Object.assign(S,JSON.parse(localStorage.getItem('sensLab')||'{}'))}catch(e){}
@@ -288,6 +291,7 @@ document.querySelectorAll('[data-for=dpi] button').forEach(b=>b.onclick=()=>setD
 document.querySelectorAll('#vpresets button').forEach(b=>b.onclick=()=>setVert(Math.max(1,Math.round(S.hori*b.dataset.v))));
 document.querySelectorAll('#fpresets button').forEach(b=>b.onclick=()=>{S.sc={};setBase(b.dataset.b)});
 $('sreset').onclick=()=>{S.sc={};render()};
+$('sratio').onclick=()=>{const one=S.sc['1.0x']??S.base;S.sc={'1.0x':one};SCOPES.slice(1).forEach(z=>S.sc[z]=clampA(Math.round(one*zRatio(z))));render()};
 $('base').addEventListener('input',()=>{S.sc={};render()});$('base-r').addEventListener('input',()=>{S.sc={};render()});
 
 function render(){
@@ -366,7 +370,7 @@ function fstart(){
   if(fWhat!=='ads')st.push(mkStage('hip','Hipfire',hip,1,100,'Flick between targets from the hip, without aiming down sights.'));
   if(fWhat!=='hip'){
     if(fMode==='std')st.push(mkStage('std','ADS (Standard)',S.base,1,200,'Aim down sights with a 1.0x sight (red dot, holo or reflex) and flick between heads.'));
-    else SCOPES.forEach(z=>st.push(mkStage(z,'ADS '+z,S.sc[z]??S.base,1,200,`Aim down sights with a ${z} sight and flick between heads.`)));
+    else SCOPES.forEach(z=>st.push(mkStage(z,'ADS '+z,S.sc[z]??S.base*zRatio(z),1,200,`Aim down sights with a ${z} sight and flick between heads.`)));
   }
   F={st,i:0,hip};fshow()
 }
@@ -377,7 +381,11 @@ function fmove(dir){
   else{g.lo=g.cur;let n=Math.round((g.cur+g.hi)/2);if(n<=g.cur)n=g.cur+1;g.cur=Math.min(g.max,n)}
   if(g.hi-g.lo<=1||g.hist.length>=ROUNDS)fnext();else fshow()
 }
-function fnext(){cur().done=true;if(F.st.every(x=>x.done))return fshow();F.i=F.st.findIndex(x=>!x.done);fshow()}
+function fnext(){
+  const d=cur();
+  // once 1.0x is dialed in, start the magnified sights from it at the typical pro ratio, not from an old guess
+  if(d.key==='1.0x'&&!d.skipped)F.st.forEach((x,j)=>{if(j>F.i&&!x.done&&!x.hist.length&&x.key!=='hip'){const n=mkStage(x.key,x.label,d.cur*zRatio(x.key),x.min,x.max,x.how);Object.assign(x,n)}});
+  cur().done=true;if(F.st.every(x=>x.done))return fshow();F.i=F.st.findIndex(x=>!x.done);fshow()}
 function fshow(){
   $('f-start').hidden=true;
   if(F.st.every(x=>x.done)){$('f-run').hidden=true;$('f-done').hidden=false;
@@ -449,7 +457,9 @@ function setRate(){
   const g=A.stage,hip=g.key==='hip'?g.cur:hipLocked();
   A.z=zoomOf(g.key);A.sens=g.cur;A.hip=hip;
   A.fov=A.z?A.baseFov/A.z:A.baseFov; // Siege divides FOV straight by the zoom (2.5x at FOV 90 = 36°), checked against in-game feel
-  const gain=A.z?(g.cur/50)*(A.fov/A.baseFov):1;
+  // Same value = same on-screen speed in Siege, but players want magnified sights faster than that
+  // (they still turn at the same real-world distances). Scaling by 1/zRatio makes the test land where players do.
+  const gain=A.z?(g.cur/50)*(A.fov/A.baseFov)/zRatio(g.key==='std'?'1':g.key):1;
   A.rate=hip*S.unit*K*gain;A.vrate=A.rate*S.vert/S.hori;
 }
 const rateCm=()=>360/A.rate/S.dpi*2.54;
