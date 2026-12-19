@@ -164,7 +164,7 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
   <section id="p-find" hidden>
     <div class="card">
       <h2>Sens finder</h2>
-      <p class="lede" style="margin-bottom:8px">Your ADS speed is your hipfire sens times your ADS value, so changing hipfire also changes how ADS feels. That's why this goes in order: lock in hipfire first, then tune ADS on top of it. Each round, run the quick flick test right here (or play a few minutes of T-Hunt) and it tells you if you're overflicking or underflicking. The steps get smaller until you land on your sweet spot.</p>
+      <p class="lede" style="margin-bottom:8px">Your ADS speed is your hipfire sens times your ADS value, so changing hipfire also changes how ADS feels. That's why this goes in order: lock in hipfire first, then tune ADS on top of it. Each round, run the quick flick test right here for hipfire and every ADS sight (or play a few minutes of T-Hunt) and it tells you if you're overflicking or underflicking. The steps get smaller until you land on your sweet spot.</p>
       <div id="f-start">
         <div class="two">
           <div><label for="fdpi">Mouse DPI</label><input type="number" id="fdpi" min="100" max="32000" step="50"></div>
@@ -189,7 +189,7 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
         <p class="lab" style="margin:0" id="fhow"></p>
         <div class="ftest" id="ftest">
           <h3>Test it right here</h3>
-          <p class="lab" style="margin:0">8 quick flicks in your browser at this exact sens, DPI and multiplier. We track every flick and tell you if you're going past targets or stopping short, so you don't have to guess.</p>
+          <p class="lab" style="margin:0" id="ftdesc"></p>
           <div class="actions"><button class="btn primary" id="ftgo">Start flick test</button></div>
           <p id="ftres" aria-live="polite"></p>
         </div>
@@ -348,10 +348,13 @@ function fshow(){
   $('fcur-c').textContent=g.key==='hip'?fmt(cm360(g.cur,S.dpi,S.unit))+' cm/360 at '+S.dpi+' DPI'+(isDef()?'':`, ${S.unit} multiplier`):`Keep hipfire locked at ${hipNow}`;
   document.querySelectorAll('.rec').forEach(b=>b.classList.remove('rec'));
   if(lastTest&&lastTest.stage===g&&lastTest.val===g.cur){$('ftres').textContent=lastTest.msg;const b=$(lastTest.btn);if(b)b.classList.add('rec')}else $('ftres').textContent='';
-  const canTest=aimOK&&g.key==='hip';
+  const canTest=aimOK;
   $('ftest').hidden=!canTest;
   $('ftnone').hidden=canTest;
-  $('ftnone').textContent=g.key!=='hip'?'ADS feel depends on Siege\'s scopes and recoil, so test this one in T-Hunt and pick below.':'The in-browser flick test needs a mouse on a computer. Play a few minutes of T-Hunt and pick below.';
+  $('ftnone').textContent='The in-browser flick test needs a mouse on a computer. Play a few minutes of T-Hunt and pick below.';
+  $('ftdesc').textContent=g.key==='hip'
+    ?'8 quick flicks in your browser at this exact sens, DPI and multiplier. We track every flick and tell you if you\'re going past targets or stopping short, so you don\'t have to guess.'
+    :`8 quick flicks aiming down a ${g.key==='std'?'1.0x':g.key} sight at ADS ${g.cur}, with hipfire locked at ${hipNow}. It zooms and scales your turn speed the way Siege does, so you can tell if you're overflicking or underflicking. Recoil isn't in it, so confirm in T-Hunt too.`;
   $('fhow').textContent=g.how+' How are your flicks?';
   $('fround').textContent=`${g.label}: round ${r+1} of up to ${ROUNDS}`;
   $('fsteps').innerHTML=Array.from({length:ROUNDS},(_,i)=>`<i class="${i<r?'done':''}"></i>`).join('');
@@ -377,7 +380,9 @@ $('fapply').onclick=()=>{
 
 $('scopes').addEventListener('input',e=>{const z=e.target.dataset.z;const v=parseFloat(e.target.value);if(z&&v>0){S.sc[z]=clampA(v);render()}});
 
-// ---------- in-browser flick test (hipfire) ----------
+// ---------- in-browser flick test (hipfire and ADS) ----------
+// ADS follows Siege's visuomotor gain model: turn speed scales linearly with the zoomed FOV,
+// so the same ADS value feels the same on screen at every zoom. 50 matches hipfire's on-screen speed.
 // Uses pointer lock so raw mouse counts turn the view exactly like Siege does:
 // degrees per count = sens × multiplier × 0.2865
 const aimOK=matchMedia('(pointer:fine)').matches&&'requestPointerLock' in Element.prototype;
@@ -390,9 +395,19 @@ const hfov=()=>deg(2*Math.atan(Math.tan(rad(A.fov)/2)*innerWidth/innerHeight));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const locked=()=>document.pointerLockElement===cv;
 
+const zoomOf=k=>k==='hip'?0:k==='std'?1:parseFloat(k);
+const hipLocked=()=>F.st[0].key==='hip'?F.st[0].cur:F.hip;
+function setRate(){
+  const g=A.stage,hip=g.key==='hip'?g.cur:hipLocked();
+  A.z=zoomOf(g.key);A.sens=g.cur;A.hip=hip;
+  A.fov=A.z?deg(2*Math.atan(Math.tan(rad(A.baseFov)/2)/A.z)):A.baseFov;
+  const gain=A.z?(g.cur/50)*(A.fov/A.baseFov):1;
+  A.rate=hip*S.unit*K*gain;A.vrate=A.rate*S.vert/S.hori;
+}
+const rateCm=()=>360/A.rate/S.dpi*2.54;
 function aimOpen(){
-  if(!F)return;const g=cur();if(!g||g.key!=='hip')return;
-  Object.assign(A,{on:true,stage:g,sens:g.cur,vsens:g.cur*S.vert/S.hori,fov:Math.min(90,Math.max(60,S.fov||90)),yaw:0,pitch:0,trials:[],t:null});
+  if(!F)return;const g=cur();if(!g)return;
+  Object.assign(A,{on:true,stage:g,baseFov:Math.min(90,Math.max(60,S.fov||90)),yaw:0,pitch:0,trials:[],t:null});setRate();
   $('aim').hidden=false;document.body.style.overflow='hidden';size();screen('intro');requestAnimationFrame(loop);
 }
 function aimClose(){
@@ -407,8 +422,8 @@ function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(inne
 addEventListener('resize',()=>{if(A.on)size()});
 
 function hud(){
-  const cmTxt=fmt(cm360(A.sens,S.dpi,S.unit));
-  $('aimhud').textContent=`Flick ${Math.min(FLICKS,A.trials.length+1)} of ${FLICKS} · Sens ${A.sens} · ${S.dpi} DPI${isDef()?'':' · ×'+S.unit} · ${cmTxt} cm/360`;
+  const n=`Flick ${Math.min(FLICKS,A.trials.length+1)} of ${FLICKS}`,dm=`${S.dpi} DPI${isDef()?'':' · ×'+S.unit}`;
+  $('aimhud').textContent=A.z?`${n} · ${A.stage.label} ${A.sens} · Hipfire ${A.hip} · ${dm}`:`${n} · Sens ${A.sens} · ${dm} · ${fmt(rateCm())} cm/360`;
   $('aimhud2').textContent='Esc to pause';
 }
 function screen(kind){
@@ -416,13 +431,18 @@ function screen(kind){
   $('aimscr').hidden=kind==='run';
   if(kind==='run'){hud();return}
   if(kind==='intro'){
-    box.innerHTML=`<h2>Flick test</h2>
-      <p>Testing <b>${A.sens}</b> horizontal sens at <b>${S.dpi} DPI</b>${mult}. That's <b>${fmt(cm360(A.sens,S.dpi,S.unit))} cm/360</b>, exactly how it turns in Siege.</p>
-      <p>A target pops up to the side. Flick to it in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. ${FLICKS} targets.</p>
+    const zl=A.stage.key==='std'?'1.0x':A.stage.key;
+    box.innerHTML=A.z?`<h2>ADS flick test</h2>
+      <p>Testing <b>${A.stage.label}</b> at <b>${A.sens}</b>, with hipfire locked at <b>${A.hip}</b> and <b>${S.dpi} DPI</b>${mult}. You're aiming down a ${zl} sight, zoomed and scaled the way Siege's ADS works.</p>
+      <p>A head pops up in your sight. Flick to it in one quick motion and click. Don't slow down to be careful. ${FLICKS} targets. There's no recoil here, so give it a quick check in T-Hunt after.</p>`
+    :`<h2>Flick test</h2>
+      <p>Testing <b>${A.sens}</b> horizontal sens at <b>${S.dpi} DPI</b>${mult}. That's <b>${fmt(rateCm())} cm/360</b>, exactly how it turns in Siege.</p>
+      <p>A target pops up to the side. Flick to it in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. ${FLICKS} targets.</p>`;
+    box.innerHTML+=`
       <label for="aimfov">Your Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="aimfov" min="60" max="90" step="1" value="${A.fov}">
       <p style="font-size:14px;margin-top:12px">For accurate results, turn off mouse acceleration (on Windows, untick "Enhance pointer precision").</p>
       <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
-    $('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.fov=v;S.fov=v;save()}};
+    $('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.baseFov=v;S.fov=v;setRate();save()}};
     $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
   }
   if(kind==='paused'){
@@ -438,7 +458,7 @@ function screen(kind){
       <p style="font-size:14px">Each flick, how far your first stop was from the target: ${chips}<br>+ is past it, − is short of it.</p>
       <div class="actions">${main}${R.dir!==0&&R.dir!==null?`<button class="btn" id="aimlock">Lock in ${g.cur} anyway</button>`:''}<button class="btn" id="aimre">Run again at ${g.cur}</button><button class="btn" id="aimx">Close</button></div>`;
     lastTest={stage:g,val:g.cur,msg:'Flick test: '+R.msg,btn:R.dir<0?'fover':R.dir>0?'funder':R.dir===0?'fright':''};
-    const again=()=>{if(F&&cur()===g&&!g.done){A.sens=g.cur;A.vsens=g.cur*S.vert/S.hori;A.trials=[];A.t=null;screen('intro')}else aimClose()};
+    const again=()=>{if(F&&cur()===g&&!g.done){setRate();A.trials=[];A.t=null;screen('intro')}else aimClose()};
     if($('aimdo'))$('aimdo').onclick=()=>{fmove(R.dir);again()};
     if($('aimlock'))$('aimlock').onclick=()=>{fnext();aimClose()};
     $('aimre').onclick=()=>{A.trials=[];A.t=null;screen('intro')};
@@ -453,18 +473,21 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('keydown',e=>{if(A.on&&e.key==='Escape'&&!locked()&&A.state!=='run')aimClose()});
 
 function spawn(){
-  const maxOff=Math.max(20,Math.min(70,hfov()/2*0.8));
-  const off=(15+Math.random()*(maxOff-15))*(Math.random()<.5?-1:1);
+  // hipfire: targets can be off screen. ADS: inside the sight, scaled to the zoom so they look like far-away heads
+  const h=hfov()/2,sc=A.z?A.fov/A.baseFov:1,side=Math.random()<.5?-1:1;
+  let off;
+  if(A.z){const reach=A.z>1?Math.min(h,deg(Math.atan(Math.tan(rad(A.fov)/2)*0.9))):h;off=reach*(0.3+Math.random()*0.55)*side}
+  else{const maxOff=Math.max(20,Math.min(70,h*0.8));off=(15+Math.random()*(maxOff-15))*side}
   const dy=-0.15+Math.random()*0.55; // head height around eye level
   const now=performance.now();
-  A.t={yaw:wrap(A.yaw+off),pitch:deg(Math.atan2(dy,WALL)),r:deg(Math.atan(TR/WALL)),born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
+  A.t={yaw:wrap(A.yaw+off),pitch:deg(Math.atan2(dy,WALL))*sc,r:deg(Math.atan(TR/WALL))*sc,born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
   hud();
 }
 document.addEventListener('mousemove',e=>{
   if(!A.on||A.state!=='run'||!locked())return;
   const mx=e.movementX,my=e.movementY;if(Math.abs(mx)>1500||Math.abs(my)>1500)return; // ignore browser glitches
-  A.yaw=wrap(A.yaw+mx*A.sens*S.unit*K);
-  A.pitch=Math.max(-85,Math.min(85,A.pitch-my*A.vsens*S.unit*K));
+  A.yaw=wrap(A.yaw+mx*A.rate);
+  A.pitch=Math.max(-85,Math.min(85,A.pitch-my*A.vrate));
   if(A.t)A.t.s.push({t:performance.now(),y:A.yaw,p:A.pitch});
 });
 cv.addEventListener('mousedown',e=>{
@@ -532,17 +555,36 @@ function draw(){
   const d=Math.min(2,devicePixelRatio||1);
   if(A.t){
     const ta=rad(A.t.yaw),R=WALL*0.95,ty=EYE+R*Math.tan(rad(A.t.pitch)),p=proj(Math.sin(ta)*R,ty,Math.cos(ta)*R);
-    if(p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){const r=Math.max(4,f*TR/p[2]);
+    if(p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){const r=Math.max(4,f*Math.tan(rad(A.t.r)));
       ctx.fillStyle='#e8352a';ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();
       ctx.strokeStyle='#fff';ctx.lineWidth=2*d;ctx.beginPath();ctx.arc(p[0],p[1],r*0.45,0,7);ctx.stroke();
     }else{const side=wrap(A.t.yaw-A.yaw)>0?1:-1,x=side>0?W-30*d:30*d;
       ctx.fillStyle='#e8352a';ctx.beginPath();ctx.moveTo(x+side*14*d,cy);ctx.lineTo(x-side*8*d,cy-14*d);ctx.lineTo(x-side*8*d,cy+14*d);ctx.closePath();ctx.fill()}
   }
-  // crosshair
-  const fl=A.flash&&performance.now()<A.flash.until;
-  ctx.strokeStyle=fl?(A.flash.hit?'#9be59b':'#ff8a80'):'#ffffff';ctx.lineWidth=2*d;ctx.beginPath();
-  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{ctx.moveTo(cx+x*5*d,cy+y*5*d);ctx.lineTo(cx+x*13*d,cy+y*13*d)});ctx.stroke();
-  ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(cx-1*d,cy-1*d,2*d,2*d);
+  const fl=A.flash&&performance.now()<A.flash.until,fc=fl?(A.flash.hit?'#9be59b':'#ff8a80'):null;
+  if(A.z>1){ // scope: dark outside the glass, thin crosshair lines, red dot
+    const R=Math.min(W,H)*0.46;
+    ctx.fillStyle='#000';ctx.beginPath();ctx.rect(0,0,W,H);ctx.moveTo(cx+R,cy);ctx.arc(cx,cy,R,0,Math.PI*2,true);ctx.fill('evenodd');
+    ctx.strokeStyle='#111';ctx.lineWidth=10*d;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    ctx.strokeStyle='rgba(0,0,0,.85)';ctx.lineWidth=1.5*d;ctx.beginPath();
+    if(A.z>=6)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{ctx.moveTo(cx+x*R*0.02,cy+y*R*0.02);ctx.lineTo(cx+x*R,cy+y*R)}); // sniper: thin full crosshair
+    else{[[1,0],[-1,0]].forEach(([x])=>{ctx.moveTo(cx+x*R*0.12,cy);ctx.lineTo(cx+x*R,cy)});ctx.moveTo(cx,cy+R*0.12);ctx.lineTo(cx,cy+R)} // magnified: posts
+    ctx.stroke();
+  }
+  if(A.z){
+    const rc=fc||'#ff2a1f';ctx.fillStyle=ctx.strokeStyle=rc;ctx.shadowColor=rc;ctx.shadowBlur=8*d;
+    if(A.z>1&&A.z<6){ // magnified sight: lit chevron, tip on the aim point
+      ctx.lineWidth=2.5*d;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(cx-9*d,cy+11*d);ctx.lineTo(cx,cy);ctx.lineTo(cx+9*d,cy+11*d);ctx.stroke();
+    }else{ // 1.0x holo: dot inside a ring; 8x: small dot
+      ctx.beginPath();ctx.arc(cx,cy,(A.z>=6?1.8:2.5)*d,0,Math.PI*2);ctx.fill();
+      if(A.z===1){ctx.globalAlpha=.6;ctx.lineWidth=1.5*d;ctx.beginPath();ctx.arc(cx,cy,16*d,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
+    }
+    ctx.shadowBlur=0;
+  }else{ // hipfire crosshair
+    ctx.strokeStyle=fc||'#ffffff';ctx.lineWidth=2*d;ctx.beginPath();
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{ctx.moveTo(cx+x*5*d,cy+y*5*d);ctx.lineTo(cx+x*13*d,cy+y*13*d)});ctx.stroke();
+    ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(cx-1*d,cy-1*d,2*d,2*d);
+  }
 }
 $('ftgo').onclick=aimOpen;
 render();
