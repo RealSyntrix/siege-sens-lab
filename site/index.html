@@ -448,7 +448,7 @@ const hipLocked=()=>F.st[0].key==='hip'?F.st[0].cur:F.hip;
 function setRate(){
   const g=A.stage,hip=g.key==='hip'?g.cur:hipLocked();
   A.z=zoomOf(g.key);A.sens=g.cur;A.hip=hip;
-  A.fov=A.z?deg(2*Math.atan(Math.tan(rad(A.baseFov)/2)/A.z)):A.baseFov;
+  A.fov=A.z?A.baseFov/A.z:A.baseFov; // Siege divides FOV straight by the zoom (2.5x at FOV 90 = 36°), checked against in-game feel
   const gain=A.z?(g.cur/50)*(A.fov/A.baseFov):1;
   A.rate=hip*S.unit*K*gain;A.vrate=A.rate*S.vert/S.hori;
 }
