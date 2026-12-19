@@ -47,8 +47,8 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 .chip{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .chip .n{opacity:.7;margin-left:4px;font-weight:400}
-.ctrl{display:grid;grid-template-columns:110px 110px minmax(0,1fr) 190px;gap:12px;align-items:end}
-@media(max-width:760px){.ctrl{grid-template-columns:1fr 1fr}.ctrl .wide{grid-column:1/-1}}
+.ctrl{display:grid;grid-template-columns:100px 100px 120px minmax(0,1fr) 190px;gap:12px;align-items:end}
+@media(max-width:760px){.ctrl{grid-template-columns:repeat(3,minmax(0,1fr))}.ctrl .wide{grid-column:1/-1}}
 .plist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
 .prow{display:grid;grid-template-columns:minmax(190px,2fr) 62px 74px 78px minmax(130px,1.3fr) 72px 92px minmax(120px,1.4fr);gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
 .prow:first-child{border-top:0}
@@ -106,6 +106,7 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
   <div class="g3">
     <div><label for="dpi">Your DPI</label><input type="number" id="dpi" min="50" step="50" placeholder="800"></div>
     <div><label for="sens">Your sens</label><input type="number" id="sens" min="1" step="1" placeholder="10"></div>
+    <div><label for="mult">Your multiplier <span class="hint">· default 0.02</span></label><input type="number" id="mult" min="0.0001" step="0.001" value="0.02"></div>
   </div>
   <p class="cmp" id="out" aria-live="polite">Enter your DPI and sens to compare with Jigsaw.</p>
 </div>
@@ -128,18 +129,18 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
 {
 const PCM=49.8728,PN="Jigsaw",FLAG=false;
 const $=id=>document.getElementById(id);const K=0.28647889757,cm360=(s,d,m=0.02)=>360/(s*m*K)/d*2.54;
-try{const s=JSON.parse(localStorage.getItem('sensLab')||'{}');if(s.dpi)$('dpi').value=s.dpi;if(s.hori)$('sens').value=s.hori}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('sensLab')||'{}');if(s.dpi)$('dpi').value=s.dpi;if(s.hori)$('sens').value=s.hori;if(s.unit)$('mult').value=s.unit}catch(e){}
 function go(){
-  const d=parseFloat($('dpi').value),s=parseFloat($('sens').value);
+  const d=parseFloat($('dpi').value),s=parseFloat($('sens').value),mv=parseFloat($('mult').value),m=mv>0?mv:0.02,nd=Math.abs(m-0.02)>1e-9;
   if(!(d>0&&s>0))return;
-  const me=cm360(s,d),r=PCM/me,match=360/(PCM/2.54*d)/(0.02*K);
+  const me=cm360(s,d,m),r=PCM/me,match=360/(PCM/2.54*d)/(m*K);
   const rel=Math.abs(r-1)<0.03?`You and ${PN} turn at almost exactly the same speed.`:
     `${PN}'s sens is ${r>1?'slower':'faster'} than yours: they move the mouse ${r>1?r.toFixed(2)+'× as far as you':'only '+Math.round(r*100)+'% as far as you'} for a full turn.`;
   $('out').innerHTML=FLAG?`You turn at <b>${me.toFixed(1)} cm/360</b>. ${PN}'s listed settings look unusual, so this comparison may not be accurate.`:
-    `You turn at <b>${me.toFixed(1)} cm/360</b>, ${PN} turns at <b>${PCM.toFixed(1)} cm</b>. ${rel} To match ${PN} at ${d} DPI, set your sens to <b>${match.toFixed(2)}</b>${Math.abs(match-Math.round(match))>0.05?` (closest whole number: ${Math.max(1,Math.round(match))})`:''}.`;
-  try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=d;st.hori=s;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
+    `You turn at <b>${me.toFixed(1)} cm/360</b>, ${PN} turns at <b>${PCM.toFixed(1)} cm</b>. ${rel} To match ${PN} at ${d} DPI${nd?` and your ${m} multiplier`:''}, set your sens to <b>${match.toFixed(2)}</b>${Math.abs(match-Math.round(match))>0.05?` (closest whole number: ${Math.max(1,Math.round(match))})`:''}.`;
+  try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=d;st.hori=s;st.unit=m;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
 }
-['dpi','sens'].forEach(id=>$(id).addEventListener('input',go));go();
+['dpi','sens','mult'].forEach(id=>$(id).addEventListener('input',go));go();
 
 }
 </script>

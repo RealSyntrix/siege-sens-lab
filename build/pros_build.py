@@ -110,8 +110,8 @@ PROS_CSS = r"""
 .chip{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .chip .n{opacity:.7;margin-left:4px;font-weight:400}
-.ctrl{display:grid;grid-template-columns:110px 110px minmax(0,1fr) 190px;gap:12px;align-items:end}
-@media(max-width:760px){.ctrl{grid-template-columns:1fr 1fr}.ctrl .wide{grid-column:1/-1}}
+.ctrl{display:grid;grid-template-columns:100px 100px 120px minmax(0,1fr) 190px;gap:12px;align-items:end}
+@media(max-width:760px){.ctrl{grid-template-columns:repeat(3,minmax(0,1fr))}.ctrl .wide{grid-column:1/-1}}
 .plist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
 .prow{display:grid;grid-template-columns:minmax(190px,2fr) 62px 74px 78px minmax(130px,1.3fr) 72px 92px minmax(120px,1.4fr);gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
 .prow:first-child{border-top:0}
@@ -179,7 +179,7 @@ chips = '<button class="chip" data-r="all" aria-pressed="true">All<span class="n
 body = f'''<div class="hero">
   <div>
     <h1>R6 pro settings</h1>
-    <p style="margin:0">Sens, DPI, ADS, FOV and mouse for <b>{len(players)} Rainbow Six Siege pros</b> across every major region, converted to cm/360 so you can compare them fairly. Enter your own sens to see where you land and which pros play closest to you.</p>
+    <p style="margin:0">Sens, DPI, ADS, FOV and mouse for <b>{len(players)} Rainbow Six Siege pros</b> across every major region, converted to cm/360 so you can compare them fairly. Enter your own sens (and multiplier, if you changed it) to see where you land and which pros play closest to you.</p>
   </div>
   <div class="tiles">
     <div class="tile"><div class="lab">Pros tracked</div><div class="big r">{len(players)}</div><div class="sub">{len(set(p["team"] for p in players))} teams, {len([c for c in REGION_ORDER if rc[c]])} regions</div></div>
@@ -200,6 +200,7 @@ body = f'''<div class="hero">
   <div class="ctrl">
     <div><label for="dpi">Your DPI</label><input type="number" id="dpi" min="50" step="50" placeholder="800"></div>
     <div><label for="sens">Your sens</label><input type="number" id="sens" min="1" step="1" placeholder="10"></div>
+    <div><label for="mult">Multiplier</label><input type="number" id="mult" min="0.0001" step="0.001" value="0.02"></div>
     <div class="wide"><label for="q">Search player, team or mouse</label><input type="search" id="q" placeholder="e.g. G2, Shaiiko or Superstrike"></div>
     <div class="wide"><label for="sort">Sort by</label><select id="sort"><option value="n">Name</option><option value="cm">cm/360 (fast to slow)</option><option value="-cm">cm/360 (slow to fast)</option><option value="e">eDPI (low to high)</option><option value="t">Team</option><option value="dpi">DPI (low to high)</option><option value="-dpi">DPI (high to low)</option><option value="-e">eDPI (high to low)</option><option value="-n">Name (Z to A)</option><option value="close">Closest to my sens</option></select></div>
   </div>
@@ -230,7 +231,7 @@ const K=0.28647889757,cm360=(s,d,m=0.02)=>360/(s*m*K)/d*2.54;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXCM=80;let region='all',me=null;
 const REG={na:'NA',eu:'EU',sa:'SA',apac:'APAC N',asia:'Asia',oce:'OCE',cn:'China'};
-try{const s=JSON.parse(localStorage.getItem('sensLab')||'{}');if(s.dpi)$('dpi').value=s.dpi;if(s.hori)$('sens').value=s.hori}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('sensLab')||'{}');if(s.dpi)$('dpi').value=s.dpi;if(s.hori)$('sens').value=s.hori;if(s.unit)$('mult').value=s.unit}catch(e){}
 const hr=location.hash.slice(1);if(REG[hr])region=hr;
 function row(p){
   const w=Math.min(100,p.cm/MAXCM*100).toFixed(1);
@@ -246,8 +247,8 @@ function row(p){
   <span class="c-mouse mouse" title="${esc(p.mo)}">${esc(p.mo||'–')}</span></a>`;
 }
 function render(){
-  const dpi=parseFloat($('dpi').value),s=parseFloat($('sens').value);
-  me=dpi>0&&s>0?cm360(s,dpi):null;
+  const dpi=parseFloat($('dpi').value),s=parseFloat($('sens').value),m=parseFloat($('mult').value)>0?parseFloat($('mult').value):0.02;
+  me=dpi>0&&s>0?cm360(s,dpi,m):null;
   const q=$('q').value.trim().toLowerCase();
   let list=P.filter(p=>(region==='all'||p.r===region)&&(!q||[p.n,p.t,p.mo].some(x=>x.toLowerCase().includes(q))));
   const sv=$('sort').value;
@@ -262,9 +263,9 @@ function render(){
   if(me){
     const slower=good.filter(p=>p.cm>me+0.05).length,faster=good.filter(p=>p.cm<me-0.05).length,pS=Math.round(slower/good.length*100),pF=Math.round(faster/good.length*100);
     const close=[...good].sort((a,b)=>Math.abs(a.cm-me)-Math.abs(b.cm-me)).slice(0,3);
-    $('you').innerHTML=`You turn at <b>${me.toFixed(1)} cm/360</b>. ${pS}% of pros use a slower sens than you and ${pF}% use a faster one. Closest to you: `+close.map(p=>`<a href="/pros/${p.s}.html">${esc(p.n)}</a> (${p.cm.toFixed(1)})`).join(', ')+'.';
+    $('you').innerHTML=`You turn at <b>${me.toFixed(1)} cm/360</b>${Math.abs(m-0.02)>1e-9?` (same as ${(s*m/0.02).toFixed(2)} sens at the default 0.02)`:''}. ${pS}% of pros use a slower sens than you and ${pF}% use a faster one. Closest to you: `+close.map(p=>`<a href="/pros/${p.s}.html">${esc(p.n)}</a> (${p.cm.toFixed(1)})`).join(', ')+'.';
     $('youlab').textContent='The red line is you';
-    try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=dpi;st.hori=s;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
+    try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=dpi;st.hori=s;st.unit=m;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
   }else{$('you').textContent='';$('youlab').textContent='Enter your sens below to see yourself on the chart'}
   hist();
 }
@@ -288,7 +289,7 @@ function hist(){
 const ro=new ResizeObserver(hist);ro.observe(fig);
 document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{region=c.dataset.r;history.replaceState(null,'',region==='all'?location.pathname:'#'+region);render()});
 document.querySelectorAll('.prow.head button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,sel=$('sort');sel.value=sel.value===k?'-'+k:k;render()});
-['dpi','sens','q','sort'].forEach(id=>$(id).addEventListener('input',render));
+['dpi','sens','mult','q','sort'].forEach(id=>$(id).addEventListener('input',render));
 render();
 """
 open(os.path.join(D, 'pros.html'), 'w').write(
@@ -366,6 +367,7 @@ for p in players:
   <div class="g3">
     <div><label for="dpi">Your DPI</label><input type="number" id="dpi" min="50" step="50" placeholder="800"></div>
     <div><label for="sens">Your sens</label><input type="number" id="sens" min="1" step="1" placeholder="10"></div>
+    <div><label for="mult">Your multiplier <span class="hint">· default 0.02</span></label><input type="number" id="mult" min="0.0001" step="0.001" value="0.02"></div>
   </div>
   <p class="cmp" id="out" aria-live="polite">Enter your DPI and sens to compare with {n}.</p>
 </div>
@@ -381,18 +383,18 @@ for p in players:
 '''
     pjs = f"const PCM={p['cm']:.4f},PN={json.dumps(p['dname'])},FLAG={'true' if p['flag'] else 'false'};" + r"""
 const $=id=>document.getElementById(id);const K=0.28647889757,cm360=(s,d,m=0.02)=>360/(s*m*K)/d*2.54;
-try{const s=JSON.parse(localStorage.getItem('sensLab')||'{}');if(s.dpi)$('dpi').value=s.dpi;if(s.hori)$('sens').value=s.hori}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('sensLab')||'{}');if(s.dpi)$('dpi').value=s.dpi;if(s.hori)$('sens').value=s.hori;if(s.unit)$('mult').value=s.unit}catch(e){}
 function go(){
-  const d=parseFloat($('dpi').value),s=parseFloat($('sens').value);
+  const d=parseFloat($('dpi').value),s=parseFloat($('sens').value),mv=parseFloat($('mult').value),m=mv>0?mv:0.02,nd=Math.abs(m-0.02)>1e-9;
   if(!(d>0&&s>0))return;
-  const me=cm360(s,d),r=PCM/me,match=360/(PCM/2.54*d)/(0.02*K);
+  const me=cm360(s,d,m),r=PCM/me,match=360/(PCM/2.54*d)/(m*K);
   const rel=Math.abs(r-1)<0.03?`You and ${PN} turn at almost exactly the same speed.`:
     `${PN}'s sens is ${r>1?'slower':'faster'} than yours: they move the mouse ${r>1?r.toFixed(2)+'× as far as you':'only '+Math.round(r*100)+'% as far as you'} for a full turn.`;
   $('out').innerHTML=FLAG?`You turn at <b>${me.toFixed(1)} cm/360</b>. ${PN}'s listed settings look unusual, so this comparison may not be accurate.`:
-    `You turn at <b>${me.toFixed(1)} cm/360</b>, ${PN} turns at <b>${PCM.toFixed(1)} cm</b>. ${rel} To match ${PN} at ${d} DPI, set your sens to <b>${match.toFixed(2)}</b>${Math.abs(match-Math.round(match))>0.05?` (closest whole number: ${Math.max(1,Math.round(match))})`:''}.`;
-  try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=d;st.hori=s;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
+    `You turn at <b>${me.toFixed(1)} cm/360</b>, ${PN} turns at <b>${PCM.toFixed(1)} cm</b>. ${rel} To match ${PN} at ${d} DPI${nd?` and your ${m} multiplier`:''}, set your sens to <b>${match.toFixed(2)}</b>${Math.abs(match-Math.round(match))>0.05?` (closest whole number: ${Math.max(1,Math.round(match))})`:''}.`;
+  try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=d;st.hori=s;st.unit=m;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
 }
-['dpi','sens'].forEach(id=>$(id).addEventListener('input',go));go();
+['dpi','sens','mult'].forEach(id=>$(id).addEventListener('input',go));go();
 """
     title = f"{p['dname']} R6 settings: sens, DPI & ADS"
     desc = (f"{p['name']} ({p['team']}) Rainbow Six Siege settings: {sens_short} sens at {p['dpi']} DPI, "

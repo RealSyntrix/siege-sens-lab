@@ -62,6 +62,20 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
 .foot{font-size:13px;color:var(--mute);margin-top:22px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.swipe,.mouse{transition:none}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two label{margin-top:14px}
+.duel button.rec,.btn.rec{border-color:var(--red);box-shadow:0 0 0 3px rgba(232,53,42,.35)}
+.ftest{border:1px dashed var(--line);border-radius:10px;padding:14px;margin:14px 0}
+.ftest h3{font:700 22px "Barlow Condensed",sans-serif;margin:0 0 4px}
+#ftres{margin:10px 0 0;font-weight:600}
+#aim{position:fixed;inset:0;z-index:50;background:#05090d;color:#eef3f7}
+#aim canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#aim .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;font:600 15px Barlow,sans-serif;background:linear-gradient(#05090dcc,transparent);pointer-events:none}
+#aim .scr{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,9,13,.82);padding:16px}
+#aim .scr>div{max-width:540px;width:100%;background:#15232f;border:1px solid #26394a;border-radius:12px;padding:22px}
+#aim .scr h2{margin:0 0 8px}#aim .scr p{margin:0 0 10px;color:#9fb1bf}#aim .scr b{color:#eef3f7}
+#aim .scr .btn{background:#0d1720;color:#eef3f7;border-color:#26394a}#aim .scr .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+#aim .scr input{background:#0d1720;color:#eef3f7;border-color:#26394a;max-width:120px}
+#aim table td{border-color:#26394a}
 </style>
 </head>
 <body>
@@ -150,10 +164,16 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
   <section id="p-find" hidden>
     <div class="card">
       <h2>Sens finder</h2>
-      <p class="lede" style="margin-bottom:8px">Your ADS speed is your hipfire sens times your ADS value, so changing hipfire also changes how ADS feels. That's why this goes in order: lock in hipfire first, then tune ADS on top of it. Each round, play a few minutes of T-Hunt and say how your flicks feel. The steps get smaller until you land on your sweet spot.</p>
+      <p class="lede" style="margin-bottom:8px">Your ADS speed is your hipfire sens times your ADS value, so changing hipfire also changes how ADS feels. That's why this goes in order: lock in hipfire first, then tune ADS on top of it. Each round, run the quick flick test right here (or play a few minutes of T-Hunt) and it tells you if you're overflicking or underflicking. The steps get smaller until you land on your sweet spot.</p>
       <div id="f-start">
-        <label for="fstart">Current horizontal sens</label>
+        <div class="two">
+          <div><label for="fdpi">Mouse DPI</label><input type="number" id="fdpi" min="100" max="32000" step="50"></div>
+          <div><label for="funit">Multiplier <span class="hint">· GameSettings.ini</span></label><input type="number" id="funit" min="0.0001" max="1" step="0.001"></div>
+        </div>
+        <div class="presets" id="funitp"><button data-u="0.02">0.02 default</button><button data-u="0.01">0.01</button><button data-u="0.002">0.002</button><button data-u="0.001">0.001</button></div>
+        <label for="fstart">Current horizontal sens <span class="hint" id="fnorm"></span></label>
         <div class="row"><input type="range" id="fstart-r" min="1" max="40" step="1"><input type="number" id="fstart" min="1" max="100" step="1"></div>
+        <p class="tip">Changed <b>MouseSensitivityMultiplierUnit</b> in GameSettings.ini? Enter it above so every number here matches what you type in game. A smaller multiplier like 0.002 gives you 10× finer steps, so the finder can land closer to your exact sweet spot.</p>
         <label>ADS mode in game</label>
         <div class="presets" id="fmode"><button data-m="std" class="on">Standard (one value)</button><button data-m="adv">Advanced (per zoom)</button></div>
         <label>What to tune</label>
@@ -167,6 +187,13 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
         <div class="lab" id="fround"></div>
         <div class="card" style="text-align:center;margin:12px 0"><span class="lab" id="fwhatset"></span><span class="big" id="fcur" style="display:block;color:var(--red)">–</span><span class="lab" id="fcur-c"></span></div>
         <p class="lab" style="margin:0" id="fhow"></p>
+        <div class="ftest" id="ftest">
+          <h3>Test it right here</h3>
+          <p class="lab" style="margin:0">8 quick flicks in your browser at this exact sens, DPI and multiplier. We track every flick and tell you if you're going past targets or stopping short, so you don't have to guess.</p>
+          <div class="actions"><button class="btn primary" id="ftgo">Start flick test</button></div>
+          <p id="ftres" aria-live="polite"></p>
+        </div>
+        <p class="lab" id="ftnone" hidden></p>
         <div class="duel">
           <button id="fover"><span class="big" style="font-size:28px">Overflicking</span><span class="lab">Going past the target, so lower it</span></button>
           <button id="funder"><span class="big" style="font-size:28px">Underflicking</span><span class="lab">Stopping short, so raise it</span></button>
@@ -177,10 +204,16 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
         <h2>Your settings</h2>
         <table><tbody id="fsum"></tbody></table>
         <div class="actions"><button class="btn primary" id="fapply">Use these in the calculator</button><button class="btn" id="fundo2">Undo</button><button class="btn" id="freset2">Start over</button></div>
-        <p class="tip">Siege's sliders only go in whole numbers. If hipfire lands between two numbers, nudge your DPI a little instead, for example 800 to 850.</p>
+        <p class="tip">Siege's sliders only go in whole numbers. If hipfire lands between two numbers, nudge your DPI a little (for example 800 to 850), or lower your multiplier to 0.002 and multiply your sens by 10 for much finer steps.</p>
       </div>
     </div>
   </section>
+
+  <div id="aim" hidden>
+    <canvas id="aimc"></canvas>
+    <div class="hud"><span id="aimhud"></span><span id="aimhud2"></span></div>
+    <div class="scr" id="aimscr"><div id="aimbox"></div></div>
+  </div>
 
   <p class="foot">Hipfire math: degrees per mouse count = sens × multiplier × 0.2865 (0.00573 per sens at the default 0.02). ADS values are starting points, not exact matches. Always confirm in game.</p>
 </main>
@@ -215,7 +248,10 @@ function pair(key){
 }
 const setDpi=pair('dpi'),setHori=pair('hori'),setVert=pair('vert'),setBase=pair('base'),setPad=pair('pad');
 document.querySelectorAll('[data-for=pad] button').forEach(b=>b.onclick=()=>setPad(b.dataset.p));
-$('unit').value=S.unit;$('unit').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){S.unit=v;render()}});
+$('unit').value=S.unit;$('unit').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){S.unit=v;$('funit').value=v;render()}});
+const isDef=()=>Math.abs(S.unit-0.02)<1e-9;
+const eqSens=s=>s*S.unit/0.02; // same feel at the default 0.02
+const eDPI=()=>Math.round(S.dpi*eqSens(S.hori));
 
 document.querySelectorAll('[data-for=dpi] button').forEach(b=>b.onclick=()=>setDpi(b.textContent));
 document.querySelectorAll('#vpresets button').forEach(b=>b.onclick=()=>setVert(Math.max(1,Math.round(S.hori*b.dataset.v))));
@@ -226,7 +262,12 @@ $('base').addEventListener('input',()=>{S.sc={};render()});$('base-r').addEventL
 function render(){
   const hc=cm360(S.hori,S.dpi,S.unit), vr=S.vert/S.hori;
   $('r-cm').innerHTML=fmt(hc)+'<small>cm</small>';
-  $('r-edpi').textContent=Math.round(S.dpi*S.hori);
+  $('r-edpi').textContent=eDPI();
+  const mx=S.unit<0.015?100:40;['hori-r','vert-r','fstart-r'].forEach(id=>{$(id).max=mx});
+  if(document.activeElement!==$('fdpi'))$('fdpi').value=S.dpi;
+  if(document.activeElement!==$('funit'))$('funit').value=S.unit;
+  document.querySelectorAll('#funitp button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.u-S.unit)<1e-9));
+  fnorm();
   const sc=allScopes();
   $('r-ads').innerHTML=Math.round(vr*100)+'<small>%</small>';
   $('vratio').textContent=Math.round(vr*100)+'% of horizontal';
@@ -251,7 +292,7 @@ function render(){
 
 $('copy').onclick=async()=>{
   const ads=allScopes().map(([z,v])=>`${z} ${v}`).join(', ');
-  const t=`Siege settings: ${S.dpi} DPI | Horizontal ${S.hori} | Vertical ${S.vert} | ADS ${ads} | eDPI ${Math.round(S.dpi*S.hori)} | ${fmt(cm360(S.hori,S.dpi,S.unit))} cm/360`;
+  const t=`Siege settings: ${S.dpi} DPI | Horizontal ${S.hori} | Vertical ${S.vert}${isDef()?'':' | Multiplier '+S.unit} | ADS ${ads} | eDPI ${eDPI()} | ${fmt(cm360(S.hori,S.dpi,S.unit))} cm/360`;
   try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('copied').textContent=t}
 };
 
@@ -262,7 +303,15 @@ tabs.forEach(([t,p])=>$(t).onclick=()=>tabs.forEach(([t2,p2])=>{$(t2).setAttribu
 // sens finder: staged (hipfire, then ADS), overflick lowers, underflick raises, steps shrink
 const ROUNDS=8;let F=null,fMode='std',fWhat='both';
 const fs=$('fstart'),fr=$('fstart-r');fs.value=fr.value=S.hori;
-fs.oninput=()=>fr.value=fs.value;fr.oninput=()=>fs.value=fr.value;
+function fnorm(){
+  const s=parseFloat(fs.value);
+  $('fnorm').textContent=Number.isFinite(s)&&s>0?`· ${fmt(cm360(s,S.dpi,S.unit))} cm/360`+(isDef()?'':`, same as ${fmt(eqSens(s),2)} at 0.02`):'';
+}
+fs.oninput=()=>{fr.value=fs.value;fnorm()};fr.oninput=()=>{fs.value=fr.value;fnorm()};
+$('fdpi').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0)setDpi(v)});
+const setUnit=v=>{v=parseFloat(v);if(!(v>0))return;S.unit=v;$('unit').value=v;render()};
+$('funit').addEventListener('input',e=>setUnit(e.target.value));
+document.querySelectorAll('#funitp button').forEach(b=>b.onclick=()=>{$('funit').value=b.dataset.u;setUnit(b.dataset.u)});
 const pick=(id,cb)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));cb(b)});
 pick('fmode',b=>fMode=b.dataset.m);pick('fwhat',b=>fWhat=b.dataset.w);
 function mkStage(key,label,start,min,max,how){start=Math.max(min,Math.min(max,Math.round(start)));return{key,label,how,min,max,lo:Math.max(min,start*0.5),hi:Math.min(max,start*1.5),cur:start,hist:[],done:false}}
@@ -287,14 +336,22 @@ function fshow(){
   $('f-start').hidden=true;
   if(F.st.every(x=>x.done)){$('f-run').hidden=true;$('f-done').hidden=false;
     $('fsum').innerHTML=F.st.map(g=>`<tr><td>${g.label}</td><td class="n"><b>${g.skipped?'skipped':g.cur}</b></td></tr>`).join('')+
-      (F.st[0].key==='hip'&&!F.st[0].skipped?`<tr><td>Hipfire 360°</td><td class="n">${fmt(cm360(F.st[0].cur,S.dpi,S.unit))} cm</td></tr>`:'');return}
+      (F.st[0].key==='hip'&&!F.st[0].skipped?`<tr><td>Hipfire 360°</td><td class="n">${fmt(cm360(F.st[0].cur,S.dpi,S.unit))} cm</td></tr>`:'')+
+      `<tr><td>DPI</td><td class="n">${S.dpi}</td></tr>`+
+      (isDef()?'':`<tr><td>Multiplier</td><td class="n">${S.unit}</td></tr>`+(F.st[0].key==='hip'&&!F.st[0].skipped?`<tr><td>Same hipfire at the default 0.02</td><td class="n">${fmt(eqSens(F.st[0].cur),2)}</td></tr>`:''));return}
   $('f-done').hidden=true;$('f-run').hidden=false;
   const g=cur(),r=g.hist.length;
   $('fstages').innerHTML=F.st.map((x,j)=>`<button class="${j===F.i?'on':''}" tabindex="-1">${x.done?'✓ ':''}${x.label}</button>`).join('');
   $('fwhatset').textContent=`Set in game: ${g.key==='hip'?'horizontal sens':g.key==='std'?'Standard ADS Sensitivity':g.key+' Magnification'}`;
   $('fcur').textContent=g.cur;
   const hipNow=F.st[0].key==='hip'?F.st[0].cur:F.hip;
-  $('fcur-c').textContent=g.key==='hip'?fmt(cm360(g.cur,S.dpi,S.unit))+' cm/360 at '+S.dpi+' DPI':`Keep hipfire locked at ${hipNow}`;
+  $('fcur-c').textContent=g.key==='hip'?fmt(cm360(g.cur,S.dpi,S.unit))+' cm/360 at '+S.dpi+' DPI'+(isDef()?'':`, ${S.unit} multiplier`):`Keep hipfire locked at ${hipNow}`;
+  document.querySelectorAll('.rec').forEach(b=>b.classList.remove('rec'));
+  if(lastTest&&lastTest.stage===g&&lastTest.val===g.cur){$('ftres').textContent=lastTest.msg;const b=$(lastTest.btn);if(b)b.classList.add('rec')}else $('ftres').textContent='';
+  const canTest=aimOK&&g.key==='hip';
+  $('ftest').hidden=!canTest;
+  $('ftnone').hidden=canTest;
+  $('ftnone').textContent=g.key!=='hip'?'ADS feel depends on Siege\'s scopes and recoil, so test this one in T-Hunt and pick below.':'The in-browser flick test needs a mouse on a computer. Play a few minutes of T-Hunt and pick below.';
   $('fhow').textContent=g.how+' How are your flicks?';
   $('fround').textContent=`${g.label}: round ${r+1} of up to ${ROUNDS}`;
   $('fsteps').innerHTML=Array.from({length:ROUNDS},(_,i)=>`<i class="${i<r?'done':''}"></i>`).join('');
@@ -319,6 +376,175 @@ $('fapply').onclick=()=>{
   render();$('t-calc').click()};
 
 $('scopes').addEventListener('input',e=>{const z=e.target.dataset.z;const v=parseFloat(e.target.value);if(z&&v>0){S.sc[z]=clampA(v);render()}});
+
+// ---------- in-browser flick test (hipfire) ----------
+// Uses pointer lock so raw mouse counts turn the view exactly like Siege does:
+// degrees per count = sens × multiplier × 0.2865
+const aimOK=matchMedia('(pointer:fine)').matches&&'requestPointerLock' in Element.prototype;
+let lastTest=null;
+const A={on:false,state:'off'};
+const cv=$('aimc'),ctx=cv.getContext('2d');
+const FLICKS=8,TR=0.22,WALL=10,EYE=1.6,TIMEOUT=5000;
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,wrap=a=>((a%360)+540)%360-180;
+const hfov=()=>deg(2*Math.atan(Math.tan(rad(A.fov)/2)*innerWidth/innerHeight));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const locked=()=>document.pointerLockElement===cv;
+
+function aimOpen(){
+  if(!F)return;const g=cur();if(!g||g.key!=='hip')return;
+  Object.assign(A,{on:true,stage:g,sens:g.cur,vsens:g.cur*S.vert/S.hori,fov:Math.min(90,Math.max(60,S.fov||90)),yaw:0,pitch:0,trials:[],t:null});
+  $('aim').hidden=false;document.body.style.overflow='hidden';size();screen('intro');requestAnimationFrame(loop);
+}
+function aimClose(){
+  A.on=false;A.state='off';if(locked())document.exitPointerLock();
+  $('aim').hidden=true;document.body.style.overflow='';if(F)fshow();
+}
+async function lock(){
+  try{const p=cv.requestPointerLock({unadjustedMovement:true});if(p&&p.then)await p}
+  catch(e){try{const p=cv.requestPointerLock();if(p&&p.then)await p}catch(e2){}}
+}
+function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
+addEventListener('resize',()=>{if(A.on)size()});
+
+function hud(){
+  const cmTxt=fmt(cm360(A.sens,S.dpi,S.unit));
+  $('aimhud').textContent=`Flick ${Math.min(FLICKS,A.trials.length+1)} of ${FLICKS} · Sens ${A.sens} · ${S.dpi} DPI${isDef()?'':' · ×'+S.unit} · ${cmTxt} cm/360`;
+  $('aimhud2').textContent='Esc to pause';
+}
+function screen(kind){
+  A.state=kind;const box=$('aimbox'),mult=isDef()?'':` with a <b>${S.unit}</b> multiplier`;
+  $('aimscr').hidden=kind==='run';
+  if(kind==='run'){hud();return}
+  if(kind==='intro'){
+    box.innerHTML=`<h2>Flick test</h2>
+      <p>Testing <b>${A.sens}</b> horizontal sens at <b>${S.dpi} DPI</b>${mult}. That's <b>${fmt(cm360(A.sens,S.dpi,S.unit))} cm/360</b>, exactly how it turns in Siege.</p>
+      <p>A target pops up to the side. Flick to it in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. ${FLICKS} targets.</p>
+      <label for="aimfov">Your Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="aimfov" min="60" max="90" step="1" value="${A.fov}">
+      <p style="font-size:14px;margin-top:12px">For accurate results, turn off mouse acceleration (on Windows, untick "Enhance pointer precision").</p>
+      <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
+    $('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.fov=v;S.fov=v;save()}};
+    $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
+  }
+  if(kind==='paused'){
+    box.innerHTML=`<h2>Paused</h2><p>${A.trials.length} of ${FLICKS} flicks done.</p>
+      <div class="actions"><button class="btn primary" id="aimgo">Resume</button><button class="btn" id="aimx">Quit test</button></div>`;
+    $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
+  }
+  if(kind==='result'){
+    const R=verdict();A.result=R;
+    const g=A.stage,chips=A.trials.map(x=>x.valid?`<span style="color:${x.cls==='over'?'#ff8a80':x.cls==='under'?'#80c8ff':'#9be59b'}">${x.e>0?'+':''}${Math.round(x.e*100)}%</span>`:'<span>–</span>').join(' · ');
+    const main=R.dir<0?`<button class="btn primary" id="aimdo">Lower it and test again</button>`:R.dir>0?`<button class="btn primary" id="aimdo">Raise it and test again</button>`:R.dir===0?`<button class="btn primary" id="aimlock">Lock in ${g.cur}</button>`:'';
+    box.innerHTML=`<h2>${R.title}</h2><p>${R.msg}</p>
+      <p style="font-size:14px">Each flick, how far your first stop was from the target: ${chips}<br>+ is past it, − is short of it.</p>
+      <div class="actions">${main}${R.dir!==0&&R.dir!==null?`<button class="btn" id="aimlock">Lock in ${g.cur} anyway</button>`:''}<button class="btn" id="aimre">Run again at ${g.cur}</button><button class="btn" id="aimx">Close</button></div>`;
+    lastTest={stage:g,val:g.cur,msg:'Flick test: '+R.msg,btn:R.dir<0?'fover':R.dir>0?'funder':R.dir===0?'fright':''};
+    const again=()=>{if(F&&cur()===g&&!g.done){A.sens=g.cur;A.vsens=g.cur*S.vert/S.hori;A.trials=[];A.t=null;screen('intro')}else aimClose()};
+    if($('aimdo'))$('aimdo').onclick=()=>{fmove(R.dir);again()};
+    if($('aimlock'))$('aimlock').onclick=()=>{fnext();aimClose()};
+    $('aimre').onclick=()=>{A.trials=[];A.t=null;screen('intro')};
+    $('aimx').onclick=aimClose;
+  }
+}
+document.addEventListener('pointerlockchange',()=>{
+  if(!A.on)return;
+  if(locked()){if(A.state!=='run'){screen('run');if(!A.t)spawn()}}
+  else if(A.state==='run')screen('paused');
+});
+document.addEventListener('keydown',e=>{if(A.on&&e.key==='Escape'&&!locked()&&A.state!=='run')aimClose()});
+
+function spawn(){
+  const maxOff=Math.max(20,Math.min(70,hfov()/2*0.8));
+  const off=(15+Math.random()*(maxOff-15))*(Math.random()<.5?-1:1);
+  const dy=-0.15+Math.random()*0.55; // head height around eye level
+  const now=performance.now();
+  A.t={yaw:wrap(A.yaw+off),pitch:deg(Math.atan2(dy,WALL)),r:deg(Math.atan(TR/WALL)),born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
+  hud();
+}
+document.addEventListener('mousemove',e=>{
+  if(!A.on||A.state!=='run'||!locked())return;
+  const mx=e.movementX,my=e.movementY;if(Math.abs(mx)>1500||Math.abs(my)>1500)return; // ignore browser glitches
+  A.yaw=wrap(A.yaw+mx*A.sens*S.unit*K);
+  A.pitch=Math.max(-85,Math.min(85,A.pitch-my*A.vsens*S.unit*K));
+  if(A.t)A.t.s.push({t:performance.now(),y:A.yaw,p:A.pitch});
+});
+cv.addEventListener('mousedown',e=>{
+  if(e.button!==0||A.state!=='run'||!locked()||!A.t)return;
+  const t=A.t,hit=Math.hypot(wrap(A.yaw-t.yaw),A.pitch-t.pitch)<=t.r*1.15;
+  const r=analyze(t);r.hit=hit;A.trials.push(r);A.flash={hit,until:performance.now()+180};A.t=null;
+  if(A.trials.length>=FLICKS){document.exitPointerLock();screen('result')}else setTimeout(()=>{if(A.on&&A.state==='run'&&!A.t)spawn()},320);
+});
+// find where the first fast movement stopped, measured along the line to the target
+function analyze(t){
+  const s=t.s,s0=s[0],dx=wrap(t.yaw-s0.y),dz=t.pitch-s0.p,D=Math.hypot(dx,dz),ux=dx/D,uz=dz/D;
+  const P=s.map(q=>({t:q.t,p:wrap(q.y-s0.y)*ux+(q.p-s0.p)*uz}));
+  const j=P.findIndex(q=>q.p>=0.5*D);
+  let settle;
+  if(j<0)settle=Math.max(...P.map(q=>q.p));
+  else{
+    settle=P[P.length-1].p;let peak=0;
+    for(let i=1;i<P.length;i++){
+      const dt=Math.max(1,P[i].t-P[i-1].t),v=(P[i].p-P[i-1].p)/dt;
+      if(i<=j){peak=Math.max(peak,v);continue}
+      peak=Math.max(peak,v);
+      if(dt>45||P[i].p<P[i-1].p-0.004*D||v<peak*0.08){settle=P[i-1].p;break}
+    }
+  }
+  const e=(settle-D)/D,tol=Math.max(t.r/D,0.07);
+  return{valid:true,e,D,cls:e>tol?'over':e<-tol?'under':'on'};
+}
+function verdict(){
+  const v=A.trials.filter(x=>x.valid),n=v.length;
+  const over=v.filter(x=>x.cls==='over').length,under=v.filter(x=>x.cls==='under').length,on=n-over-under,hits=A.trials.filter(x=>x.hit).length;
+  const mean=n?v.reduce((a,x)=>a+Math.max(-0.6,Math.min(0.6,x.e)),0)/n:0,pct=Math.abs(Math.round(mean*100));
+  const tail=` You hit ${hits} of ${A.trials.length}.`;
+  if(n<4)return{dir:null,title:'Not enough flicks',msg:'Too many targets timed out to tell. Run it again and flick to each one.'+tail};
+  if(over>=under+2&&mean>0.03)return{dir:-1,title:'Overflicking',msg:`You went past the target on ${over} of ${n} flicks, about ${pct}% too far on average. ${A.sens} is a little fast for you, so lower it.`+tail};
+  if(under>=over+2&&mean<-0.09)return{dir:1,title:'Underflicking',msg:`You stopped short on ${under} of ${n} flicks, about ${pct}% short on average. ${A.sens} is a little slow for you, so raise it.`+tail};
+  return{dir:0,title:'Feels right',msg:`${on} of ${n} flicks landed on target with no clear lean either way. ${A.sens} fits your aim.`+tail};
+}
+function loop(){
+  if(!A.on)return;
+  const now=performance.now();
+  if(A.state==='run'&&A.t&&now-A.t.born>TIMEOUT){A.trials.push({valid:false,hit:false});A.t=null;
+    if(A.trials.length>=FLICKS){document.exitPointerLock();screen('result')}else spawn()}
+  draw();requestAnimationFrame(loop);
+}
+function draw(){
+  const W=cv.width,H=cv.height,cx=W/2,cy=H/2,f=(H/2)/Math.tan(rad(A.fov)/2),cyw=rad(A.yaw),cp=rad(A.pitch);
+  const C1=Math.cos(cyw),S1=Math.sin(cyw),C2=Math.cos(cp),S2=Math.sin(cp);
+  const proj=(x,y,z)=>{y-=EYE;const X=x*C1-z*S1,Z=x*S1+z*C1,Y=y*C2-Z*S2,Z2=y*S2+Z*C2;return Z2<0.05?null:[cx+f*X/Z2,cy-f*Y/Z2,Z2]};
+  const hy=cy+f*Math.tan(cp);
+  ctx.fillStyle='#1b2a36';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#0b1218';ctx.fillRect(0,hy,W,H-hy);
+  // floor spokes
+  ctx.strokeStyle='rgba(159,177,191,.12)';ctx.lineWidth=1;
+  for(let a=0;a<360;a+=15){const s=Math.sin(rad(a)),c=Math.cos(rad(a)),p1=proj(s*1.5,0,c*1.5),p2=proj(s*WALL,0,c*WALL);if(p1&&p2){ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke()}}
+  // wall panels
+  for(let a=0;a<360;a+=10){
+    const a1=rad(a),a2=rad(a+10),q=[proj(Math.sin(a1)*WALL,0,Math.cos(a1)*WALL),proj(Math.sin(a2)*WALL,0,Math.cos(a2)*WALL),proj(Math.sin(a2)*WALL,4,Math.cos(a2)*WALL),proj(Math.sin(a1)*WALL,4,Math.cos(a1)*WALL)];
+    if(q.some(x=>!x))continue;
+    ctx.fillStyle=(a/10)%2?'#24384a':'#2c4357';ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();
+    if(a%90===0){ctx.strokeStyle='rgba(232,53,42,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);ctx.lineTo(q[3][0],q[3][1]);ctx.stroke()}
+    const e1=proj(Math.sin(a1)*WALL,EYE,Math.cos(a1)*WALL),e2=proj(Math.sin(a2)*WALL,EYE,Math.cos(a2)*WALL);
+    if(e1&&e2){ctx.strokeStyle='rgba(238,243,247,.12)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e1[0],e1[1]);ctx.lineTo(e2[0],e2[1]);ctx.stroke()}
+  }
+  // target
+  const d=Math.min(2,devicePixelRatio||1);
+  if(A.t){
+    const ta=rad(A.t.yaw),R=WALL*0.95,ty=EYE+R*Math.tan(rad(A.t.pitch)),p=proj(Math.sin(ta)*R,ty,Math.cos(ta)*R);
+    if(p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){const r=Math.max(4,f*TR/p[2]);
+      ctx.fillStyle='#e8352a';ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();
+      ctx.strokeStyle='#fff';ctx.lineWidth=2*d;ctx.beginPath();ctx.arc(p[0],p[1],r*0.45,0,7);ctx.stroke();
+    }else{const side=wrap(A.t.yaw-A.yaw)>0?1:-1,x=side>0?W-30*d:30*d;
+      ctx.fillStyle='#e8352a';ctx.beginPath();ctx.moveTo(x+side*14*d,cy);ctx.lineTo(x-side*8*d,cy-14*d);ctx.lineTo(x-side*8*d,cy+14*d);ctx.closePath();ctx.fill()}
+  }
+  // crosshair
+  const fl=A.flash&&performance.now()<A.flash.until;
+  ctx.strokeStyle=fl?(A.flash.hit?'#9be59b':'#ff8a80'):'#ffffff';ctx.lineWidth=2*d;ctx.beginPath();
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{ctx.moveTo(cx+x*5*d,cy+y*5*d);ctx.lineTo(cx+x*13*d,cy+y*13*d)});ctx.stroke();
+  ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(cx-1*d,cy-1*d,2*d,2*d);
+}
+$('ftgo').onclick=aimOpen;
 render();
 }
 </script>
