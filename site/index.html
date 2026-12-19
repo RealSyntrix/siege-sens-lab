@@ -152,12 +152,9 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
 
     <div class="card" style="margin-top:20px">
       <h2>Display</h2>
-      <p class="tip" style="margin-top:0">Resolution doesn't change your cm/360. It changes how much you see, how fast things move across your screen, and whether your DPI is high enough for clean small adjustments. The aim test in the sens finder uses these too.</p>
-      <div class="two">
-        <div><label for="gw">In-game resolution · width</label><input type="number" id="gw" min="320" max="7680" step="1"></div>
-        <div><label for="gh">Height</label><input type="number" id="gh" min="240" max="4320" step="1"></div>
-      </div>
-      <div class="presets" id="respre"><button data-r="1920x1080">1920×1080</button><button data-r="2560x1440">2560×1440</button><button data-r="1440x1080">1440×1080 · 4:3</button><button data-r="1280x960">1280×960 · 4:3</button><button data-r="1620x1080">1620×1080 · 3:2</button><button data-r="1728x1080">1728×1080 · 16:10</button></div>
+      <p class="tip" style="margin-top:0">Aspect ratio doesn't change your cm/360. It changes how much you see and, if you play stretched, how fast things move left and right across your screen. The aim test in the sens finder uses these too.</p>
+      <label>In-game aspect ratio <span class="hint">· display settings in Siege</span></label>
+      <div class="presets" id="arpre"><button data-a="16:9">16:9</button><button data-a="16:10">16:10</button><button data-a="3:2">3:2</button><button data-a="4:3">4:3</button><button data-a="5:4">5:4</button></div>
       <div class="two">
         <div><label>Monitor</label><div class="presets" id="monpre"><button data-m="16:9">16:9</button><button data-m="16:10">16:10</button><button data-m="21:9">21:9</button></div></div>
         <div><label>Letterbox <span class="hint">· in game display settings</span></label><div class="presets" id="lbpre"><button data-l="0">Off · stretched</button><button data-l="1">On · black bars</button></div></div>
@@ -168,7 +165,6 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
         <tr><td>Aspect ratio</td><td class="n" id="o-ar">–</td></tr>
         <tr><td>Horizontal FOV you see</td><td class="n" id="o-hfov">–</td></tr>
         <tr><td>Left and right speed on screen</td><td class="n" id="o-str">–</td></tr>
-        <tr><td>Pixels per mouse count <span class="hint">· hipfire, screen center</span></td><td class="n" id="o-ppc">–</td></tr>
       </tbody></table>
       <p class="tip" id="restip"></p>
     </div>
@@ -247,7 +243,7 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
 {
 const $=id=>document.getElementById(id);
 const K=0.28647889757; // deg per count per (sens×unit)
-const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{},fov:90,gw:1920,gh:1080,mon:'16:9',lb:0};
+const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{},fov:90,ar:'16:9',mon:'16:9',lb:0};
 // zoom levels currently in Siege's ADS menu
 const SCOPES=['1.0x','2.5x','3.5x','8.0x'];const SNAME=z=>z+' Magnification';
 const clampA=v=>Math.max(1,Math.min(200,Math.round(v)));
@@ -270,16 +266,16 @@ function pair(key){
   if(r) r.addEventListener('input',()=>set(r.value));
   return set;
 }
-const setDpi=pair('dpi'),setHori=pair('hori'),setVert=pair('vert'),setBase=pair('base'),setPad=pair('pad'),setFov=pair('fov'),setGw=pair('gw'),setGh=pair('gh');
-// display: in-game resolution, monitor, letterbox, FOV
+const setDpi=pair('dpi'),setHori=pair('hori'),setVert=pair('vert'),setBase=pair('base'),setPad=pair('pad'),setFov=pair('fov');
+// display: in-game aspect ratio, monitor, letterbox, FOV
 const ratio=t=>{const [a,b]=String(t).split(':').map(Number);return a/b};
 const fovC=()=>Math.min(90,Math.max(60,S.fov||90));
-const gAR=()=>S.gw>0&&S.gh>0?S.gw/S.gh:16/9;
+const gAR=()=>ratio(S.ar)||16/9;
 const stretchF=()=>S.lb?1:ratio(S.mon)/gAR(); // >1: wider on screen than it's rendered
 const arName=a=>{const k=[['4:3',4/3],['5:4',5/4],['3:2',3/2],['16:10',1.6],['16:9',16/9],['21:9',64/27]].find(x=>Math.abs(x[1]-a)<0.012);return k?k[0]:fmt(a,2)+':1'};
 const hFov=()=>2*Math.atan(Math.tan(fovC()*Math.PI/360)*gAR())*180/Math.PI;
-const dispTxt=()=>`${S.gw}×${S.gh} (${arName(gAR())})${Math.abs(stretchF()-1)<0.01?'':S.lb?' with black bars':` stretched on ${S.mon}`}, FOV ${fovC()}`;
-document.querySelectorAll('#respre button').forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.r.split('x');S.gw=+w;S.gh=+h;$('gw').value=w;$('gh').value=h;render()});
+const dispTxt=()=>`${S.ar}${Math.abs(stretchF()-1)<0.01?'':S.lb?' with black bars':` stretched on ${S.mon}`}, FOV ${fovC()}`;
+document.querySelectorAll('#arpre button').forEach(b=>b.onclick=()=>{S.ar=b.dataset.a;render()});
 document.querySelectorAll('#monpre button').forEach(b=>b.onclick=()=>{S.mon=b.dataset.m;render()});
 document.querySelectorAll('#lbpre button').forEach(b=>b.onclick=()=>{S.lb=+b.dataset.l;render()});
 document.querySelectorAll('[data-for=pad] button').forEach(b=>b.onclick=()=>setPad(b.dataset.p));
@@ -304,20 +300,18 @@ function render(){
   document.querySelectorAll('#funitp button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.u-S.unit)<1e-9));
   fnorm();
   // display readouts
-  {const a=gAR(),st=stretchF(),hf=hFov(),degPx=Math.atan(2*Math.tan(hf*Math.PI/360)/S.gw)*180/Math.PI,ppc=S.hori*S.unit*K/degPx;
-   document.querySelectorAll('#respre button').forEach(b=>b.classList.toggle('on',b.dataset.r===S.gw+'x'+S.gh));
+  {const a=gAR(),st=stretchF(),hf=hFov();
+   document.querySelectorAll('#arpre button').forEach(b=>b.classList.toggle('on',b.dataset.a===S.ar));
    document.querySelectorAll('#monpre button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mon));
    document.querySelectorAll('#lbpre button').forEach(b=>b.classList.toggle('on',+b.dataset.l===S.lb));
    $('o-ar').textContent=arName(a)+(Math.abs(st-1)<0.01?'':S.lb?' · black bars':' · stretched');
    $('o-hfov').textContent=fmt(hf)+'°';
    $('o-str').textContent=Math.abs(st-1)<0.01?'Native':`${st>1?'+':''}${Math.round((st-1)*100)}% vs native`;
-   $('o-ppc').textContent=fmt(ppc,2);
    const tips=[];
    if(st>1.01)tips.push(`Stretching ${arName(a)} to fill a ${S.mon} monitor makes everything ${Math.round((st-1)*100)}% wider, so left and right movement looks ${Math.round((st-1)*100)}% faster on screen than up and down, even at 1:1. Your cm/360 is exactly the same. Heads also look wider, which is why so many pros play stretched.`);
    else if(st<0.99)tips.push(`A ${arName(a)} resolution on a ${S.mon} monitor without black bars gets squished, so left and right looks ${Math.round((1-st)*100)}% slower on screen.`);
    else if(S.lb&&Math.abs(ratio(S.mon)/a-1)>0.01)tips.push(`Black bars keep everything its normal shape. You just see ${fmt(hf)}° across instead of the full width.`);
-   if(ppc>1){const d2=[800,1600,3200,6400].find(d=>ppc*S.dpi/d<=1)||6400;tips.push(`At ${S.dpi} DPI one mouse count moves your view ${fmt(ppc,2)} pixels, so tiny adjustments skip pixels. Try ${d2} DPI and lower your sens to keep the same cm/360 (the multiplier in Advanced helps you land on an exact match).`)}
-   else tips.push(`No pixel skipping: one mouse count moves your view less than a pixel, so your smallest adjustments stay smooth.`);
+   if(!tips.length)tips.push(`Native ${arName(a)}: everything keeps its normal shape and moves at the same speed in every direction.`);
    $('restip').textContent=tips.join(' ');
    $('fdisp').textContent=`Aim test display: ${dispTxt()}. Change it under Display in the Calculator tab.`;}
   const sc=allScopes();
@@ -493,7 +487,7 @@ function screen(kind){
       <p>Testing <b>${A.sens}</b> horizontal sens at <b>${S.dpi} DPI</b>${mult}. That's <b>${fmt(rateCm())} cm/360</b>, exactly how it turns in Siege.</p>
       <p>A target pops up to the side. Flick to it in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. Some heads pop up just off your crosshair. Adjust onto those with one small, clean move. ${TOTAL} targets.</p>`;
     box.innerHTML+=`
-      <p style="font-size:14px">Display: <b>${dispTxt()}</b>. Change resolution and letterbox under Display in the Calculator tab.</p>
+      <p style="font-size:14px">Display: <b>${dispTxt()}</b>. Change aspect ratio and letterbox under Display in the Calculator tab.</p>
       <label for="aimfov">Your Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="aimfov" min="60" max="90" step="1" value="${A.baseFov}">
       <p style="font-size:14px;margin-top:12px">For accurate results, turn off mouse acceleration (on Windows, untick "Enhance pointer precision").</p>
       <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
