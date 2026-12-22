@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siege sens converter: Valorant, CS2, Apex, Fortnite and more | Siege Sens Lab</title>
+<meta name="description" content="Convert your sensitivity between Rainbow Six Siege and Valorant, CS2, Apex Legends, Overwatch 2, Call of Duty, Fortnite, Marvel Rivals and Deadlock with the same cm/360.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0d1720);--panel:light-dark(#fff,#15232f);--line:light-dark(#d4dbe1,#26394a);--ink:light-dark(#0d1720,#eef3f7);--mute:light-dark(#53636f,#9fb1bf);--red:#e8352a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif}
+nav.site{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.site a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav.site .brand{font:700 24px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.site .links::-webkit-scrollbar{display:none}
+nav.site a:hover{color:var(--red)}
+@media(max-width:640px){nav.site{padding:12px 16px}nav.site .links{width:100%;gap:16px;padding-bottom:2px}nav.site .links a{font-size:15px}}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.1}h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px}h2{font-size:26px;margin:32px 0 8px}
+a{color:var(--red)}.mute{color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 4px}.hint{font-weight:400;color:var(--mute);font-size:14px}
+input,select{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]{text-align:right}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.lab{font-size:14px;color:var(--mute)}
+.big{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}.big.r{color:var(--red)}.big small{font-size:18px;color:var(--mute);margin-left:4px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+code{overflow-wrap:anywhere;font-size:15px;background:var(--bg);padding:2px 6px;border-radius:4px}
+main.wide{max-width:1000px}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
+.big{font:700 44px/1 Barlow,sans-serif;color:var(--red);margin:6px 0 2px}
+.big small{font-size:18px;color:var(--mute);margin-left:6px;font-weight:600}
+td.n b{color:var(--ink)}tr.me td{color:var(--red);font-weight:700}
+.swap{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:28px}
+</style>
+</head>
+<body>
+<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/">Calculator</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/convert.html">Convert</a><a href="/graphics.html">Graphics</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
+<main class="wide">
+<h1>Sens converter</h1>
+<p>Bring your aim from another game into Siege, or take your Siege sens somewhere else. This matches your <b>hipfire turn distance</b> (cm/360), so a full turn takes the same mouse movement in both games.</p>
+
+<div class="tool">
+  <div class="g2">
+    <div>
+      <h2 style="margin-top:0">From</h2>
+      <label for="g1">Game</label><select id="g1"></select>
+      <label for="s1">Sensitivity <span class="hint" id="s1h"></span></label><input type="number" id="s1" step="any" min="0">
+      <label for="d1">Mouse DPI</label><input type="number" id="d1" step="1" min="50">
+      <div id="m1w"><label for="m1">Siege multiplier <span class="hint">· GameSettings.ini, default 0.02</span></label><input type="number" id="m1" step="any" min="0"></div>
+    </div>
+    <div>
+      <h2 style="margin-top:0">To</h2>
+      <label for="g2">Game</label><select id="g2"></select>
+      <label for="d2">Mouse DPI</label><input type="number" id="d2" step="1" min="50">
+      <div id="m2w"><label for="m2">Siege multiplier <span class="hint">· GameSettings.ini, default 0.02</span></label><input type="number" id="m2" step="any" min="0"></div>
+      <button class="swap" id="swap" type="button">⇄ Swap games</button>
+    </div>
+  </div>
+  <div style="margin-top:20px">
+    <div class="lab">Set this in <span id="g2n"></span></div>
+    <div class="big" id="out">–</div>
+    <p id="note" class="mute" style="margin:6px 0 0"></p>
+  </div>
+  <div class="actions"><button class="btn p" id="copy">Copy</button><span class="hint" id="copied" aria-live="polite"></span></div>
+</div>
+
+<h2>Same turn in every game</h2>
+<p class="mute" id="tabhint"></p>
+<div class="scroll"><table><thead><tr><th>Game</th><th class="n">Sensitivity</th><th class="n">eDPI</th></tr></thead><tbody id="tab"></tbody></table></div>
+
+<h2>What this does and doesn't match</h2>
+<p><b>It matches hipfire 360 distance.</b> Every shooter turns your view a fixed amount per mouse count. The converter uses each game's value, so a full turn feels the same distance on your pad. It's the most common way to carry aim between games, and the best starting point.</p>
+<p><b>FOV changes the feel a little.</b> Siege's FOV is measured differently from most games, so the same cm/360 can look slightly faster or slower on screen. If it feels off, adjust a step or two, then lock it in with the <a href="/">sens finder</a>.</p>
+<p><b>ADS and scopes don't carry over directly.</b> Every game handles zoom differently. Set your hipfire here, then dial in Siege's ADS values in the <a href="/">calculator</a>.</p>
+<p><b>Siege only takes whole numbers.</b> If your converted Siege sens lands between two numbers, the closest one can be a few percent off. Set the multiplier in GameSettings.ini to 0.002 for steps that are 10 times finer. The converter shows the exact value to use when that helps.</p>
+<p><b>Turn off mouse acceleration</b> in Windows (untick "Enhance pointer precision") and in any game that has it, or no converter can match your aim.</p>
+</main>
+<footer><span>© 2026 Siege Sens Lab</span><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/convert.html">Sens converter</a><a href="/graphics.html">Graphics settings</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const SIEGE_K=0.2864788976; // Siege: degrees per count = sens x multiplier x 0.2865 (0.00573 at the default 0.02)
+// [name, degrees per count at sens 1, decimals the game takes, unit shown]
+const G={
+ siege:['Rainbow Six Siege',null,0,''],
+ val:['Valorant',0.07,3,''],
+ cs2:['CS2',0.022,2,''],
+ apex:['Apex Legends',0.022,2,''],
+ ow2:['Overwatch 2',0.0066,2,''],
+ cod:['Call of Duty (MW, Warzone, BO)',0.0066,2,''],
+ fn:['Fortnite',0.005555,1,'%'],
+ mr:['Marvel Rivals',0.0175,2,''],
+ dl:['Deadlock',0.044,2,'']};
+const yaw=(g,m)=>g==='siege'?m*SIEGE_K:G[g][1];
+const num=id=>parseFloat($(id).value);
+['g1','g2'].forEach(id=>{for(const k in G){const o=document.createElement('option');o.value=k;o.textContent=G[k][0];$(id).appendChild(o)}});
+let st={g1:'val',s1:0.4,d1:800,m1:0.02,g2:'siege',d2:800,m2:0.02};
+try{Object.assign(st,JSON.parse(localStorage.getItem('sslConv')||'{}'))}catch(e){}
+['g1','s1','d1','m1','g2','d2','m2'].forEach(k=>{$(k).value=st[k]});
+const fmtN=(v,d)=>{const r=Number(v.toFixed(d));return r.toLocaleString(undefined,{maximumFractionDigits:d})};
+let last='',lastSet=null;
+function go(){
+  ['g1','g2'].forEach(k=>st[k]=$(k).value);['s1','d1','m1','d2','m2'].forEach(k=>{const v=num(k);if(Number.isFinite(v))st[k]=v});
+  $('m1w').hidden=st.g1!=='siege';$('m2w').hidden=st.g2!=='siege';
+  $('s1h').textContent=st.g1==='fn'?'· percent, e.g. 6.5':st.g1==='siege'?'· horizontal sens':'';
+  $('g2n').textContent=G[st.g2][0];
+  const s1=num('s1'),d1=num('d1'),d2=num('d2'),m1=st.g1==='siege'?num('m1'):1,m2=st.g2==='siege'?num('m2'):1;
+  const okv=[s1,d1,d2,m1,m2].every(x=>Number.isFinite(x)&&x>0);
+  if(!okv){lastSet=null;$('out').textContent='–';$('note').textContent='Fill in every box with a number above 0.';$('tab').innerHTML='';last='';return}
+  try{localStorage.setItem('sslConv',JSON.stringify(st))}catch(e){}
+  const degIn=s1*yaw(st.g1,m1)*d1; // degrees per inch of mouse movement
+  const cm=360/degIn*2.54;
+  const exact=degIn/(yaw(st.g2,m2)*d2),dec=G[st.g2][2],set=Number(exact.toFixed(dec)),u=G[st.g2][3];
+  let note=`Both turn 360° in ${fmtN(cm,1)} cm.`;
+  if(st.g2==='siege'){
+    if(set<1||set>100)note+=set<1?` That's below Siege's minimum of 1. Raise your DPI or lower the multiplier.`:` That's above Siege's max of 100. Lower your DPI or raise the multiplier.`;
+    else{const off=Math.abs(set/exact-1);
+      if(off>0.02){const fine=degIn/(0.002*SIEGE_K*d2);note+=` Rounding to ${set} is ${Math.round(off*100)}% off. For an exact match, set the multiplier to 0.002 and use ${Math.round(fine)}${Math.round(fine)>100?' (too high for Siege, so use a lower DPI)':''}.`}
+      else if(off>0.001)note+=` Rounded to a whole number, about ${(off*100).toFixed(1)}% off, which you won't feel.`}
+    note+=' Set vertical to match, or keep your usual vertical ratio.';
+  }
+  lastSet=dec===0?Math.round(exact):set;
+  $('out').innerHTML=(dec===0?Math.round(exact):fmtN(set,dec))+u+(st.g2==='siege'&&m2!==0.02?`<small>multiplier ${m2}</small>`:'');
+  $('note').textContent=note;
+  last=`${G[st.g1][0]} ${s1}${G[st.g1][3]} at ${d1} DPI = ${G[st.g2][0]} ${$('out').textContent} at ${d2} DPI (${fmtN(cm,1)} cm/360)`;
+  // every game at the target DPI
+  $('tabhint').textContent=`Your ${fmtN(cm,1)} cm/360 at ${d2} DPI in every game${st.g2==='siege'||st.g1==='siege'?`, Siege at multiplier ${st.g2==='siege'?m2:0.02}`:''}.`;
+  const sm=st.g2==='siege'?m2:0.02;
+  $('tab').innerHTML=Object.keys(G).map(k=>{const y=yaw(k,sm),d=G[k][2],s=Number((degIn/(y*d2)).toFixed(d));
+    return `<tr class="${k===st.g2?'me':''}"><td>${G[k][0]}</td><td class="n"><b>${d===0?Math.round(s):fmtN(s,d)}${G[k][3]}</b></td><td class="n">${k==='fn'?'–':Math.round(s*d2*(k==='siege'?sm/0.02:1)).toLocaleString()}</td></tr>`}).join('');
+}
+document.querySelectorAll('.tool input,.tool select').forEach(i=>i.addEventListener('input',go));
+$('swap').onclick=()=>{const out=lastSet;const g=$('g1').value;$('g1').value=$('g2').value;$('g2').value=g;
+  const d=$('d1').value;$('d1').value=$('d2').value;$('d2').value=d;const m=$('m1').value;$('m1').value=$('m2').value;$('m2').value=m;
+  if(out)$('s1').value=out;go()};
+$('copy').onclick=async()=>{if(!last)return;try{await navigator.clipboard.writeText(last);$('copied').textContent='Copied'}catch(e){$('copied').textContent=last}};
+go();
+
+}
+</script>
+</body>
+</html>

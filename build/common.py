@@ -38,11 +38,11 @@ footer{{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14
 </style>
 </head>
 <body>
-<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/">Calculator</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/graphics.html">Graphics</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
+<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/">Calculator</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/convert.html">Convert</a><a href="/graphics.html">Graphics</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
 <main>
 '''
 FOOT='''</main>
-<footer><span>© 2026 Siege Sens Lab</span><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/graphics.html">Graphics settings</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
+<footer><span>© 2026 Siege Sens Lab</span><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/convert.html">Sens converter</a><a href="/graphics.html">Graphics settings</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
 </body>
 </html>
 '''
