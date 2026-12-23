@@ -58,4 +58,15 @@ c.move_to(860, 420); c.curve_to(900, 370, 950, 335, 990, 332); c.stroke(); c.set
 c.set_line_width(5); c.set_line_join(cairo.LINE_JOIN_ROUND)
 c.move_to(842, 438); c.line_to(860, 420); c.line_to(878, 438); c.stroke()
 s.write_to_png(os.path.join(D, 'og.png'))
-print('wrote favicon.svg, apple-touch-icon.png, og.png')
+# 96px PNG and .ico versions of the favicon (Google wants a multiple of 48px)
+import io
+from PIL import Image
+def icon(n):
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, n, n); c = cairo.Context(s); c.scale(n / 34, n / 34)
+    c.set_source_rgba(*rgb(BG)); r = 6
+    c.new_sub_path(); c.arc(34 - r, r, r, -math.pi / 2, 0); c.arc(34 - r, 34 - r, r, 0, math.pi / 2); c.arc(r, 34 - r, r, math.pi / 2, math.pi); c.arc(r, r, r, math.pi, 1.5 * math.pi); c.close_path(); c.fill()
+    logo(c, 17, 17, 34, bg=False)
+    b = io.BytesIO(); s.write_to_png(b); b.seek(0); return Image.open(b).convert('RGBA')
+icon(96).save(os.path.join(D, 'favicon-96.png'))
+icon(48).save(os.path.join(D, 'favicon.ico'), sizes=[(48, 48), (32, 32), (16, 16)])
+print('wrote favicon.svg, favicon-96.png, favicon.ico, apple-touch-icon.png, og.png')
