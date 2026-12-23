@@ -8,7 +8,7 @@ a{color:var(--red)}
 /* headings: condensed, uppercase, with a tactical // tag on section heads */
 h1,h2,h3{text-transform:uppercase;letter-spacing:.01em}
 h1{font-size:clamp(36px,5.5vw,56px)}
-main h2::before,.band h2::before{content:"// ";color:var(--red)}
+main h2::before,.band h2::before{content:"// ";content:"// " / "";color:var(--red)}
 #aim h2::before,.hero h2::before,.toolcard h3::before{content:none}
 
 /* panels: sharp, with a cut top-right corner */
