@@ -87,3 +87,6 @@ footer .by,.sitefoot .by{color:var(--ink)}footer .by a,.sitefoot .by a{color:var
 .toolcard p{margin:0;color:#B6C4CE;font-size:16px;line-height:1.5}
 .toolcard .more{color:var(--red);font-weight:600}
 @media(prefers-reduced-motion:reduce){.xh,.trail{animation:none}}
+
+/* keep jump targets clear of the sticky nav */
+[id]{scroll-margin-top:84px}

@@ -57,12 +57,42 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 <h1>Siege FOV converter</h1>
 <p>Siege's FOV slider is <b>vertical</b> FOV, while most other shooters use horizontal. Use this to see what your Siege FOV really looks like across the screen, or to match the FOV from another game.</p>
 
+<div class="tool" id="monitor">
+  <h2 style="margin-top:0">What's my monitor?</h2>
+  <p class="mute" style="margin:0 0 4px">Pick the monitor you have. Size doesn't change the resolution: a 24 inch and a 27 inch 1440p monitor both have 2560×1440 pixels, they're just bigger.</p>
+  <label for="mon">Your monitor</label>
+  <select id="mon">
+    <option value="">Choose your monitor…</option>
+    <optgroup label="Regular (16:9)">
+      <option value="1920x1080|24 or 27 inch 1080p|Full HD, also called FHD">24" or 27" 1080p (Full HD)</option>
+      <option value="2560x1440|24, 27 or 32 inch 1440p|QHD, usually sold as “2K”">24", 27" or 32" 1440p (“2K”)</option>
+      <option value="3840x2160|27 or 32 inch 4K|UHD, sold as “4K”">27" or 32" 4K</option>
+      <option value="1920x1080|Laptop 1080p|Full HD">Laptop 1080p (15 to 17 inch)</option>
+    </optgroup>
+    <optgroup label="Taller (16:10)">
+      <option value="1920x1200|24 inch 1920×1200|WUXGA">24" 1920×1200</option>
+      <option value="2560x1600|16 inch laptop 2560×1600|QHD+, common on gaming laptops">Laptop 2560×1600 (16 inch)</option>
+    </optgroup>
+    <optgroup label="Ultrawide">
+      <option value="2560x1080|29 or 34 inch ultrawide 1080p|UW-FHD">29" or 34" ultrawide 1080p</option>
+      <option value="3440x1440|34 inch ultrawide 1440p|UWQHD">34" ultrawide 1440p</option>
+      <option value="5120x1440|49 inch super ultrawide|Dual QHD, 32:9">49" super ultrawide</option>
+    </optgroup>
+  </select>
+  <div id="monout" hidden>
+    <p style="margin:14px 0 4px"><b id="mon-res"></b> <span class="mute" id="mon-name"></span></p>
+    <p class="lab" style="margin:0 0 10px">In Siege, pick one of these under Display. Tap one to see its FOV below.</p>
+    <div class="scroll"><table><thead><tr><th>Aspect ratio</th><th class="n">Full sharpness</th><th class="n">Lighter on FPS</th></tr></thead><tbody id="mon-rows"></tbody></table></div>
+    <p class="lab" style="margin-top:10px">Not sure what you have? On Windows, go to Settings › System › Display and look at Display resolution.</p>
+  </div>
+</div>
+
 <div class="tool">
   <h2 style="margin-top:0">Siege FOV to horizontal</h2>
   <div class="g2">
     <div><label for="vfov">Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="vfov" value="90" min="60" max="90" step="1"></div>
     <div><label for="ar">Aspect ratio</label><select id="ar">
-      <option value="16/9">16:9 (1920×1080)</option><option value="16/10">16:10 (1728×1080)</option><option value="4/3">4:3 (1440×1080)</option><option value="5/4">5:4 (1350×1080)</option><option value="21/9">21:9 ultrawide</option><option value="32/9">32:9 super ultrawide</option></select></div>
+      <option value="16/9">16:9 · most monitors</option><option value="16/10">16:10</option><option value="3/2">3:2</option><option value="4/3">4:3</option><option value="5/4">5:4</option><option value="21/9">21:9 ultrawide</option><option value="32/9">32:9 super ultrawide</option></select></div>
   </div>
   <div class="reads" style="margin-top:18px">
     <div><div class="lab">Horizontal FOV</div><div class="big r" id="o-h">–</div></div>
@@ -126,6 +156,26 @@ function go(){
   $('o-note').textContent=!Number.isFinite(ev)?'Enter a horizontal FOV above to see the closest Siege setting.':ev>90.5?`That's wider than Siege allows. 90 is the max, which gives ${fmt(v2h(90,ar('ar2')))}° horizontal on your screen.`:ev<59.5?"That's narrower than Siege allows. 60 is the minimum.":`At ${Math.min(90,Math.max(60,set))} you'll get ${fmt(v2h(Math.min(90,Math.max(60,set)),ar('ar2')))}° horizontal.`;
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',go));
+// monitor picker: what the resolution means, and which Siege resolutions fit it
+const RATIOS=[['16:9','16/9'],['16:10','16/10'],['3:2','3/2'],['4:3','4/3'],['5:4','5/4']];
+const even=n=>Math.round(n);
+function monitor(){
+  const v=$('mon').value;$('monout').hidden=!v;if(!v)return;
+  const [res,name,alias]=v.split('|'),[W,H]=res.split('x').map(Number),native=W/H;
+  const gcd=(a,b)=>b?gcd(b,a%b):a,g=gcd(W,H);let nat=`${W/g}:${H/g}`;if(nat==='64:27'||nat==='43:18')nat='21:9';if(nat==='8:5')nat='16:10';
+  $('mon-res').textContent=`${W}×${H} · ${nat}`;
+  $('mon-name').textContent=`(${name}. ${alias})`;
+  const rows=[];
+  if(native>1.9)rows.push({lab:`${nat} native`,a:nat==='32:9'?'32/9':'21/9',full:`${W}×${H}`,lite:H>1080?`${even(1080*native)}×1080`:'–',look:'Native, widest view'});
+  RATIOS.forEach(([lab,a])=>{const [x,y]=a.split('/').map(Number),r=x/y;if(r>native+0.01)return;
+    const isNat=Math.abs(r-native)<0.01;
+    rows.push({lab:lab+(isNat?' native':''),a,full:`${even(H*r)}×${H}`,lite:H>1080?`${even(1080*r)}×1080`:'–',look:isNat?'Native, nothing stretched':native/r>1.25?'Stretched, models look wider':'Slightly stretched'})});
+  $('mon-rows').innerHTML=rows.map(r=>`<tr><td><button class="btn" type="button" data-a="${r.a}" style="min-height:36px;padding:0 12px">${r.lab}</button><div class="mute" style="font-size:14px;margin-top:4px">${r.look}</div></td><td class="n">${r.full}</td><td class="n">${r.lite}</td></tr>`).join('');
+  $('mon-rows').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ar').value=b.dataset.a;$('ar2').value=[...$('ar2').options].some(o=>o.value===b.dataset.a)?b.dataset.a:$('ar2').value;go()});
+  const best=RATIOS.find(([,a])=>{const [x,y]=a.split('/').map(Number);return Math.abs(x/y-native)<0.01});
+  $('ar').value=best?best[1]:nat==='32:9'?'32/9':'21/9';go();
+}
+$('mon').addEventListener('change',monitor);
 document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{$('hfov').value=b.dataset.h;$('ar2').value=b.dataset.a;go()});
 go();
 
