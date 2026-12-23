@@ -104,7 +104,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
       <h1>Find your perfect <em>Siege sens</em></h1>
       <p class="lede">Flick and micro-adjust right in your browser, at your exact DPI, FOV and aspect ratio. The aim test tells you if you're too fast or too slow, for hipfire and every sight, until you land on your number. Your settings are remembered on this device.</p>
       <div class="ctas"><a class="go" href="#finder">Start the aim test</a><a class="alt" href="#calc">Open the calculator</a></div>
-      <div class="stats"><div><b>172</b><span>Pros tracked</span></div><div><b>9</b><span>Games to convert</span></div><div><b>5</b><span>Sights tested</span></div></div>
+      <div class="stats"><div id="helped" hidden><b id="helpedn"></b><span>Players helped</span></div><div><b>172</b><span>Pros tracked</span></div><div><b>9</b><span>Games to convert</span></div></div>
     </div>
     <div class="preview" aria-hidden="true">
       <div class="bar2"><span>AIM TEST · 2.5x</span><span class="live">● LIVE</span></div>
@@ -248,6 +248,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
       <div id="f-done" hidden>
         <h2>Your settings</h2>
         <table><tbody id="fsum"></tbody></table>
+        <p id="fhelped" class="lab" hidden></p>
         <div class="actions"><button class="btn primary" id="fapply">Use these in the calculator</button><button class="btn" id="fundo2">Undo</button><button class="btn" id="freset2">Start over</button></div>
         <p class="tip">Siege's sliders only go in whole numbers. If hipfire lands between two numbers, nudge your DPI a little (for example 800 to 850), or lower your multiplier to 0.002 and multiply your sens by 10 for much finer steps.</p>
       </div>
@@ -429,9 +430,21 @@ function fnext(){
   // once 1.0x is dialed in, start the magnified sights from it at the typical pro ratio, not from an old guess
   if(d.key==='1.0x'&&!d.skipped)F.st.forEach((x,j)=>{if(j>F.i&&!x.done&&!x.hist.length&&x.key!=='hip'){const n=mkStage(x.key,x.label,d.cur*zRatio(x.key),x.min,x.max,x.how);Object.assign(x,n)}});
   cur().done=true;if(F.st.every(x=>x.done))return fshow();F.i=F.st.findIndex(x=>!x.done);fshow()}
+// "Players helped" counter: counts a finished sens finder run (at most once a day per browser; the server also allows one per network per day)
+const HELP_MIN=1;
+function showHelped(n){if(!(n>=HELP_MIN))return;$('helpedn').textContent=n.toLocaleString();$('helped').hidden=false}
+function countHelped(real){
+  if(!real)return;
+  let last=0;try{last=+localStorage.getItem('sslHelped')||0}catch(e){}
+  if(Date.now()-last<864e5)return;
+  try{localStorage.setItem('sslHelped',String(Date.now()))}catch(e){}
+  fetch('/api/helped',{method:'POST'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!(d.count>0))return;showHelped(d.count);
+    if(d.counted&&d.count>=HELP_MIN){$('fhelped').textContent=`You're one of ${d.count.toLocaleString()} players who've found their sens here.`;$('fhelped').hidden=false}}).catch(()=>{});
+}
+fetch('/api/helped').then(r=>r.ok?r.json():null).then(d=>d&&showHelped(d.count)).catch(()=>{});
 function fshow(){
   $('f-start').hidden=true;
-  if(F.st.every(x=>x.done)){$('f-run').hidden=true;$('f-done').hidden=false;
+  if(F.st.every(x=>x.done)){$('f-run').hidden=true;$('f-done').hidden=false;countHelped(F.st.some(x=>!x.skipped));
     $('fsum').innerHTML=F.st.map(g=>`<tr><td>${g.label}</td><td class="n"><b>${g.skipped?'skipped':g.cur}</b></td></tr>`).join('')+
       (F.st[0].key==='hip'&&!F.st[0].skipped?`<tr><td>Hipfire 360°</td><td class="n">${fmt(cm360(F.st[0].cur,S.dpi,S.unit))} cm</td></tr>`:'')+
       `<tr><td>DPI</td><td class="n">${S.dpi}</td></tr>`+

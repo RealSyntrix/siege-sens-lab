@@ -1,0 +1,9 @@
+{
+  "name": "siege-sens-lab",
+  "private": true,
+  "type": "module",
+  "description": "Siege Sens Lab site. Static pages live in site/, the players-helped counter in netlify/functions/.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

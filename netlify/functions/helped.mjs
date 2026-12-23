@@ -1,0 +1,64 @@
+// "Players helped" counter.
+// GET  /api/helped -> { count }
+// POST /api/helped -> adds 1 when someone finishes the sens finder (one count per network per day)
+//
+// Every counted finish is saved as its own record (hits/<day>/<random id>), so two people finishing
+// at the same moment can never overwrite each other. The total is recounted from those records at
+// most every few minutes and cached.
+import { getStore } from '@netlify/blobs';
+import { createHash, randomUUID } from 'node:crypto';
+
+export const config = { path: '/api/helped' };
+
+const START = 24;            // players helped before the counter existed
+const RECOUNT_MS = 5 * 60e3; // how stale the cached total may get
+const ORIGIN_OK = /^https:\/\/((www\.)?siegesenslab\.com|[a-z0-9-]+(--[a-z0-9-]+)?\.netlify\.app)$/;
+
+const json = (body, status = 200, cache = 'no-store') =>
+  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': cache } });
+
+async function countHits(store) {
+  let n = 0;
+  for await (const page of store.list({ prefix: 'hits/', paginate: true })) n += page.blobs.length;
+  return n;
+}
+
+async function total(store, force = false) {
+  const cached = await store.get('total', { type: 'json' });
+  if (!force && cached && Date.now() - cached.at < RECOUNT_MS) return cached.n;
+  const n = await countHits(store);
+  await store.setJSON('total', { n, at: Date.now() });
+  return n;
+}
+
+export default async (req, context) => {
+  const store = getStore({ name: 'stats', consistency: 'strong' });
+
+  if (req.method === 'GET') return json({ count: START + (await total(store)) }, 200, 'public, max-age=60');
+  if (req.method !== 'POST') return json({ error: 'method not allowed' }, 405);
+
+  const origin = req.headers.get('origin');
+  if (origin && !ORIGIN_OK.test(origin)) return json({ error: 'forbidden' }, 403);
+
+  // One count per network per day. The check uses a one-way hash of the IP that is kept for that day only.
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = context.ip || req.headers.get('x-nf-client-connection-ip') || 'unknown';
+  const salt = (globalThis.Netlify && Netlify.env.get('COUNT_SALT')) || 'siegesenslab';
+  const id = createHash('sha256').update(`${salt}|${day}|${ip}`).digest('hex').slice(0, 32);
+  const first = await store.setJSON(`seen/${day}/${id}`, 1, { onlyIfNew: true });
+  if (!first.modified) return json({ count: START + (await total(store)), counted: false });
+
+  // The record itself holds nothing about the person: a random id and the time.
+  await store.setJSON(`hits/${day}/${randomUUID()}`, { at: Date.now() });
+
+  // Now and then, delete earlier days' IP hashes.
+  if (Math.random() < 0.05) {
+    try {
+      for await (const page of store.list({ prefix: 'seen/', paginate: true })) {
+        await Promise.all(page.blobs.filter((b) => !b.key.startsWith(`seen/${day}/`)).map((b) => store.delete(b.key)));
+      }
+    } catch {}
+  }
+
+  return json({ count: START + (await total(store, true)), counted: true });
+};

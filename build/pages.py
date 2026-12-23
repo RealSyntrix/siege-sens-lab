@@ -19,10 +19,12 @@ pages={
 <p>When reporting a problem, it helps to include your device, your browser, and what you entered in the calculator.</p>
 '''),
 'privacy.html':('Privacy policy','Privacy policy for Siege Sens Lab, including cookies and advertising.','''<h1>Privacy policy</h1>
-<p class="mute">Effective December 1, 2026</p>
+<p class="mute">Effective December 23, 2026</p>
 <p>This policy explains what information Siege Sens Lab (siegesenslab.com) collects and how it's used.</p>
 <h2>Information you enter</h2>
 <p>The settings you type into the calculator and sens finder (such as DPI and sensitivity values) are stored only in your own browser using local storage, so they're remembered next time you visit. They are not sent to us, and you can clear them anytime by clearing your browser's site data.</p>
+<h2>Players helped counter</h2>
+<p>When you finish the sens finder, the site adds one to a public "players helped" count. Nothing you entered is sent. To stop one person from inflating the count, the server keeps a one-way scrambled code made from your IP address for that day only. It can't be turned back into your IP address, and earlier days' codes are deleted.</p>
 <h2>Hosting and server logs</h2>
 <p>The site is hosted by Netlify. Like most web hosts, Netlify may automatically log basic technical information such as your IP address, browser type and the pages you request, to deliver and secure the site.</p>
 <h2>Cookies and advertising</h2>
