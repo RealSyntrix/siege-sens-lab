@@ -1,0 +1,89 @@
+/* Siege Sens Lab theme: dark tactical HUD. Loaded after each page's own styles, so it wins.
+   --red is the bright accent for text and highlights; --fill is the deeper red behind white text (keeps 4.5:1). */
+:root,:root[data-theme]{color-scheme:dark;--bg:#0B1117;--panel:#111A22;--line:#23313D;--ink:#E8EEF2;--mute:#9FB0BC;--red:#FF5A4E;--fill:#D42B22;--pad:#05090D}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(143,163,177,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,163,177,.05) 1px,transparent 1px);background-size:40px 40px}
+::selection{background:#D42B22;color:#fff}
+a{color:var(--red)}
+
+/* headings: condensed, uppercase, with a tactical // tag on section heads */
+h1,h2,h3{text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(36px,5.5vw,56px)}
+main h2::before,.band h2::before{content:"// ";color:var(--red)}
+#aim h2::before,.hero h2::before,.toolcard h3::before{content:none}
+
+/* panels: sharp, with a cut top-right corner */
+.card,.tool,.box{border-radius:2px}
+.card,.tool{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+
+/* buttons: deep red fill, cut corners */
+.btn,.tabs button,.presets button,.chip{border-radius:2px}
+.btn.p,.btn.primary,.tabs button[aria-selected=true],.chip[aria-pressed=true],#aim .scr .btn.primary{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff!important}
+.btn.p,.btn.primary,.tabs button[aria-selected=true]{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.tag.vis,.steps i.done,.bar i{background:var(--fill)}
+.btn:hover,.tabs button:hover{border-color:var(--red)}
+.presets button{border-radius:2px}.presets button.on{background:rgba(212,43,34,.14)}
+input,select{border-radius:2px}
+input[type=range]{accent-color:#E8352A}
+
+/* top nav with a phone menu */
+nav.site{position:sticky;top:0;z-index:40;display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:rgba(11,17,23,.94);backdrop-filter:blur(8px)}
+nav.site .brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+nav.site .brand svg{flex:none}
+nav.site .links{display:flex;gap:22px;overflow:visible;width:auto;padding:0}
+nav.site .links a{color:#B6C4CE;font:600 16px Barlow,sans-serif;text-decoration:none;padding:0}
+nav.site .links a:hover,nav.site .links a[aria-current=page]{color:var(--ink)}
+nav.site .links a[aria-current=page]{box-shadow:0 2px 0 var(--red)}
+nav.site .cta{background:var(--fill);color:#fff;font:600 15px Barlow,sans-serif;text-decoration:none;padding:11px 16px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+nav.site .cta:hover{color:#fff;background:#B8221A}
+nav.site .menu{display:none;width:44px;height:44px;place-items:center;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+@media(max-width:1180px){
+  nav.site{gap:10px}
+  nav.site .menu{display:inline-grid}
+  nav.site .links{display:none;order:5;width:100%;flex-direction:column;gap:0}
+  nav.site.open .links{display:flex}
+  nav.site .links a{padding:13px 2px;border-top:1px solid var(--line);font-size:17px}
+  nav.site .links a[aria-current=page]{box-shadow:inset 3px 0 0 var(--red);padding-left:12px}
+}
+@media(max-width:400px){nav.site .brand span{font-size:19px}nav.site .cta{padding:11px 12px}}
+
+/* footer */
+footer,.sitefoot{background:rgba(5,9,13,.6)}
+footer .by,.sitefoot .by{color:var(--ink)}footer .by a,.sitefoot .by a{color:var(--red)!important;font-weight:600}
+
+/* homepage hero and tool cards */
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:clamp(28px,5vw,72px) 0 clamp(28px,4vw,48px)}
+.hero .copy{flex:1 1 420px;display:flex;flex-direction:column;gap:20px}
+.kicker{font:600 15px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+.hero h1{font-size:clamp(46px,7vw,84px);line-height:.95;margin:0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lede{font-size:19px;line-height:1.6;color:#B6C4CE;margin:0;max-width:34em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ctas a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;font:600 17px Barlow,sans-serif;text-decoration:none}
+.hero .go{background:var(--fill);color:#fff;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.hero .go:hover{background:#E8352A;color:#fff}
+.hero .alt{border:1px solid #2E3D49;color:var(--ink)}.hero .alt:hover{border-color:var(--red)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.stats b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif}
+.stats span{font-size:13px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.preview{flex:1 1 440px;border:1px solid var(--line);background:#0E161D}
+.preview .bar2{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.12em;color:var(--mute)}
+.preview .live{color:#9BE59B}
+.preview svg{display:block;width:100%;height:auto}
+.preview .rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.preview .rd div{padding:12px 14px;border-right:1px solid var(--line)}.preview .rd div:last-child{border-right:0}
+.preview .rd small{display:block;font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.preview .rd b{font:700 24px "Barlow Condensed",sans-serif}
+.preview .rd .ok{color:#9BE59B}
+.xh{animation:flick 5s cubic-bezier(.2,.9,.2,1) infinite}
+.trail{animation:trail 5s linear infinite}
+@keyframes flick{0%,18%{transform:translate(0,0)}30%,58%{transform:translate(168px,-34px)}70%,100%{transform:translate(0,0)}}
+@keyframes trail{0%,18%{opacity:0}24%{opacity:1}40%,100%{opacity:0}}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.toolcard{display:flex;flex-direction:column;gap:8px;padding:22px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.toolcard:hover{border-color:var(--red)}
+.toolcard.feat{grid-column:1/-1;border-color:var(--fill);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.toolcard h3{margin:4px 0 0;font:700 24px "Barlow Condensed",sans-serif}
+.toolcard.feat h3{font-size:30px}
+.toolcard p{margin:0;color:#B6C4CE;font-size:16px;line-height:1.5}
+.toolcard .more{color:var(--red);font-weight:600}
+@media(prefers-reduced-motion:reduce){.xh,.trail{animation:none}}

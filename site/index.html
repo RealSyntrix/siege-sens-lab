@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siege Sens Lab</title>
 <meta name="description" content="Free Rainbow Six Siege sensitivity calculator and sens finder. Get your cm/360, eDPI, vertical ratio and ADS values for every zoom level.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siege Sens Lab">
+<meta property="og:title" content="Siege Sens Lab: find your perfect Rainbow Six Siege sens">
+<meta property="og:description" content="Free Siege sens calculator, aim test, pro settings and sens converter. Dial in hipfire and every ADS sight.">
+<meta property="og:image" content="https://siegesenslab.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://siegesenslab.com/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -77,16 +89,26 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
 #aim .scr input{background:#0d1720;color:#eef3f7;border-color:#26394a;max-width:120px}
 #aim table td{border-color:#26394a}
 </style>
+<link rel="stylesheet" href="/theme.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<nav class="site"><a class="brand" href="/">Siege Sens Lab</a><div class="links"><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/convert.html">Convert</a><a href="/graphics.html">Graphics</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div></nav>
-<style>nav.site{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
-nav.site a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav.site .brand{font:700 24px "Barlow Condensed",sans-serif;margin-right:auto}
-nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.site .links::-webkit-scrollbar{display:none}nav.site a:hover{color:var(--red)}
-@media(max-width:640px){nav.site{padding:12px 16px}nav.site .links{width:100%;gap:16px}nav.site .links a{font-size:15px}}</style>
+<nav class="site" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 9.5v15L17 32 4 24.5v-15Z" fill="none" stroke="#E8352A" stroke-width="2.4"/><circle cx="17" cy="17" r="5" fill="none" stroke="#E8EEF2" stroke-width="2.2"/><path d="M17 7v5M17 22v5M7 17h5M22 17h5" stroke="#E8EEF2" stroke-width="2.2"/></svg><span>Siege Sens Lab</span></a><div class="links" id="navlinks"><a href="/">Calculator</a><a href="/#finder">Aim test</a><a href="/convert.html">Convert</a><a href="/pros.html">Pro settings</a><a href="/graphics.html">Graphics</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div><a class="cta" href="/#finder">Start aim test</a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
 <main class="band">
-  <h1>Siege Sens Lab</h1>
-  <p class="lede">Dial in hipfire, vertical and ADS for Rainbow Six Siege, then use the sens finder to narrow down the sens that actually fits your aim. Enter your own DPI and in-game values below. Your settings are remembered on this device.</p>
+  <section class="hero">
+    <div class="copy">
+      <div class="kicker">// Rainbow Six Siege aim toolkit</div>
+      <h1>Find your perfect <em>Siege sens</em></h1>
+      <p class="lede">Flick and micro-adjust right in your browser, at your exact DPI, FOV and aspect ratio. The aim test tells you if you're too fast or too slow, for hipfire and every sight, until you land on your number. Your settings are remembered on this device.</p>
+      <div class="ctas"><a class="go" href="#finder">Start the aim test</a><a class="alt" href="#calc">Open the calculator</a></div>
+      <div class="stats"><div><b>172</b><span>Pros tracked</span></div><div><b>9</b><span>Games to convert</span></div><div><b>5</b><span>Sights tested</span></div></div>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="bar2"><span>AIM TEST · 2.5x</span><span class="live">● LIVE</span></div>
+      <svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#0E161D"/><g stroke="#1F2C37"><path d="M0 230H600M0 262H600M0 304H600M0 360H600M300 230-100 380M300 230 100 380M300 230 300 380M300 230 500 380M300 230 700 380"/></g><rect y="80" width="600" height="150" fill="#121C24"/><path d="M0 80H600M0 230H600" stroke="#2A3945"/><rect x="118" y="122" width="34" height="108" fill="#1B2730"/><rect x="448" y="104" width="52" height="126" fill="#1B2730"/><circle cx="468" cy="156" r="15" fill="#D42B22"/><circle cx="468" cy="156" r="6" fill="none" stroke="#fff" stroke-width="2"/><path class="trail" d="M300 190Q390 150 468 156" fill="none" stroke="#FF5A4E" stroke-width="2" stroke-dasharray="4 6"/><g class="xh"><circle cx="300" cy="190" r="3" fill="#FF3B30"/><path d="M291 199 300 190 309 199" fill="none" stroke="#FF3B30" stroke-width="2.5" stroke-linejoin="round"/></g></svg>
+      <div class="rd"><div><small>FLICKS</small><b>+3%</b></div><div><small>MICRO</small><b>0.6</b></div><div><small>VERDICT</small><b class="ok">LOCK IN</b></div></div>
+    </div>
+  </section>
 
   <div class="tabs" role="tablist">
     <button role="tab" id="t-calc" aria-selected="true">Calculator</button>
@@ -236,8 +258,20 @@ nav.site .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav.s
   </div>
 
   <p class="foot">Hipfire math: degrees per mouse count = sens × multiplier × 0.2865 (0.00573 per sens at the default 0.02). ADS values are starting points, not exact matches. Always confirm in game.</p>
+  <section class="toolsec" aria-labelledby="toolsh" style="margin-top:48px">
+    <h2 id="toolsh">Every tool for your aim</h2>
+    <div class="tools">
+      <a class="toolcard feat" href="#finder"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FF5A4E" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg><h3>Sens finder + aim test</h3><p>8 flicks and 6 micro adjustments per round. Hipfire first, then every ADS sight, calibrated to how the pros set them.</p><span class="more">Start finding →</span></a>
+      <a class="toolcard" href="/convert.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><h3>Sens converter</h3><p>Bring your aim from Valorant, CS2, Apex and 6 more games.</p></a>
+      <a class="toolcard" href="/pros.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg><h3>Pro settings</h3><p>172 pros across 7 regions, compared to your own sens.</p></a>
+      <a class="toolcard" href="/graphics.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4"/></svg><h3>Graphics settings</h3><p>Settings for your card that keep shadows and enemies visible.</p></a>
+      <a class="toolcard" href="/edpi.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg><h3>eDPI and FOV</h3><p>Compare eDPI, change DPI without changing feel, and see your real FOV.</p></a>
+      <a class="toolcard" href="/share.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>Share code</h3><p>Your whole setup in one code for your team's Discord.</p></a>
+      <a class="toolcard" href="/guide.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/></svg><h3>Sens guide</h3><p>How Siege sens, ADS and the multiplier actually work.</p></a>
+    </div>
+  </section>
 </main>
-<footer class="sitefoot" style="border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap"><span>© 2026 Siege Sens Lab</span><a style="color:var(--mute)" href="/about.html">About</a><a style="color:var(--mute)" href="/guide.html">Sens guide</a><a style="color:var(--mute)" href="/edpi.html">eDPI calculator</a><a style="color:var(--mute)" href="/fov.html">FOV converter</a><a style="color:var(--mute)" href="/convert.html">Sens converter</a><a style="color:var(--mute)" href="/graphics.html">Graphics settings</a><a style="color:var(--mute)" href="/pros.html">Pro settings</a><a style="color:var(--mute)" href="/share.html">Share code</a><a style="color:var(--mute)" href="/contact.html">Contact</a><a style="color:var(--mute)" href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft.</span></footer>
+<footer class="sitefoot" style="border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap"><span>© 2026 Siege Sens Lab</span><span class="by">Made by <a href="https://x.com/realsyntrix" rel="noopener">Syn</a></span><a style="color:var(--mute)" href="/about.html">About</a><a style="color:var(--mute)" href="/guide.html">Sens guide</a><a style="color:var(--mute)" href="/edpi.html">eDPI calculator</a><a style="color:var(--mute)" href="/fov.html">FOV converter</a><a style="color:var(--mute)" href="/convert.html">Sens converter</a><a style="color:var(--mute)" href="/graphics.html">Graphics settings</a><a style="color:var(--mute)" href="/pros.html">Pro settings</a><a style="color:var(--mute)" href="/share.html">Share code</a><a style="color:var(--mute)" href="/contact.html">Contact</a><a style="color:var(--mute)" href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft.</span></footer>
 
 <script>
 {
@@ -686,6 +720,10 @@ function draw(){
 $('ftgo').onclick=aimOpen;
 render();
 }
+</script>
+<script>
+// #finder opens the sens finder (and its aim test), #calc the calculator
+(()=>{const go=()=>{const id=location.hash==='#finder'?'t-find':location.hash==='#calc'?'t-calc':null;if(!id)return;const t=document.getElementById(id);if(!t)return;t.click();const tabs=document.querySelector('.tabs');if(tabs)tabs.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};addEventListener('hashchange',go);if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})();
 </script>
 </body>
 </html>

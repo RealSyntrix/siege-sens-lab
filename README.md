@@ -8,6 +8,8 @@ Free Rainbow Six Siege sensitivity tools at [siegesenslab.com](https://siegesens
   - `python3 build/tools.py` rebuilds the eDPI, FOV and Share code pages.
   - `python3 build/graphics.py` rebuilds the Graphics settings page.
   - `python3 build/convert.py` rebuilds the Sens converter page.
+  - `python3 build/brand_assets.py` remakes favicon.svg, apple-touch-icon.png and og.png (needs cairocffi and the Barlow fonts).
+  - `site/theme.css` is the shared dark theme and `site/site.js` the phone menu; every page loads both.
   - `python3 build/pros_build.py` rebuilds the pro settings page, every player page and the sitemap from `build/pros.txt`.
 - `site/index.html` (the main calculator) is edited directly.
 
