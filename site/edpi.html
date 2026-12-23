@@ -48,14 +48,15 @@ code{overflow-wrap:anywhere;font-size:15px;background:var(--bg);padding:2px 6px;
 main.wide{max-width:1000px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
 </style>
+<script>/* length units: inches by default, cm if chosen; stored values stay in cm */window.U=(()=>{let u='in';try{const s=localStorage.getItem('sslUnit');if(s==='cm'||s==='in')u=s}catch(e){}return{get unit(){return u},set(v){if(v!==u&&(v==='in'||v==='cm')){u=v;try{localStorage.setItem('sslUnit',v)}catch(e){}dispatchEvent(new Event('unitchange'))}},v:cm=>u==='in'?cm/2.54:cm,toCm:x=>u==='in'?x*2.54:x,f(cm,d=1){const x=u==='in'?cm/2.54:cm;return Number.isFinite(x)?x.toFixed(d):'–'},get per(){return u+'/360'}}})();</script>
 <link rel="stylesheet" href="/theme.css">
 <script src="/site.js" defer></script>
 </head>
 <body>
-<nav class="site" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 9.5v15L17 32 4 24.5v-15Z" fill="none" stroke="#E8352A" stroke-width="2.4"/><circle cx="17" cy="17" r="5" fill="none" stroke="#E8EEF2" stroke-width="2.2"/><path d="M17 7v5M17 22v5M7 17h5M22 17h5" stroke="#E8EEF2" stroke-width="2.2"/></svg><span>Siege Sens Lab</span></a><div class="links" id="navlinks"><a href="/">Calculator</a><a href="/#finder">Aim test</a><a href="/convert.html">Convert</a><a href="/pros.html">Pro settings</a><a href="/graphics.html">Graphics</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div><a class="cta" href="/#finder">Start aim test</a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
+<nav class="site" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 9.5v15L17 32 4 24.5v-15Z" fill="none" stroke="#E8352A" stroke-width="2.4"/><circle cx="17" cy="17" r="5" fill="none" stroke="#E8EEF2" stroke-width="2.2"/><path d="M17 7v5M17 22v5M7 17h5M22 17h5" stroke="#E8EEF2" stroke-width="2.2"/></svg><span>Siege Sens Lab</span></a><div class="links" id="navlinks"><a href="/">Calculator</a><a href="/#finder">Aim test</a><a href="/convert.html">Convert</a><a href="/pros.html">Pro settings</a><a href="/graphics.html">Graphics</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a><div class="unit" role="group" aria-label="Length units"><button type="button" data-unit="in">in</button><button type="button" data-unit="cm">cm</button></div></div><a class="cta" href="/#finder">Start aim test</a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
 <main>
 <h1>Siege eDPI calculator</h1>
-<p>Enter your mouse DPI and in-game sensitivity to get your eDPI and cm/360. Use the second tool to keep the exact same feel when you switch DPI.</p>
+<p>Enter your mouse DPI and in-game sensitivity to get your eDPI and <span data-u="per">in/360</span>. Use the second tool to keep the exact same feel when you switch DPI.</p>
 
 <div class="tool">
   <div class="g3">
@@ -79,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
   </div>
   <div class="reads" style="margin-top:18px">
     <div><div class="lab">New sens to set</div><div class="big r" id="o-new">–</div></div>
-    <div><div class="lab">cm/360 after rounding</div><div class="big" id="o-newcm">–</div></div>
+    <div><div class="lab"><span data-u="per">in/360</span> after rounding</div><div class="big" id="o-newcm">–</div></div>
   </div>
   <p class="lab" id="o-newnote"></p>
 </div>
@@ -96,17 +97,17 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 
 <h2>What is eDPI?</h2>
 <p>eDPI (effective DPI) is your mouse DPI multiplied by your in-game sensitivity. It lets you compare two setups that use different DPI. 400 DPI at 12 sens and 800 DPI at 6 sens are both 4,800 eDPI, and they feel exactly the same in game.</p>
-<h2>Why cm/360 is better than eDPI</h2>
-<p>eDPI only works when both players use the same game and the same multiplier. cm/360 is the physical distance you move your mouse to turn all the way around, so it means the same thing for everyone. It also tells you whether your sens fits your mousepad. For a full breakdown, see the <a href="/guide.html">sens guide</a>.</p>
+<h2>Why <span data-u="per">in/360</span> is better than eDPI</h2>
+<p>eDPI only works when both players use the same game and the same multiplier. <span data-u="per">in/360</span> is the physical distance you move your mouse to turn all the way around, so it means the same thing for everyone. It also tells you whether your sens fits your mousepad. For a full breakdown, see the <a href="/guide.html">sens guide</a>.</p>
 <h2>What about the multiplier?</h2>
 <p>Siege has a hidden setting called MouseSensitivityMultiplierUnit in GameSettings.ini. The default is 0.02. Some pros lower it to 0.002 so they can use bigger sens numbers for finer control, for example 90 at 0.002 feels the same as 9 at 0.02. This calculator converts everything back to the default so you can compare fairly.</p>
 <h2>Which DPI should I use?</h2>
-<p>400 and 800 are the most common in Siege, and 1600 is growing. Higher DPI with a lower in-game sens gives slightly smoother tracking, but the difference is small. What matters most is your cm/360. When you switch DPI, use the tool above so your aim doesn't change.</p>
+<p>400 and 800 are the most common in Siege, and 1600 is growing. Higher DPI with a lower in-game sens gives slightly smoother tracking, but the difference is small. What matters most is your <span data-u="per">in/360</span>. When you switch DPI, use the tool above so your aim doesn't change.</p>
 <h2>Typical Siege ranges</h2>
-<div class="scroll"><table><thead><tr><th>cm/360</th><th>eDPI at 0.02</th><th>Feel</th></tr></thead><tbody>
-<tr><td>Under 25 cm</td><td>Over about 6,300</td><td>Fast, wrist aim, aggressive entry</td></tr>
-<tr><td>25 to 40 cm</td><td>About 4,000 to 6,300</td><td>Medium, where most competitive players sit</td></tr>
-<tr><td>Over 40 cm</td><td>Under about 4,000</td><td>Slow, arm aim, precise holds</td></tr>
+<div class="scroll"><table><thead><tr><th><span data-u="per">in/360</span></th><th>eDPI at 0.02</th><th>Feel</th></tr></thead><tbody>
+<tr><td>Under <span data-cm="25" data-d="0">10</span> <span data-u>in</span></td><td>Over about 6,300</td><td>Fast, wrist aim, aggressive entry</td></tr>
+<tr><td><span data-cm="25" data-d="0">10</span> to <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>About 4,000 to 6,300</td><td>Medium, where most competitive players sit</td></tr>
+<tr><td>Over <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>Under about 4,000</td><td>Slow, arm aim, precise holds</td></tr>
 </tbody></table></div>
 </main>
 <footer><span>© 2026 Siege Sens Lab</span><span class="by">Made by <a href="https://x.com/realsyntrix" rel="noopener">Syn</a></span><a class="tipl" href="https://ko-fi.com/realsyntrix" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Support the site</a><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/convert.html">Sens converter</a><a href="/graphics.html">Graphics settings</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
@@ -130,17 +131,17 @@ function go(){
   $('o-norm').textContent=Math.abs(m-0.02)>1e-9?`Same as ${fmt(eq,2)} sens at the default 0.02 multiplier.`:'';
   const nd=num('newdpi'), exact=s*dpi/nd, r=Math.max(1,Math.round(exact));
   $('o-new').textContent=Number.isFinite(exact)?r:'–';
-  $('o-newcm').innerHTML=fmt(cm360(r,nd,m))+'<small>cm</small>';
+  $('o-newcm').innerHTML=fmt(U.v(cm360(r,nd,m)))+'<small>'+U.unit+'</small>';
   $('o-newnote').textContent=Number.isFinite(exact)&&Math.abs(exact-r)>0.05?`The exact match is ${fmt(exact,2)}, but Siege only takes whole numbers. Your feel changes by about ${fmt(Math.abs(r-exact)/exact*100,0)}%.`:'This is an exact match.';
   const c2=cm360(num('sens2'),num('dpi2'),num('mult2')||0.02);
   if(Number.isFinite(c)&&Number.isFinite(c2)){
     const diff=(c2-c)/c*100;
     const r=c2/c;
-    $('o-cmp').textContent=Math.abs(diff)<2?`You're basically identical: ${fmt(c)} cm vs ${fmt(c2)} cm per 360.`:
-      `They turn at ${fmt(c2)} cm/360 and you turn at ${fmt(c)} cm. Their sens is ${r>1?'slower':'faster'}: they move the mouse ${r>1?fmt(r,2)+'× as far as you':'only '+fmt(r*100,0)+'% as far as you'} for the same turn.`;
+    $('o-cmp').textContent=Math.abs(diff)<2?`You're basically identical: ${fmt(U.v(c))} ${U.unit} vs ${fmt(U.v(c2))} ${U.unit} per 360.`:
+      `They turn at ${fmt(U.v(c2))} ${U.per} and you turn at ${fmt(U.v(c))} ${U.unit}. Their sens is ${r>1?'slower':'faster'}: they move the mouse ${r>1?fmt(r,2)+'× as far as you':'only '+fmt(r*100,0)+'% as far as you'} for the same turn.`;
   }
 }
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',go));go();
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',go));addEventListener('unitchange',go);go();
 
 }
 </script>

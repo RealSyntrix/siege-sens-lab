@@ -15,3 +15,16 @@
     if (h === here || (h !== '/' && here.startsWith(h + '/'))) a.setAttribute('aria-current', 'page');
   });
 })();
+
+// Length units: anything marked data-cm shows in the chosen unit; data-u shows the unit name (data-u="per" shows in/360).
+(() => {
+  if (!window.U) return;
+  const apply = () => {
+    document.querySelectorAll('[data-cm]').forEach((e) => { const d = e.dataset.d ? +e.dataset.d : 1; e.textContent = U.f(+e.dataset.cm, d); });
+    document.querySelectorAll('[data-u]').forEach((e) => { e.textContent = e.dataset.u === 'per' ? U.per : U.unit; });
+    document.querySelectorAll('.unit button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unit === U.unit)));
+  };
+  document.querySelectorAll('.unit button').forEach((b) => b.addEventListener('click', () => U.set(b.dataset.unit)));
+  addEventListener('unitchange', apply);
+  apply();
+})();

@@ -13,8 +13,13 @@ REGIONS = {  # raw -> (code, label)
 REGION_ORDER = ['na', 'eu', 'sa', 'apac', 'asia', 'oce', 'cn']
 REGION_LABEL = {c: l for c, l in REGIONS.values()}
 
+def L(cm, d=1, unit=True):
+    # a length: stored in cm, shown in inches by default, switched by the in/cm toggle
+    t = f'<span data-cm="{cm:.4f}" data-d="{d}">{cm / 2.54:.{d}f}</span>'
+    return t + (' <span data-u>in</span>' if unit else '')
+
 NOTES = {
-    'Dfuzr': 'With the default 0.02 multiplier, 82 sens would work out to about 4 cm/360, so this uses the 0.00223 multiplier he has been listed with before, which gives a normal Siege sens.',
+    'Dfuzr': 'With the default 0.02 multiplier, 82 sens would work out to about ' + L(4.0, 1) + ' per 360, so this uses the 0.00223 multiplier he has been listed with before, which gives a normal Siege sens.',
 }
 
 def cm360(dpi, sens, mult):
@@ -179,11 +184,11 @@ chips = '<button class="chip" data-r="all" aria-pressed="true">All<span class="n
 body = f'''<div class="hero">
   <div>
     <h1>R6 pro settings</h1>
-    <p style="margin:0">Sens, DPI, ADS, FOV and mouse for <b>{len(players)} Rainbow Six Siege pros</b> across every major region, converted to cm/360 so you can compare them fairly. Enter your own sens (and multiplier, if you changed it) to see where you land and which pros play closest to you.</p>
+    <p style="margin:0">Sens, DPI, ADS, FOV and mouse for <b>{len(players)} Rainbow Six Siege pros</b> across every major region, converted to <span data-u="per">in/360</span> so you can compare them fairly. Enter your own sens (and multiplier, if you changed it) to see where you land and which pros play closest to you.</p>
   </div>
   <div class="tiles">
     <div class="tile"><div class="lab">Pros tracked</div><div class="big r">{len(players)}</div><div class="sub">{len(set(p["team"] for p in players))} teams, {len([c for c in REGION_ORDER if rc[c]])} regions</div></div>
-    <div class="tile"><div class="lab">Median sens</div><div class="big">{median_cm:.1f}<small>cm</small></div><div class="sub">per 360°</div></div>
+    <div class="tile"><div class="lab">Median sens</div><div class="big"><span data-cm="{median_cm:.4f}">{median_cm/2.54:.1f}</span><small data-u>in</small></div><div class="sub">per 360°</div></div>
     <div class="tile"><div class="lab">Most used DPI</div><div class="big">{top_dpi}</div><div class="sub">{round(top_dpi_n/len(good)*100)}% of pros</div></div>
     <div class="tile"><div class="lab">Most used mouse</div><div class="big mtxt">{esc(top_mouse)}</div><div class="sub">{top_mouse_n} of {len(with_mouse)} pros who list one</div></div>
   </div>
@@ -193,7 +198,7 @@ body = f'''<div class="hero">
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
     <h2 style="margin:0">How fast do pros aim?</h2><span class="lab" id="youlab">Enter your sens below to see yourself on the chart</span>
   </div>
-  <div class="fig" id="hist" role="img" aria-label="Chart of how many pros use each cm/360 range"><svg></svg></div>
+  <div class="fig" id="hist" role="img" aria-label="Chart of how many pros use each turn distance range"><svg></svg></div>
 </div>
 
 <div class="tool">
@@ -202,7 +207,7 @@ body = f'''<div class="hero">
     <div><label for="sens">Your sens</label><input type="number" id="sens" min="1" step="1" placeholder="10"></div>
     <div><label for="mult">Multiplier</label><input type="number" id="mult" min="0.0001" step="0.001" value="0.02"></div>
     <div class="wide"><label for="q">Search player, team or mouse</label><input type="search" id="q" placeholder="e.g. G2, Shaiiko or Superstrike"></div>
-    <div class="wide"><label for="sort">Sort by</label><select id="sort"><option value="n">Name</option><option value="cm">cm/360 (fast to slow)</option><option value="-cm">cm/360 (slow to fast)</option><option value="e">eDPI (low to high)</option><option value="t">Team</option><option value="dpi">DPI (low to high)</option><option value="-dpi">DPI (high to low)</option><option value="-e">eDPI (high to low)</option><option value="-n">Name (Z to A)</option><option value="close">Closest to my sens</option></select></div>
+    <div class="wide"><label for="sort">Sort by</label><select id="sort"><option value="n">Name</option><option value="cm" id="sortcm">in/360 (fast to slow)</option><option value="-cm">cm/360 (slow to fast)</option><option value="e">eDPI (low to high)</option><option value="t">Team</option><option value="dpi">DPI (low to high)</option><option value="-dpi">DPI (high to low)</option><option value="-e">eDPI (high to low)</option><option value="-n">Name (Z to A)</option><option value="close">Closest to my sens</option></select></div>
   </div>
   <div class="chips" id="chips" style="margin-top:16px" role="group" aria-label="Region">{chips}</div>
   <p class="cmp" id="you" aria-live="polite"></p>
@@ -211,18 +216,18 @@ body = f'''<div class="hero">
 <div class="plist" id="plist">
   <div class="prow head">
     <span><button data-k="n">Player</button></span><span class="num"><button data-k="dpi">DPI</button></span><span class="num">Sens</span><span class="num"><button data-k="e">eDPI</button></span>
-    <span><button data-k="cm">cm/360</button></span><span class="num">ADS 1x / 2.5x</span><span class="num">FOV · ratio</span><span>Mouse</span>
+    <span><button data-k="cm"><span data-u="per">in/360</span></button></span><span class="num">ADS 1x / 2.5x</span><span class="num">FOV · ratio</span><span>Mouse</span>
   </div>
   <div id="rows"></div>
 </div>
-<p class="src">Settings checked {CHECKED}; each player page shows when their settings were last updated. eDPI and cm/360 are converted to the default 0.02 multiplier so everyone compares fairly. Rows marked ⚠ have values that look like a typo and are left out of the stats. Spot something out of date? Let us know on the <a href="/contact.html">contact page</a>.</p>
+<p class="src">Settings checked {CHECKED}; each player page shows when their settings were last updated. eDPI and <span data-u="per">in/360</span> are converted to the default 0.02 multiplier so everyone compares fairly. Rows marked ⚠ have values that look like a typo and are left out of the stats. Spot something out of date? Let us know on the <a href="/contact.html">contact page</a>.</p>
 
 <h2>Should you copy a pro's sens?</h2>
 <p>A pro's sens is a good place to start, not a finish line. Their settings are built around their own mousepad, arm or wrist style and thousands of hours of muscle memory. Use this list to see what range works at the top level, then use the <a href="/">sens finder</a> to tune your own.</p>
 <h2>Why pros use slow sens in Siege</h2>
-<p>Siege is about holding tight angles, pre-aiming head level and winning the first shot. You rarely need to spin around in a split second like in a fast arena shooter. A lower sens makes small corrections more precise, which is why the median pro here sits at {median_cm:.0f} cm per 360°.</p>
+<p>Siege is about holding tight angles, pre-aiming head level and winning the first shot. You rarely need to spin around in a split second like in a fast arena shooter. A lower sens makes small corrections more precise, which is why the median pro here sits at {L(median_cm, 0)} per 360°.</p>
 <h2>What is the multiplier some pros use?</h2>
-<p>Some pros change the hidden MouseSensitivityMultiplierUnit in GameSettings.ini from the default 0.02 to something smaller, like 0.01, 0.002 or 0.001, and raise their in-game sens to match. It gives finer steps between sens values, which is why you'll see pros on sens like 55 or 82. This page converts everyone back to the default so eDPI and cm/360 line up. Learn more on the <a href="/edpi.html">eDPI page</a>.</p>
+<p>Some pros change the hidden MouseSensitivityMultiplierUnit in GameSettings.ini from the default 0.02 to something smaller, like 0.01, 0.002 or 0.001, and raise their in-game sens to match. It gives finer steps between sens values, which is why you'll see pros on sens like 55 or 82. This page converts everyone back to the default so eDPI and <span data-u="per">in/360</span> line up. Learn more on the <a href="/edpi.html">eDPI page</a>.</p>
 '''
 
 index_js = 'const P=' + json.dumps(js_players, separators=(',', ':')) + ';\n' + r"""
@@ -241,7 +246,7 @@ function row(p){
   <span class="c-dpi num" data-l="DPI">${p.dpi}</span>
   <span class="c-sens num" data-l="Sens">${sens}${p.m!==0.02?`<small class="lab" style="display:block">×${p.m}</small>`:''}</span>
   <span class="c-edpi num" data-l="eDPI">${p.e.toLocaleString()}</span>
-  <span class="c-cm cmc" data-l="cm/360"><span class="num">${p.cm.toFixed(1)}</span><span class="bar"><i style="width:${w}%"></i></span></span>
+  <span class="c-cm cmc" data-l="${U.per}"><span class="num">${U.f(p.cm)}</span><span class="bar"><i style="width:${w}%"></i></span></span>
   <span class="c-ads num" data-l="ADS 1x / 2.5x">${p.a1??'–'} / ${p.a25??'–'}</span>
   <span class="c-fov num" data-l="FOV · ratio">${p.fov} · ${esc(p.ar.split(' ')[0])}</span>
   <span class="c-mouse mouse" title="${esc(p.mo)}">${esc(p.mo||'–')}</span></a>`;
@@ -263,7 +268,7 @@ function render(){
   if(me){
     const slower=good.filter(p=>p.cm>me+0.05).length,faster=good.filter(p=>p.cm<me-0.05).length,pS=Math.round(slower/good.length*100),pF=Math.round(faster/good.length*100);
     const close=[...good].sort((a,b)=>Math.abs(a.cm-me)-Math.abs(b.cm-me)).slice(0,3);
-    $('you').innerHTML=`You turn at <b>${me.toFixed(1)} cm/360</b>${Math.abs(m-0.02)>1e-9?` (same as ${(s*m/0.02).toFixed(2)} sens at the default 0.02)`:''}. ${pS}% of pros use a slower sens than you and ${pF}% use a faster one. Closest to you: `+close.map(p=>`<a href="/pros/${p.s}.html">${esc(p.n)}</a> (${p.cm.toFixed(1)})`).join(', ')+'.';
+    $('you').innerHTML=`You turn at <b>${U.f(me)} ${U.per}</b>${Math.abs(m-0.02)>1e-9?` (same as ${(s*m/0.02).toFixed(2)} sens at the default 0.02)`:''}. ${pS}% of pros use a slower sens than you and ${pF}% use a faster one. Closest to you: `+close.map(p=>`<a href="/pros/${p.s}.html">${esc(p.n)}</a> (${p.cm.toFixed(1)})`).join(', ')+'.';
     $('youlab').textContent='The red line is you';
     try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=dpi;st.hori=s;st.unit=m;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
   }else{$('you').textContent='';$('youlab').textContent='Enter your sens below to see yourself on the chart'}
@@ -272,24 +277,27 @@ function render(){
 const fig=$('hist'),svg=fig.querySelector('svg');
 function hist(){
   const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
-  const step=5,bins=Array.from({length:MAXCM/step+1},()=>0);
-  P.filter(p=>!p.f&&(region==='all'||p.r===region)).forEach(p=>bins[Math.min(bins.length-1,Math.floor(p.cm/step))]++);
+  // bins in the chosen unit: 5 cm or 2 in wide
+  const inch=U.unit==='in',step=inch?2:5,MAXU=inch?32:MAXCM,meU=me&&U.v(me),bins=Array.from({length:MAXU/step+1},()=>0);
+  P.filter(p=>!p.f&&(region==='all'||p.r===region)).forEach(p=>bins[Math.min(bins.length-1,Math.floor(U.v(p.cm)/step))]++);
   const max=Math.max(1,...bins),pb=22,pt=16,bw=W/bins.length;
   const small=W<520;
   let out='';
   bins.forEach((n,i)=>{const h=(H-pb-pt)*n/max,x=i*bw+2,y=H-pb-h;
-    const inMe=me&&me>=i*step&&(me<(i+1)*step||i===bins.length-1&&me>=MAXCM);
-    out+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${inMe?'#e8352a':'currentColor'}" opacity="${inMe?1:.28}"><title>${i*step}–${(i+1)*step} cm: ${n} pros</title></rect>`;
+    const inMe=meU&&meU>=i*step&&(meU<(i+1)*step||i===bins.length-1&&meU>=MAXU);
+    out+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${inMe?'#e8352a':'currentColor'}" opacity="${inMe?1:.28}"><title>${i*step}–${(i+1)*step} ${U.unit}: ${n} pros</title></rect>`;
     if(n&&!small)out+=`<text x="${(x+bw/2-2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${n}</text>`;
-    if(i%(small?4:2)===0)out+=`<text x="${(i*bw).toFixed(1)}" y="${H-4}" font-size="12" fill="currentColor" opacity=".7">${i*step}${i===0?' cm':''}</text>`;
+    if(i%(small?4:2)===0)out+=`<text x="${(i*bw).toFixed(1)}" y="${H-4}" font-size="12" fill="currentColor" opacity=".7">${i*step}${i===0?' '+U.unit:''}</text>`;
   });
-  if(me){const x=Math.min(W-2,me/step*bw);out+=`<line x1="${x}" x2="${x}" y1="${pt-6}" y2="${H-pb}" stroke="#e8352a" stroke-width="2.5"/><text x="${Math.min(W-30,x+6)}" y="${pt}" font-size="13" font-weight="700" fill="#e8352a">You</text>`}
+  if(me){const x=Math.min(W-2,meU/step*bw);out+=`<line x1="${x}" x2="${x}" y1="${pt-6}" y2="${H-pb}" stroke="#e8352a" stroke-width="2.5"/><text x="${Math.min(W-30,x+6)}" y="${pt}" font-size="13" font-weight="700" fill="#e8352a">You</text>`}
   svg.innerHTML=out;
 }
 const ro=new ResizeObserver(hist);ro.observe(fig);
 document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{region=c.dataset.r;history.replaceState(null,'',region==='all'?location.pathname:'#'+region);render()});
 document.querySelectorAll('.prow.head button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,sel=$('sort');sel.value=sel.value===k?'-'+k:k;render()});
 ['dpi','sens','mult','q','sort'].forEach(id=>$(id).addEventListener('input',render));
+const sortLab=()=>{$('sortcm').textContent=U.per+' (fast to slow)'};
+addEventListener('unitchange',()=>{sortLab();render()});sortLab();
 render();
 """
 open(os.path.join(D, 'pros.html'), 'w').write(
@@ -318,9 +326,9 @@ for p in players:
     if p['m'] != 0.02:
         mult_line = f" Because {n} uses a {fmt_num(p['m'])} multiplier instead of the default 0.02, that {fmt_num(p['h'])} sens feels the same as {p['eq']:.2f} at the default."
     if p['flag']:
-        speed = f"Those numbers work out to {p['cm']:.1f} cm per 360°, which is far outside the normal range for Siege, so one of the listed values is probably a typo."
+        speed = f"Those numbers work out to {L(p['cm'])} per 360°, which is far outside the normal range for Siege, so one of the listed values is probably a typo."
     else:
-        speed = (f"That works out to <b>{p['cm']:.1f} cm per 360°</b> and an eDPI of {round(p['edpi']):,}, a {band(p['cm'])} sens by Siege standards. "
+        speed = (f"That works out to <b>{L(p['cm'])} per 360°</b> and an eDPI of {round(p['edpi']):,}, a {band(p['cm'])} sens by Siege standards. "
                  f"Of the {len(good)} pros we track, {pct_faster(p)}% use a faster sens and {pct_slower(p)}% use a slower one.")
     ads_txt = ''
     if p['a1'] or p['a25']:
@@ -333,20 +341,20 @@ for p in players:
              f"<p>{ads_txt.strip()} with a field of view of {p['fov']} on a {esc(p['ratio'])} aspect ratio.{mouse_txt}</p>")
     note = ''
     if p['flag']:
-        note = f'<div class="note">⚠ These settings look unusual ({p["cm"]:.1f} cm/360). One of the values may be a typo, so double-check before copying them. This player is left out of the site-wide stats.</div>'
+        note = f'<div class="note">⚠ These settings look unusual ({L(p["cm"], 1, False)} <span data-u="per">in/360</span>). One of the values may be a typo, so double-check before copying them. This player is left out of the site-wide stats.</div>'
     if p['name'] in NOTES:
         note += f'<div class="note">{esc(NOTES[p["name"]])}</div>'
     small_tiles = [
         ('eDPI', f"{round(p['edpi']):,}"), ('DPI', str(p['dpi'])), ('Sens', sens_short), ('Multiplier', fmt_num(p['m'])),
         ('ADS 1x', str(p['a1'] or '–')), ('ADS 2.5x', str(p['a25'] or '–')), ('FOV', str(p['fov'])), ('Aspect ratio', esc(p['ratio'])),
     ]
-    feat = (f'<div class="tile feat" style="--h:{hue(p["team"])}"><div class="lab">cm per 360°</div>'
-            f'<div class="big r">{p["cm"]:.1f}<small>cm</small></div>'
-            f'<div class="sub">{"Unusual value, may be a typo" if p["flag"] else band(p["cm"]).capitalize() + " sens · pro median is " + format(median_cm, ".1f") + " cm"}</div></div>')
+    feat = (f'<div class="tile feat" style="--h:{hue(p["team"])}"><div class="lab"><span data-u>in</span> per 360°</div>'
+            f'<div class="big r">{L(p["cm"], 1, False)}<small data-u>in</small></div>'
+            f'<div class="sub">{"Unusual value, may be a typo" if p["flag"] else band(p["cm"]).capitalize() + " sens · pro median is " + L(median_cm)}</div></div>')
     tiles_html = feat + ''.join(f'<div class="tile"><div class="lab">{l}</div><div class="big" style="font-size:30px">{v}</div></div>' for l, v in small_tiles)
     mouse_tile = f'<div class="tile" style="margin-top:12px"><div class="lab">Mouse</div><div style="font-size:19px;font-weight:600">{esc(p["mouse"]) if p["mouse"] else "Not listed"}</div></div>'
     def mini(q):
-        return f'<a class="mini" href="/pros/{q["slug"]}.html">{avatar(q)}<span><b>{esc(q["name"])}</b><small>{esc(q["team"])} · {q["cm"]:.1f} cm</small></span></a>'
+        return f'<a class="mini" href="/pros/{q["slug"]}.html">{avatar(q)}<span><b>{esc(q["name"])}</b><small>{esc(q["team"])} · {L(q["cm"])}</small></span></a>'
     mates_html = (f'<h2>{esc(p["team"])} teammates</h2><div class="plist2">' + ''.join(mini(q) for q in mates) + '</div>') if mates else ''
     faq = f'''<h2>What is {n}'s R6 sens?</h2>
 <p>{n} uses {sens_txt} sensitivity at {p['dpi']} DPI with a {fmt_num(p['m'])} multiplier{', with ADS at ' + str(p['a1']) + ' (1x) and ' + str(p['a25']) + ' (2.5x)' if p['a1'] and p['a25'] else ''}.</p>
@@ -379,7 +387,7 @@ for p in players:
 <div class="plist2">{''.join(mini(q) for q in similar)}</div>
 {mates_html}
 {faq}
-<p class="src">Settings last updated {esc(p['upd'])}. Pros change their settings often, so these may not be their very latest. cm/360 and eDPI are calculated by Siege Sens Lab at the default 0.02 multiplier. <a href="/pros.html">See all {len(players)} pros</a>.</p>
+<p class="src">Settings last updated {esc(p['upd'])}. Pros change their settings often, so these may not be their very latest. <span data-u="per">in/360</span> and eDPI are calculated by Siege Sens Lab at the default 0.02 multiplier. <a href="/pros.html">See all {len(players)} pros</a>.</p>
 '''
     pjs = f"const PCM={p['cm']:.4f},PN={json.dumps(p['dname'])},FLAG={'true' if p['flag'] else 'false'};" + r"""
 const $=id=>document.getElementById(id);const K=0.28647889757,cm360=(s,d,m=0.02)=>360/(s*m*K)/d*2.54;
@@ -390,11 +398,11 @@ function go(){
   const me=cm360(s,d,m),r=PCM/me,match=360/(PCM/2.54*d)/(m*K);
   const rel=Math.abs(r-1)<0.03?`You and ${PN} turn at almost exactly the same speed.`:
     `${PN}'s sens is ${r>1?'slower':'faster'} than yours: they move the mouse ${r>1?r.toFixed(2)+'× as far as you':'only '+Math.round(r*100)+'% as far as you'} for a full turn.`;
-  $('out').innerHTML=FLAG?`You turn at <b>${me.toFixed(1)} cm/360</b>. ${PN}'s listed settings look unusual, so this comparison may not be accurate.`:
-    `You turn at <b>${me.toFixed(1)} cm/360</b>, ${PN} turns at <b>${PCM.toFixed(1)} cm</b>. ${rel} To match ${PN} at ${d} DPI${nd?` and your ${m} multiplier`:''}, set your sens to <b>${match.toFixed(2)}</b>${Math.abs(match-Math.round(match))>0.05?` (closest whole number: ${Math.max(1,Math.round(match))})`:''}.`;
+  $('out').innerHTML=FLAG?`You turn at <b>${U.f(me)} ${U.per}</b>. ${PN}'s listed settings look unusual, so this comparison may not be accurate.`:
+    `You turn at <b>${U.f(me)} ${U.per}</b>, ${PN} turns at <b>${U.f(PCM)} ${U.unit}</b>. ${rel} To match ${PN} at ${d} DPI${nd?` and your ${m} multiplier`:''}, set your sens to <b>${match.toFixed(2)}</b>${Math.abs(match-Math.round(match))>0.05?` (closest whole number: ${Math.max(1,Math.round(match))})`:''}.`;
   try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=d;st.hori=s;st.unit=m;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
 }
-['dpi','sens','mult'].forEach(id=>$(id).addEventListener('input',go));go();
+['dpi','sens','mult'].forEach(id=>$(id).addEventListener('input',go));addEventListener('unitchange',go);go();
 """
     title = f"{p['dname']} R6 settings: sens, DPI & ADS"
     desc = (f"{p['name']} ({p['team']}) Rainbow Six Siege settings: {sens_short} sens at {p['dpi']} DPI, "

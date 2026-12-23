@@ -98,3 +98,9 @@ footer .by,.sitefoot .by{color:var(--ink)}footer .by a,.sitefoot .by a{color:var
 footer .tipl,.sitefoot .tipl{color:var(--red)!important;font-weight:600}
 .tipbox .tipb{border-color:var(--red);color:var(--red);background:transparent}
 .tipbox .tipb:hover{background:rgba(212,43,34,.14)}
+
+/* in / cm toggle */
+.unit{display:inline-flex;border:1px solid var(--line);align-self:center}
+.unit button{font:600 14px Barlow,sans-serif;min-height:32px;min-width:40px;padding:0 10px;background:transparent;color:#B6C4CE;border:0;cursor:pointer}
+.unit button[aria-pressed=true]{background:var(--fill);color:#fff}
+@media(max-width:1180px){nav.site .links .unit{margin:12px 0 6px;align-self:flex-start}.unit button{min-height:40px;min-width:52px}}

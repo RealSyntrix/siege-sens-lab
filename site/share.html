@@ -48,11 +48,12 @@ code{overflow-wrap:anywhere;font-size:15px;background:var(--bg);padding:2px 6px;
 main.wide{max-width:1000px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
 </style>
+<script>/* length units: inches by default, cm if chosen; stored values stay in cm */window.U=(()=>{let u='in';try{const s=localStorage.getItem('sslUnit');if(s==='cm'||s==='in')u=s}catch(e){}return{get unit(){return u},set(v){if(v!==u&&(v==='in'||v==='cm')){u=v;try{localStorage.setItem('sslUnit',v)}catch(e){}dispatchEvent(new Event('unitchange'))}},v:cm=>u==='in'?cm/2.54:cm,toCm:x=>u==='in'?x*2.54:x,f(cm,d=1){const x=u==='in'?cm/2.54:cm;return Number.isFinite(x)?x.toFixed(d):'–'},get per(){return u+'/360'}}})();</script>
 <link rel="stylesheet" href="/theme.css">
 <script src="/site.js" defer></script>
 </head>
 <body>
-<nav class="site" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 9.5v15L17 32 4 24.5v-15Z" fill="none" stroke="#E8352A" stroke-width="2.4"/><circle cx="17" cy="17" r="5" fill="none" stroke="#E8EEF2" stroke-width="2.2"/><path d="M17 7v5M17 22v5M7 17h5M22 17h5" stroke="#E8EEF2" stroke-width="2.2"/></svg><span>Siege Sens Lab</span></a><div class="links" id="navlinks"><a href="/">Calculator</a><a href="/#finder">Aim test</a><a href="/convert.html">Convert</a><a href="/pros.html">Pro settings</a><a href="/graphics.html">Graphics</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div><a class="cta" href="/#finder">Start aim test</a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
+<nav class="site" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 9.5v15L17 32 4 24.5v-15Z" fill="none" stroke="#E8352A" stroke-width="2.4"/><circle cx="17" cy="17" r="5" fill="none" stroke="#E8EEF2" stroke-width="2.2"/><path d="M17 7v5M17 22v5M7 17h5M22 17h5" stroke="#E8EEF2" stroke-width="2.2"/></svg><span>Siege Sens Lab</span></a><div class="links" id="navlinks"><a href="/">Calculator</a><a href="/#finder">Aim test</a><a href="/convert.html">Convert</a><a href="/pros.html">Pro settings</a><a href="/graphics.html">Graphics</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a><div class="unit" role="group" aria-label="Length units"><button type="button" data-unit="in">in</button><button type="button" data-unit="cm">cm</button></div></div><a class="cta" href="/#finder">Start aim test</a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
 <main>
 <h1>Siege settings share code</h1>
 <p>Siege doesn't have built-in share codes, so here's one. Turn your whole aim setup into a single code or link, drop it in Discord, and your teammates can load it into the calculator in one tap.</p>
@@ -91,7 +92,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 </div>
 
 <h2>How share codes work</h2>
-<p>The code stores your DPI, sensitivity, multiplier, FOV, aspect ratio and ADS values in one short line. Nothing is uploaded or saved on a server, so the code itself is the whole setup. Anyone who opens your link sees your settings and can load them into the <a href="/">calculator</a> to compare cm/360 with their own.</p>
+<p>The code stores your DPI, sensitivity, multiplier, FOV, aspect ratio and ADS values in one short line. Nothing is uploaded or saved on a server, so the code itself is the whole setup. Anyone who opens your link sees your settings and can load them into the <a href="/">calculator</a> to compare <span data-u="per">in/360</span> with their own.</p>
 <h2>Does Siege have crosshair codes?</h2>
 <p>Not like Valorant or CS2. Siege only lets you change the crosshair color and opacity in the settings, so there's nothing to export. A settings code is the closest thing, and it covers the part that matters most for aim: your sens.</p>
 <h2>Good ways to use it</h2>
@@ -143,7 +144,7 @@ function view(c){
   if(!c){el.textContent='';return}
   if(!s){el.innerHTML='<p class="mute">That code doesn\'t look right. Codes start with SSL1-.</p>';return}
   const scopes=s.mode==='S'?[['Standard ADS',s.ads[0]]]:['1.0x','2.5x','3.5x','8.0x'].slice(0,s.ads.length).map((z,i)=>['ADS '+z,s.ads[i]]);
-  const rows=[['DPI',s.dpi],['Sens H/V',s.h+'/'+s.v],['Multiplier',s.m],['eDPI',Math.round(s.dpi*s.h*s.m/0.02).toLocaleString()],['cm/360',fmt(cm360(s.h,s.dpi,s.m))+' cm'],['FOV',s.fov],['Aspect ratio',s.ar],...scopes];
+  const rows=[['DPI',s.dpi],['Sens H/V',s.h+'/'+s.v],['Multiplier',s.m],['eDPI',Math.round(s.dpi*s.h*s.m/0.02).toLocaleString()],[U.per,fmt(U.v(cm360(s.h,s.dpi,s.m)))+' '+U.unit],['FOV',s.fov],['Aspect ratio',s.ar],...scopes];
   el.innerHTML=(s.name?`<h3 style="margin:0 0 6px"></h3>`:'')+'<table><tbody>'+rows.map(r=>`<tr><td></td><td class="n"></td></tr>`).join('')+'</tbody></table><div class="actions"><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" id="loadLink">Load into calculator</a></div>';
   if(s.name)el.querySelector('h3').textContent=s.name+"'s settings";
   el.querySelectorAll('tbody tr').forEach((tr,i)=>{tr.cells[0].textContent=rows[i][0];tr.cells[1].textContent=rows[i][1]});
@@ -154,9 +155,9 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);msg('Copied')}ca
 $('copyCode').onclick=()=>{const c=build();if(c)copy(c)};
 $('copyLink').onclick=()=>{const c=build();if(c)copy(location.origin+'/share.html?c='+encodeURIComponent(c))};
 $('copyText').onclick=()=>{const c=build();if(!c)return;const s=parse(c);const ads=s.mode==='S'?'ADS '+s.ads[0]:'ADS '+['1.0x','2.5x','3.5x','8.0x'].slice(0,s.ads.length).map((z,i)=>z+' '+s.ads[i]).join(' / ');
-  copy(`${s.name?s.name+"'s ":''}Siege settings: ${s.dpi} DPI | ${s.h}/${s.v} sens | ${ads} | FOV ${s.fov} | ${s.ar} | ${fmt(cm360(s.h,s.dpi,s.m))} cm/360\nLoad it: ${location.origin}/share.html?c=${encodeURIComponent(build())}`)};
+  copy(`${s.name?s.name+"'s ":''}Siege settings: ${s.dpi} DPI | ${s.h}/${s.v} sens | ${ads} | FOV ${s.fov} | ${s.ar} | ${fmt(cm360(s.h,s.dpi,s.m))} cm/360 (${fmt(cm360(s.h,s.dpi,s.m)/2.54)} in/360)\nLoad it: ${location.origin}/share.html?c=${encodeURIComponent(build())}`)};
 document.querySelectorAll('#maker input,#maker select').forEach(i=>i.addEventListener('input',show));
-$('paste').addEventListener('input',e=>view(e.target.value));
+$('paste').addEventListener('input',e=>view(e.target.value));addEventListener('unitchange',()=>view($('paste').value));
 const q=new URLSearchParams(location.search).get('c');if(q){$('paste').value=q;view(q)}
 show();
 

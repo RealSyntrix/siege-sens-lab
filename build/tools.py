@@ -19,7 +19,7 @@ const num=id=>parseFloat($(id).value);
 page('edpi.html', 'Siege eDPI calculator',
 'Free Rainbow Six Siege eDPI calculator. Work out your eDPI and cm/360, compare with a friend, and keep the same feel when you change DPI.',
 '''<h1>Siege eDPI calculator</h1>
-<p>Enter your mouse DPI and in-game sensitivity to get your eDPI and cm/360. Use the second tool to keep the exact same feel when you switch DPI.</p>
+<p>Enter your mouse DPI and in-game sensitivity to get your eDPI and <span data-u="per">in/360</span>. Use the second tool to keep the exact same feel when you switch DPI.</p>
 
 <div class="tool">
   <div class="g3">
@@ -43,7 +43,7 @@ page('edpi.html', 'Siege eDPI calculator',
   </div>
   <div class="reads" style="margin-top:18px">
     <div><div class="lab">New sens to set</div><div class="big r" id="o-new">–</div></div>
-    <div><div class="lab">cm/360 after rounding</div><div class="big" id="o-newcm">–</div></div>
+    <div><div class="lab"><span data-u="per">in/360</span> after rounding</div><div class="big" id="o-newcm">–</div></div>
   </div>
   <p class="lab" id="o-newnote"></p>
 </div>
@@ -60,17 +60,17 @@ page('edpi.html', 'Siege eDPI calculator',
 
 <h2>What is eDPI?</h2>
 <p>eDPI (effective DPI) is your mouse DPI multiplied by your in-game sensitivity. It lets you compare two setups that use different DPI. 400 DPI at 12 sens and 800 DPI at 6 sens are both 4,800 eDPI, and they feel exactly the same in game.</p>
-<h2>Why cm/360 is better than eDPI</h2>
-<p>eDPI only works when both players use the same game and the same multiplier. cm/360 is the physical distance you move your mouse to turn all the way around, so it means the same thing for everyone. It also tells you whether your sens fits your mousepad. For a full breakdown, see the <a href="/guide.html">sens guide</a>.</p>
+<h2>Why <span data-u="per">in/360</span> is better than eDPI</h2>
+<p>eDPI only works when both players use the same game and the same multiplier. <span data-u="per">in/360</span> is the physical distance you move your mouse to turn all the way around, so it means the same thing for everyone. It also tells you whether your sens fits your mousepad. For a full breakdown, see the <a href="/guide.html">sens guide</a>.</p>
 <h2>What about the multiplier?</h2>
 <p>Siege has a hidden setting called MouseSensitivityMultiplierUnit in GameSettings.ini. The default is 0.02. Some pros lower it to 0.002 so they can use bigger sens numbers for finer control, for example 90 at 0.002 feels the same as 9 at 0.02. This calculator converts everything back to the default so you can compare fairly.</p>
 <h2>Which DPI should I use?</h2>
-<p>400 and 800 are the most common in Siege, and 1600 is growing. Higher DPI with a lower in-game sens gives slightly smoother tracking, but the difference is small. What matters most is your cm/360. When you switch DPI, use the tool above so your aim doesn't change.</p>
+<p>400 and 800 are the most common in Siege, and 1600 is growing. Higher DPI with a lower in-game sens gives slightly smoother tracking, but the difference is small. What matters most is your <span data-u="per">in/360</span>. When you switch DPI, use the tool above so your aim doesn't change.</p>
 <h2>Typical Siege ranges</h2>
-<div class="scroll"><table><thead><tr><th>cm/360</th><th>eDPI at 0.02</th><th>Feel</th></tr></thead><tbody>
-<tr><td>Under 25 cm</td><td>Over about 6,300</td><td>Fast, wrist aim, aggressive entry</td></tr>
-<tr><td>25 to 40 cm</td><td>About 4,000 to 6,300</td><td>Medium, where most competitive players sit</td></tr>
-<tr><td>Over 40 cm</td><td>Under about 4,000</td><td>Slow, arm aim, precise holds</td></tr>
+<div class="scroll"><table><thead><tr><th><span data-u="per">in/360</span></th><th>eDPI at 0.02</th><th>Feel</th></tr></thead><tbody>
+<tr><td>Under <span data-cm="25" data-d="0">10</span> <span data-u>in</span></td><td>Over about 6,300</td><td>Fast, wrist aim, aggressive entry</td></tr>
+<tr><td><span data-cm="25" data-d="0">10</span> to <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>About 4,000 to 6,300</td><td>Medium, where most competitive players sit</td></tr>
+<tr><td>Over <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>Under about 4,000</td><td>Slow, arm aim, precise holds</td></tr>
 </tbody></table></div>
 ''',
 COMMON_JS + r"""
@@ -85,17 +85,17 @@ function go(){
   $('o-norm').textContent=Math.abs(m-0.02)>1e-9?`Same as ${fmt(eq,2)} sens at the default 0.02 multiplier.`:'';
   const nd=num('newdpi'), exact=s*dpi/nd, r=Math.max(1,Math.round(exact));
   $('o-new').textContent=Number.isFinite(exact)?r:'–';
-  $('o-newcm').innerHTML=fmt(cm360(r,nd,m))+'<small>cm</small>';
+  $('o-newcm').innerHTML=fmt(U.v(cm360(r,nd,m)))+'<small>'+U.unit+'</small>';
   $('o-newnote').textContent=Number.isFinite(exact)&&Math.abs(exact-r)>0.05?`The exact match is ${fmt(exact,2)}, but Siege only takes whole numbers. Your feel changes by about ${fmt(Math.abs(r-exact)/exact*100,0)}%.`:'This is an exact match.';
   const c2=cm360(num('sens2'),num('dpi2'),num('mult2')||0.02);
   if(Number.isFinite(c)&&Number.isFinite(c2)){
     const diff=(c2-c)/c*100;
     const r=c2/c;
-    $('o-cmp').textContent=Math.abs(diff)<2?`You're basically identical: ${fmt(c)} cm vs ${fmt(c2)} cm per 360.`:
-      `They turn at ${fmt(c2)} cm/360 and you turn at ${fmt(c)} cm. Their sens is ${r>1?'slower':'faster'}: they move the mouse ${r>1?fmt(r,2)+'× as far as you':'only '+fmt(r*100,0)+'% as far as you'} for the same turn.`;
+    $('o-cmp').textContent=Math.abs(diff)<2?`You're basically identical: ${fmt(U.v(c))} ${U.unit} vs ${fmt(U.v(c2))} ${U.unit} per 360.`:
+      `They turn at ${fmt(U.v(c2))} ${U.per} and you turn at ${fmt(U.v(c))} ${U.unit}. Their sens is ${r>1?'slower':'faster'}: they move the mouse ${r>1?fmt(r,2)+'× as far as you':'only '+fmt(r*100,0)+'% as far as you'} for the same turn.`;
   }
 }
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',go));go();
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',go));addEventListener('unitchange',go);go();
 """)
 
 # ---------------- FOV ----------------
@@ -170,7 +170,7 @@ page('fov.html', 'Siege FOV converter',
 <h2>Does aspect ratio change FOV?</h2>
 <p>Yes. Siege keeps the vertical FOV the same and adds or removes horizontal view as the screen gets wider or narrower. Stretched 4:3 shows less horizontally but makes models wider. 16:10 is a popular middle ground. Switch the aspect ratio above to see how much horizontal view you gain or lose.</p>
 <h2>Does FOV change my sensitivity?</h2>
-<p>Your hipfire cm/360 stays the same at any FOV, because it measures a full turn. But a wider FOV makes on-screen movement feel slower, since more of the world fits on screen. If you change FOV, give it a few sessions before deciding to adjust your sens in the <a href="/">calculator</a>.</p>
+<p>Your hipfire <span data-u="per">in/360</span> stays the same at any FOV, because it measures a full turn. But a wider FOV makes on-screen movement feel slower, since more of the world fits on screen. If you change FOV, give it a few sessions before deciding to adjust your sens in the <a href="/">calculator</a>.</p>
 ''',
 COMMON_JS + r"""
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
@@ -258,7 +258,7 @@ page('share.html', 'Siege settings share code',
 </div>
 
 <h2>How share codes work</h2>
-<p>The code stores your DPI, sensitivity, multiplier, FOV, aspect ratio and ADS values in one short line. Nothing is uploaded or saved on a server, so the code itself is the whole setup. Anyone who opens your link sees your settings and can load them into the <a href="/">calculator</a> to compare cm/360 with their own.</p>
+<p>The code stores your DPI, sensitivity, multiplier, FOV, aspect ratio and ADS values in one short line. Nothing is uploaded or saved on a server, so the code itself is the whole setup. Anyone who opens your link sees your settings and can load them into the <a href="/">calculator</a> to compare <span data-u="per">in/360</span> with their own.</p>
 <h2>Does Siege have crosshair codes?</h2>
 <p>Not like Valorant or CS2. Siege only lets you change the crosshair color and opacity in the settings, so there's nothing to export. A settings code is the closest thing, and it covers the part that matters most for aim: your sens.</p>
 <h2>Good ways to use it</h2>
@@ -301,7 +301,7 @@ function view(c){
   if(!c){el.textContent='';return}
   if(!s){el.innerHTML='<p class="mute">That code doesn\'t look right. Codes start with SSL1-.</p>';return}
   const scopes=s.mode==='S'?[['Standard ADS',s.ads[0]]]:['1.0x','2.5x','3.5x','8.0x'].slice(0,s.ads.length).map((z,i)=>['ADS '+z,s.ads[i]]);
-  const rows=[['DPI',s.dpi],['Sens H/V',s.h+'/'+s.v],['Multiplier',s.m],['eDPI',Math.round(s.dpi*s.h*s.m/0.02).toLocaleString()],['cm/360',fmt(cm360(s.h,s.dpi,s.m))+' cm'],['FOV',s.fov],['Aspect ratio',s.ar],...scopes];
+  const rows=[['DPI',s.dpi],['Sens H/V',s.h+'/'+s.v],['Multiplier',s.m],['eDPI',Math.round(s.dpi*s.h*s.m/0.02).toLocaleString()],[U.per,fmt(U.v(cm360(s.h,s.dpi,s.m)))+' '+U.unit],['FOV',s.fov],['Aspect ratio',s.ar],...scopes];
   el.innerHTML=(s.name?`<h3 style="margin:0 0 6px"></h3>`:'')+'<table><tbody>'+rows.map(r=>`<tr><td></td><td class="n"></td></tr>`).join('')+'</tbody></table><div class="actions"><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" id="loadLink">Load into calculator</a></div>';
   if(s.name)el.querySelector('h3').textContent=s.name+"'s settings";
   el.querySelectorAll('tbody tr').forEach((tr,i)=>{tr.cells[0].textContent=rows[i][0];tr.cells[1].textContent=rows[i][1]});
@@ -312,9 +312,9 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);msg('Copied')}ca
 $('copyCode').onclick=()=>{const c=build();if(c)copy(c)};
 $('copyLink').onclick=()=>{const c=build();if(c)copy(location.origin+'/share.html?c='+encodeURIComponent(c))};
 $('copyText').onclick=()=>{const c=build();if(!c)return;const s=parse(c);const ads=s.mode==='S'?'ADS '+s.ads[0]:'ADS '+['1.0x','2.5x','3.5x','8.0x'].slice(0,s.ads.length).map((z,i)=>z+' '+s.ads[i]).join(' / ');
-  copy(`${s.name?s.name+"'s ":''}Siege settings: ${s.dpi} DPI | ${s.h}/${s.v} sens | ${ads} | FOV ${s.fov} | ${s.ar} | ${fmt(cm360(s.h,s.dpi,s.m))} cm/360\nLoad it: ${location.origin}/share.html?c=${encodeURIComponent(build())}`)};
+  copy(`${s.name?s.name+"'s ":''}Siege settings: ${s.dpi} DPI | ${s.h}/${s.v} sens | ${ads} | FOV ${s.fov} | ${s.ar} | ${fmt(cm360(s.h,s.dpi,s.m))} cm/360 (${fmt(cm360(s.h,s.dpi,s.m)/2.54)} in/360)\nLoad it: ${location.origin}/share.html?c=${encodeURIComponent(build())}`)};
 document.querySelectorAll('#maker input,#maker select').forEach(i=>i.addEventListener('input',show));
-$('paste').addEventListener('input',e=>view(e.target.value));
+$('paste').addEventListener('input',e=>view(e.target.value));addEventListener('unitchange',()=>view($('paste').value));
 const q=new URLSearchParams(location.search).get('c');if(q){$('paste').value=q;view(q)}
 show();
 """)

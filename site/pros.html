@@ -104,20 +104,21 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
 .cmp{font-size:19px;margin:14px 0 0}
 .src{font-size:14px;color:var(--mute)}
 </style>
+<script>/* length units: inches by default, cm if chosen; stored values stay in cm */window.U=(()=>{let u='in';try{const s=localStorage.getItem('sslUnit');if(s==='cm'||s==='in')u=s}catch(e){}return{get unit(){return u},set(v){if(v!==u&&(v==='in'||v==='cm')){u=v;try{localStorage.setItem('sslUnit',v)}catch(e){}dispatchEvent(new Event('unitchange'))}},v:cm=>u==='in'?cm/2.54:cm,toCm:x=>u==='in'?x*2.54:x,f(cm,d=1){const x=u==='in'?cm/2.54:cm;return Number.isFinite(x)?x.toFixed(d):'–'},get per(){return u+'/360'}}})();</script>
 <link rel="stylesheet" href="/theme.css">
 <script src="/site.js" defer></script>
 </head>
 <body>
-<nav class="site" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 9.5v15L17 32 4 24.5v-15Z" fill="none" stroke="#E8352A" stroke-width="2.4"/><circle cx="17" cy="17" r="5" fill="none" stroke="#E8EEF2" stroke-width="2.2"/><path d="M17 7v5M17 22v5M7 17h5M22 17h5" stroke="#E8EEF2" stroke-width="2.2"/></svg><span>Siege Sens Lab</span></a><div class="links" id="navlinks"><a href="/">Calculator</a><a href="/#finder">Aim test</a><a href="/convert.html">Convert</a><a href="/pros.html">Pro settings</a><a href="/graphics.html">Graphics</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a></div><a class="cta" href="/#finder">Start aim test</a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
+<nav class="site" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 9.5v15L17 32 4 24.5v-15Z" fill="none" stroke="#E8352A" stroke-width="2.4"/><circle cx="17" cy="17" r="5" fill="none" stroke="#E8EEF2" stroke-width="2.2"/><path d="M17 7v5M17 22v5M7 17h5M22 17h5" stroke="#E8EEF2" stroke-width="2.2"/></svg><span>Siege Sens Lab</span></a><div class="links" id="navlinks"><a href="/">Calculator</a><a href="/#finder">Aim test</a><a href="/convert.html">Convert</a><a href="/pros.html">Pro settings</a><a href="/graphics.html">Graphics</a><a href="/edpi.html">eDPI</a><a href="/fov.html">FOV</a><a href="/share.html">Share code</a><a href="/guide.html">Guide</a><div class="unit" role="group" aria-label="Length units"><button type="button" data-unit="in">in</button><button type="button" data-unit="cm">cm</button></div></div><a class="cta" href="/#finder">Start aim test</a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
 <main class="wide" style="max-width:1240px">
 <div class="hero">
   <div>
     <h1>R6 pro settings</h1>
-    <p style="margin:0">Sens, DPI, ADS, FOV and mouse for <b>172 Rainbow Six Siege pros</b> across every major region, converted to cm/360 so you can compare them fairly. Enter your own sens (and multiplier, if you changed it) to see where you land and which pros play closest to you.</p>
+    <p style="margin:0">Sens, DPI, ADS, FOV and mouse for <b>172 Rainbow Six Siege pros</b> across every major region, converted to <span data-u="per">in/360</span> so you can compare them fairly. Enter your own sens (and multiplier, if you changed it) to see where you land and which pros play closest to you.</p>
   </div>
   <div class="tiles">
     <div class="tile"><div class="lab">Pros tracked</div><div class="big r">172</div><div class="sub">47 teams, 7 regions</div></div>
-    <div class="tile"><div class="lab">Median sens</div><div class="big">39.9<small>cm</small></div><div class="sub">per 360°</div></div>
+    <div class="tile"><div class="lab">Median sens</div><div class="big"><span data-cm="39.8982">15.7</span><small data-u>in</small></div><div class="sub">per 360°</div></div>
     <div class="tile"><div class="lab">Most used DPI</div><div class="big">400</div><div class="sub">56% of pros</div></div>
     <div class="tile"><div class="lab">Most used mouse</div><div class="big mtxt">Logitech G Pro X Superlight</div><div class="sub">30 of 102 pros who list one</div></div>
   </div>
@@ -127,7 +128,7 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
     <h2 style="margin:0">How fast do pros aim?</h2><span class="lab" id="youlab">Enter your sens below to see yourself on the chart</span>
   </div>
-  <div class="fig" id="hist" role="img" aria-label="Chart of how many pros use each cm/360 range"><svg></svg></div>
+  <div class="fig" id="hist" role="img" aria-label="Chart of how many pros use each turn distance range"><svg></svg></div>
 </div>
 
 <div class="tool">
@@ -136,7 +137,7 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
     <div><label for="sens">Your sens</label><input type="number" id="sens" min="1" step="1" placeholder="10"></div>
     <div><label for="mult">Multiplier</label><input type="number" id="mult" min="0.0001" step="0.001" value="0.02"></div>
     <div class="wide"><label for="q">Search player, team or mouse</label><input type="search" id="q" placeholder="e.g. G2, Shaiiko or Superstrike"></div>
-    <div class="wide"><label for="sort">Sort by</label><select id="sort"><option value="n">Name</option><option value="cm">cm/360 (fast to slow)</option><option value="-cm">cm/360 (slow to fast)</option><option value="e">eDPI (low to high)</option><option value="t">Team</option><option value="dpi">DPI (low to high)</option><option value="-dpi">DPI (high to low)</option><option value="-e">eDPI (high to low)</option><option value="-n">Name (Z to A)</option><option value="close">Closest to my sens</option></select></div>
+    <div class="wide"><label for="sort">Sort by</label><select id="sort"><option value="n">Name</option><option value="cm" id="sortcm">in/360 (fast to slow)</option><option value="-cm">cm/360 (slow to fast)</option><option value="e">eDPI (low to high)</option><option value="t">Team</option><option value="dpi">DPI (low to high)</option><option value="-dpi">DPI (high to low)</option><option value="-e">eDPI (high to low)</option><option value="-n">Name (Z to A)</option><option value="close">Closest to my sens</option></select></div>
   </div>
   <div class="chips" id="chips" style="margin-top:16px" role="group" aria-label="Region"><button class="chip" data-r="all" aria-pressed="true">All<span class="n">172</span></button><button class="chip" data-r="na" aria-pressed="false">North America<span class="n">42</span></button><button class="chip" data-r="eu" aria-pressed="false">Europe<span class="n">47</span></button><button class="chip" data-r="sa" aria-pressed="false">South America<span class="n">45</span></button><button class="chip" data-r="apac" aria-pressed="false">APAC North<span class="n">10</span></button><button class="chip" data-r="asia" aria-pressed="false">Asia<span class="n">3</span></button><button class="chip" data-r="oce" aria-pressed="false">Oceania<span class="n">19</span></button><button class="chip" data-r="cn" aria-pressed="false">China<span class="n">6</span></button></div>
   <p class="cmp" id="you" aria-live="polite"></p>
@@ -145,18 +146,18 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
 <div class="plist" id="plist">
   <div class="prow head">
     <span><button data-k="n">Player</button></span><span class="num"><button data-k="dpi">DPI</button></span><span class="num">Sens</span><span class="num"><button data-k="e">eDPI</button></span>
-    <span><button data-k="cm">cm/360</button></span><span class="num">ADS 1x / 2.5x</span><span class="num">FOV · ratio</span><span>Mouse</span>
+    <span><button data-k="cm"><span data-u="per">in/360</span></button></span><span class="num">ADS 1x / 2.5x</span><span class="num">FOV · ratio</span><span>Mouse</span>
   </div>
   <div id="rows"></div>
 </div>
-<p class="src">Settings checked December 2, 2026; each player page shows when their settings were last updated. eDPI and cm/360 are converted to the default 0.02 multiplier so everyone compares fairly. Rows marked ⚠ have values that look like a typo and are left out of the stats. Spot something out of date? Let us know on the <a href="/contact.html">contact page</a>.</p>
+<p class="src">Settings checked December 2, 2026; each player page shows when their settings were last updated. eDPI and <span data-u="per">in/360</span> are converted to the default 0.02 multiplier so everyone compares fairly. Rows marked ⚠ have values that look like a typo and are left out of the stats. Spot something out of date? Let us know on the <a href="/contact.html">contact page</a>.</p>
 
 <h2>Should you copy a pro's sens?</h2>
 <p>A pro's sens is a good place to start, not a finish line. Their settings are built around their own mousepad, arm or wrist style and thousands of hours of muscle memory. Use this list to see what range works at the top level, then use the <a href="/">sens finder</a> to tune your own.</p>
 <h2>Why pros use slow sens in Siege</h2>
-<p>Siege is about holding tight angles, pre-aiming head level and winning the first shot. You rarely need to spin around in a split second like in a fast arena shooter. A lower sens makes small corrections more precise, which is why the median pro here sits at 40 cm per 360°.</p>
+<p>Siege is about holding tight angles, pre-aiming head level and winning the first shot. You rarely need to spin around in a split second like in a fast arena shooter. A lower sens makes small corrections more precise, which is why the median pro here sits at <span data-cm="39.8982" data-d="0">16</span> <span data-u>in</span> per 360°.</p>
 <h2>What is the multiplier some pros use?</h2>
-<p>Some pros change the hidden MouseSensitivityMultiplierUnit in GameSettings.ini from the default 0.02 to something smaller, like 0.01, 0.002 or 0.001, and raise their in-game sens to match. It gives finer steps between sens values, which is why you'll see pros on sens like 55 or 82. This page converts everyone back to the default so eDPI and cm/360 line up. Learn more on the <a href="/edpi.html">eDPI page</a>.</p>
+<p>Some pros change the hidden MouseSensitivityMultiplierUnit in GameSettings.ini from the default 0.02 to something smaller, like 0.01, 0.002 or 0.001, and raise their in-game sens to match. It gives finer steps between sens values, which is why you'll see pros on sens like 55 or 82. This page converts everyone back to the default so eDPI and <span data-u="per">in/360</span> line up. Learn more on the <a href="/edpi.html">eDPI page</a>.</p>
 </main>
 <footer><span>© 2026 Siege Sens Lab</span><span class="by">Made by <a href="https://x.com/realsyntrix" rel="noopener">Syn</a></span><a class="tipl" href="https://ko-fi.com/realsyntrix" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Support the site</a><a href="/about.html">About</a><a href="/guide.html">Sens guide</a><a href="/edpi.html">eDPI calculator</a><a href="/fov.html">FOV converter</a><a href="/convert.html">Sens converter</a><a href="/graphics.html">Graphics settings</a><a href="/pros.html">Pro settings</a><a href="/share.html">Share code</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><span>Not affiliated with Ubisoft. Rainbow Six Siege is a trademark of Ubisoft Entertainment.</span></footer>
 <script>
@@ -178,7 +179,7 @@ function row(p){
   <span class="c-dpi num" data-l="DPI">${p.dpi}</span>
   <span class="c-sens num" data-l="Sens">${sens}${p.m!==0.02?`<small class="lab" style="display:block">×${p.m}</small>`:''}</span>
   <span class="c-edpi num" data-l="eDPI">${p.e.toLocaleString()}</span>
-  <span class="c-cm cmc" data-l="cm/360"><span class="num">${p.cm.toFixed(1)}</span><span class="bar"><i style="width:${w}%"></i></span></span>
+  <span class="c-cm cmc" data-l="${U.per}"><span class="num">${U.f(p.cm)}</span><span class="bar"><i style="width:${w}%"></i></span></span>
   <span class="c-ads num" data-l="ADS 1x / 2.5x">${p.a1??'–'} / ${p.a25??'–'}</span>
   <span class="c-fov num" data-l="FOV · ratio">${p.fov} · ${esc(p.ar.split(' ')[0])}</span>
   <span class="c-mouse mouse" title="${esc(p.mo)}">${esc(p.mo||'–')}</span></a>`;
@@ -200,7 +201,7 @@ function render(){
   if(me){
     const slower=good.filter(p=>p.cm>me+0.05).length,faster=good.filter(p=>p.cm<me-0.05).length,pS=Math.round(slower/good.length*100),pF=Math.round(faster/good.length*100);
     const close=[...good].sort((a,b)=>Math.abs(a.cm-me)-Math.abs(b.cm-me)).slice(0,3);
-    $('you').innerHTML=`You turn at <b>${me.toFixed(1)} cm/360</b>${Math.abs(m-0.02)>1e-9?` (same as ${(s*m/0.02).toFixed(2)} sens at the default 0.02)`:''}. ${pS}% of pros use a slower sens than you and ${pF}% use a faster one. Closest to you: `+close.map(p=>`<a href="/pros/${p.s}.html">${esc(p.n)}</a> (${p.cm.toFixed(1)})`).join(', ')+'.';
+    $('you').innerHTML=`You turn at <b>${U.f(me)} ${U.per}</b>${Math.abs(m-0.02)>1e-9?` (same as ${(s*m/0.02).toFixed(2)} sens at the default 0.02)`:''}. ${pS}% of pros use a slower sens than you and ${pF}% use a faster one. Closest to you: `+close.map(p=>`<a href="/pros/${p.s}.html">${esc(p.n)}</a> (${p.cm.toFixed(1)})`).join(', ')+'.';
     $('youlab').textContent='The red line is you';
     try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=dpi;st.hori=s;st.unit=m;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
   }else{$('you').textContent='';$('youlab').textContent='Enter your sens below to see yourself on the chart'}
@@ -209,24 +210,27 @@ function render(){
 const fig=$('hist'),svg=fig.querySelector('svg');
 function hist(){
   const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
-  const step=5,bins=Array.from({length:MAXCM/step+1},()=>0);
-  P.filter(p=>!p.f&&(region==='all'||p.r===region)).forEach(p=>bins[Math.min(bins.length-1,Math.floor(p.cm/step))]++);
+  // bins in the chosen unit: 5 cm or 2 in wide
+  const inch=U.unit==='in',step=inch?2:5,MAXU=inch?32:MAXCM,meU=me&&U.v(me),bins=Array.from({length:MAXU/step+1},()=>0);
+  P.filter(p=>!p.f&&(region==='all'||p.r===region)).forEach(p=>bins[Math.min(bins.length-1,Math.floor(U.v(p.cm)/step))]++);
   const max=Math.max(1,...bins),pb=22,pt=16,bw=W/bins.length;
   const small=W<520;
   let out='';
   bins.forEach((n,i)=>{const h=(H-pb-pt)*n/max,x=i*bw+2,y=H-pb-h;
-    const inMe=me&&me>=i*step&&(me<(i+1)*step||i===bins.length-1&&me>=MAXCM);
-    out+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${inMe?'#e8352a':'currentColor'}" opacity="${inMe?1:.28}"><title>${i*step}–${(i+1)*step} cm: ${n} pros</title></rect>`;
+    const inMe=meU&&meU>=i*step&&(meU<(i+1)*step||i===bins.length-1&&meU>=MAXU);
+    out+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${inMe?'#e8352a':'currentColor'}" opacity="${inMe?1:.28}"><title>${i*step}–${(i+1)*step} ${U.unit}: ${n} pros</title></rect>`;
     if(n&&!small)out+=`<text x="${(x+bw/2-2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${n}</text>`;
-    if(i%(small?4:2)===0)out+=`<text x="${(i*bw).toFixed(1)}" y="${H-4}" font-size="12" fill="currentColor" opacity=".7">${i*step}${i===0?' cm':''}</text>`;
+    if(i%(small?4:2)===0)out+=`<text x="${(i*bw).toFixed(1)}" y="${H-4}" font-size="12" fill="currentColor" opacity=".7">${i*step}${i===0?' '+U.unit:''}</text>`;
   });
-  if(me){const x=Math.min(W-2,me/step*bw);out+=`<line x1="${x}" x2="${x}" y1="${pt-6}" y2="${H-pb}" stroke="#e8352a" stroke-width="2.5"/><text x="${Math.min(W-30,x+6)}" y="${pt}" font-size="13" font-weight="700" fill="#e8352a">You</text>`}
+  if(me){const x=Math.min(W-2,meU/step*bw);out+=`<line x1="${x}" x2="${x}" y1="${pt-6}" y2="${H-pb}" stroke="#e8352a" stroke-width="2.5"/><text x="${Math.min(W-30,x+6)}" y="${pt}" font-size="13" font-weight="700" fill="#e8352a">You</text>`}
   svg.innerHTML=out;
 }
 const ro=new ResizeObserver(hist);ro.observe(fig);
 document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{region=c.dataset.r;history.replaceState(null,'',region==='all'?location.pathname:'#'+region);render()});
 document.querySelectorAll('.prow.head button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,sel=$('sort');sel.value=sel.value===k?'-'+k:k;render()});
 ['dpi','sens','mult','q','sort'].forEach(id=>$(id).addEventListener('input',render));
+const sortLab=()=>{$('sortcm').textContent=U.per+' (fast to slow)'};
+addEventListener('unitchange',()=>{sortLab();render()});sortLab();
 render();
 
 }
