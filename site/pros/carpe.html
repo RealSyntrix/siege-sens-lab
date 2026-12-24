@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carpe R6 settings: sens, DPI & ADS | Siege Sens Lab</title>
 <link rel="canonical" href="https://siegesenslab.com/pros/carpe.html">
+<meta property="og:url" content="https://siegesenslab.com/pros/carpe.html">
 <meta name="description" content="Carpe (Edward Gaming) Rainbow Six Siege settings: 7 sens at 400 DPI, 57.0 cm/360, ADS 35/58, FOV 90, 16:10, Logitech G Pro X Superlight 2.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -60,7 +61,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.chip .n{opacity:.7;margin-left:4px;font-weight:400}
+.chip .n{opacity:.7;margin-left:4px;font-weight:400}.chip[aria-pressed=true] .n{opacity:1}
 .ctrl{display:grid;grid-template-columns:100px 100px 120px minmax(0,1fr) 190px;gap:12px;align-items:end}
 @media(max-width:760px){.ctrl{grid-template-columns:repeat(3,minmax(0,1fr))}.ctrl .wide{grid-column:1/-1}}
 .plist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
@@ -69,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .prow.head{background:light-dark(#eef2f5,#112029);font-size:13px;color:var(--mute);padding-block:6px}
 .prow.head button{font:600 13px Barlow,sans-serif;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0;min-height:32px;text-align:left}
-.prow.head button[aria-sort]{color:var(--red)}
+.prow.head button[data-sort]{color:var(--red)}.prow.head button[data-sort=up]::after{content:" ▲" / ""}.prow.head button[data-sort=down]::after{content:" ▼" / ""}
 .who{display:flex;gap:12px;align-items:center;min-width:0}.who b{display:block;font-size:16px}.who small{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cmc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center}

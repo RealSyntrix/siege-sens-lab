@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R6 pro settings: sens, DPI & ADS for 172 pros | Siege Sens Lab</title>
 <link rel="canonical" href="https://siegesenslab.com/pros.html">
+<meta property="og:url" content="https://siegesenslab.com/pros.html">
 <meta name="description" content="Rainbow Six Siege pro settings for 172 players: sensitivity, DPI, eDPI, cm/360, ADS, FOV and mouse, with a tool to find the pros closest to your sens.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -60,7 +61,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.chip .n{opacity:.7;margin-left:4px;font-weight:400}
+.chip .n{opacity:.7;margin-left:4px;font-weight:400}.chip[aria-pressed=true] .n{opacity:1}
 .ctrl{display:grid;grid-template-columns:100px 100px 120px minmax(0,1fr) 190px;gap:12px;align-items:end}
 @media(max-width:760px){.ctrl{grid-template-columns:repeat(3,minmax(0,1fr))}.ctrl .wide{grid-column:1/-1}}
 .plist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
@@ -69,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .prow.head{background:light-dark(#eef2f5,#112029);font-size:13px;color:var(--mute);padding-block:6px}
 .prow.head button{font:600 13px Barlow,sans-serif;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0;min-height:32px;text-align:left}
-.prow.head button[aria-sort]{color:var(--red)}
+.prow.head button[data-sort]{color:var(--red)}.prow.head button[data-sort=up]::after{content:" ▲" / ""}.prow.head button[data-sort=down]::after{content:" ▼" / ""}
 .who{display:flex;gap:12px;align-items:center;min-width:0}.who b{display:block;font-size:16px}.who small{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cmc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center}
@@ -137,7 +138,7 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
     <div><label for="sens">Your sens</label><input type="number" id="sens" min="1" step="1" placeholder="10"></div>
     <div><label for="mult">Multiplier</label><input type="number" id="mult" min="0.0001" step="0.001" value="0.02"></div>
     <div class="wide"><label for="q">Search player, team or mouse</label><input type="search" id="q" placeholder="e.g. G2, Shaiiko or Superstrike"></div>
-    <div class="wide"><label for="sort">Sort by</label><select id="sort"><option value="n">Name</option><option value="cm" id="sortcm">in/360 (fast to slow)</option><option value="-cm">cm/360 (slow to fast)</option><option value="e">eDPI (low to high)</option><option value="t">Team</option><option value="dpi">DPI (low to high)</option><option value="-dpi">DPI (high to low)</option><option value="-e">eDPI (high to low)</option><option value="-n">Name (Z to A)</option><option value="close">Closest to my sens</option></select></div>
+    <div class="wide"><label for="sort">Sort by</label><select id="sort"><option value="n">Name</option><option value="cm" id="sortcm">in/360 (fast to slow)</option><option value="-cm" id="sortcm2">in/360 (slow to fast)</option><option value="e">eDPI (low to high)</option><option value="t">Team</option><option value="dpi">DPI (low to high)</option><option value="-dpi">DPI (high to low)</option><option value="-e">eDPI (high to low)</option><option value="-n">Name (Z to A)</option><option value="close">Closest to my sens</option></select></div>
   </div>
   <div class="chips" id="chips" style="margin-top:16px" role="group" aria-label="Region"><button class="chip" data-r="all" aria-pressed="true">All<span class="n">172</span></button><button class="chip" data-r="na" aria-pressed="false">North America<span class="n">42</span></button><button class="chip" data-r="eu" aria-pressed="false">Europe<span class="n">47</span></button><button class="chip" data-r="sa" aria-pressed="false">South America<span class="n">45</span></button><button class="chip" data-r="apac" aria-pressed="false">APAC North<span class="n">10</span></button><button class="chip" data-r="asia" aria-pressed="false">Asia<span class="n">3</span></button><button class="chip" data-r="oce" aria-pressed="false">Oceania<span class="n">19</span></button><button class="chip" data-r="cn" aria-pressed="false">China<span class="n">6</span></button></div>
   <p class="cmp" id="you" aria-live="polite"></p>
@@ -153,7 +154,7 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
 <p class="src">Settings checked December 2, 2026; each player page shows when their settings were last updated. eDPI and <span data-u="per">in/360</span> are converted to the default 0.02 multiplier so everyone compares fairly. Rows marked ⚠ have values that look like a typo and are left out of the stats. Spot something out of date? Let us know on the <a href="/contact.html">contact page</a>.</p>
 
 <h2>Should you copy a pro's sens?</h2>
-<p>A pro's sens is a good place to start, not a finish line. Their settings are built around their own mousepad, arm or wrist style and thousands of hours of muscle memory. Use this list to see what range works at the top level, then use the <a href="/">sens finder</a> to tune your own.</p>
+<p>A pro's sens is a good place to start, not a finish line. Their settings are built around their own mousepad, arm or wrist style and thousands of hours of muscle memory. Use this list to see what range works at the top level, then use the <a href="/#finder">sens finder</a> to tune your own.</p>
 <h2>Why pros use slow sens in Siege</h2>
 <p>Siege is about holding tight angles, pre-aiming head level and winning the first shot. You rarely need to spin around in a split second like in a fast arena shooter. A lower sens makes small corrections more precise, which is why the median pro here sits at <span data-cm="39.8982" data-d="0">16</span> <span data-u>in</span> per 360°.</p>
 <h2>What is the multiplier some pros use?</h2>
@@ -194,14 +195,14 @@ function render(){
   if(sv==='close'){if(me)list.sort((a,b)=>(a.f-b.f)||Math.abs(a.cm-me)-Math.abs(b.cm-me));else list.sort(by.n)}
   else if(sv[0]==='-')list.sort((a,b)=>(a.f-b.f)||-by[sv.slice(1)](a,b));
   else list.sort((a,b)=>(['cm','e'].includes(sv)?(a.f-b.f):0)||by[sv](a,b));
-  document.querySelectorAll('.prow.head button').forEach(x=>{const k=x.dataset.k;if(sv===k||sv==='-'+k)x.setAttribute('aria-sort',sv[0]==='-'?'descending':'ascending');else x.removeAttribute('aria-sort')});
+  document.querySelectorAll('.prow.head button').forEach(x=>{const k=x.dataset.k;const on=sv===k||sv==='-'+k;x.setAttribute('aria-pressed',on);if(on)x.dataset.sort=sv[0]==='-'?'down':'up';else delete x.dataset.sort});
   $('rows').innerHTML=list.length?list.map(row).join(''):'<div class="empty">No pros match that search.</div>';
   document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===region));
   const good=P.filter(p=>!p.f);
   if(me){
     const slower=good.filter(p=>p.cm>me+0.05).length,faster=good.filter(p=>p.cm<me-0.05).length,pS=Math.round(slower/good.length*100),pF=Math.round(faster/good.length*100);
     const close=[...good].sort((a,b)=>Math.abs(a.cm-me)-Math.abs(b.cm-me)).slice(0,3);
-    $('you').innerHTML=`You turn at <b>${U.f(me)} ${U.per}</b>${Math.abs(m-0.02)>1e-9?` (same as ${(s*m/0.02).toFixed(2)} sens at the default 0.02)`:''}. ${pS}% of pros use a slower sens than you and ${pF}% use a faster one. Closest to you: `+close.map(p=>`<a href="/pros/${p.s}.html">${esc(p.n)}</a> (${p.cm.toFixed(1)})`).join(', ')+'.';
+    $('you').innerHTML=`You turn at <b>${U.f(me)} ${U.per}</b>${Math.abs(m-0.02)>1e-9?` (same as ${(s*m/0.02).toFixed(2)} sens at the default 0.02)`:''}. ${pS}% of pros use a slower sens than you and ${pF}% use a faster one. Closest to you: `+close.map(p=>`<a href="/pros/${p.s}.html">${esc(p.n)}</a> (${U.f(p.cm)})`).join(', ')+'.';
     $('youlab').textContent='The red line is you';
     try{const st=JSON.parse(localStorage.getItem('sensLab')||'{}');st.dpi=dpi;st.hori=s;st.unit=m;localStorage.setItem('sensLab',JSON.stringify(st))}catch(e){}
   }else{$('you').textContent='';$('youlab').textContent='Enter your sens below to see yourself on the chart'}
@@ -229,7 +230,7 @@ const ro=new ResizeObserver(hist);ro.observe(fig);
 document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{region=c.dataset.r;history.replaceState(null,'',region==='all'?location.pathname:'#'+region);render()});
 document.querySelectorAll('.prow.head button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,sel=$('sort');sel.value=sel.value===k?'-'+k:k;render()});
 ['dpi','sens','mult','q','sort'].forEach(id=>$(id).addEventListener('input',render));
-const sortLab=()=>{$('sortcm').textContent=U.per+' (fast to slow)'};
+const sortLab=()=>{$('sortcm').textContent=U.per+' (fast to slow)';$('sortcm2').textContent=U.per+' (slow to fast)'};
 addEventListener('unitchange',()=>{sortLab();render()});sortLab();
 render();
 

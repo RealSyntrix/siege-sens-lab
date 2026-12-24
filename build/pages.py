@@ -1,10 +1,12 @@
 from common import *
 pages={
 'about.html':('About','What Siege Sens Lab is and who made it.','''<h1>About Siege Sens Lab</h1>
-<p>Siege Sens Lab is a free tool for Rainbow Six Siege players who want to dial in their sensitivity without guessing. It turns your DPI and in-game settings into real numbers you can compare, like eDPI and how many centimetres it takes to turn 360°, and it walks you through finding a sens that fits your aim.</p>
+<p>Siege Sens Lab is a free tool for Rainbow Six Siege players who want to dial in their sensitivity without guessing. It turns your DPI and in-game settings into real numbers you can compare, like eDPI and how far your mouse travels to turn 360°, and it walks you through finding a sens that fits your aim.</p>
 <h2>What you can do here</h2>
 <p><b>Calculator.</b> See your hipfire <span data-u="per">in/360</span>, eDPI and vertical ratio, and set your ADS values for every zoom level currently in the game: 1.0x, 2.5x, 3.5x and 8.0x.</p>
-<p><b>Sens finder.</b> Play a few minutes of T-Hunt, tell the tool whether you're overflicking or underflicking, and it narrows your sens down step by step. It tunes hipfire first, then ADS on top of it.</p>
+<p><b>Sens finder and aim test.</b> Flick to targets right in your browser at your exact settings. The test measures whether you go past them or stop short, and narrows your sens down step by step. It tunes hipfire first, then ADS on top of it. No mouse handy? Play a few minutes of T-Hunt and answer by feel instead.</p>
+<p><b>Daily challenge and drills.</b> 20 targets a day, the same for everyone, with a leaderboard, plus tracking and peek drills.</p>
+<p><b>More tools.</b> A <a href="/convert.html">sens converter</a> from other games, <a href="/pros.html">pro settings</a>, <a href="/graphics.html">graphics settings</a> by graphics card, an <a href="/edpi.html">eDPI</a> and <a href="/fov.html">FOV</a> calculator, and <a href="/share.html">share codes</a> for your team.</p>
 <p><b>Guide.</b> A plain-English explanation of how Siege sensitivity works, in the <a href="/guide.html">sens guide</a>.</p>
 <h2>Who made it</h2>
 <p>Siege Sens Lab is made by Syntrix, a longtime competitive Siege player and the founder of Tempest Esports, a Rainbow Six Siege organization competing in NA. It was built to answer the sens questions that come up constantly in scrims, ranked and Discord.</p>
@@ -19,12 +21,15 @@ pages={
 <p>When reporting a problem, it helps to include your device, your browser, and what you entered in the calculator.</p>
 '''),
 'privacy.html':('Privacy policy','Privacy policy for Siege Sens Lab, including cookies and advertising.','''<h1>Privacy policy</h1>
-<p class="mute">Effective December 23, 2026</p>
+<p class="mute">Effective December 24, 2026</p>
 <p>This policy explains what information Siege Sens Lab (siegesenslab.com) collects and how it's used.</p>
 <h2>Information you enter</h2>
 <p>The settings you type into the calculator and sens finder (such as DPI and sensitivity values) are stored only in your own browser using local storage, so they're remembered next time you visit. They are not sent to us, and you can clear them anytime by clearing your browser's site data.</p>
 <h2>Players helped counter</h2>
-<p>When you finish the sens finder, the site adds one to a public "players helped" count. Nothing you entered is sent. To stop one person from inflating the count, the server keeps a one-way scrambled code made from your IP address for that day only. It can't be turned back into your IP address, and earlier days' codes are deleted.</p>
+<p>When you finish the sens finder, the site adds one to a public "players helped" count. Nothing you entered is sent. To stop one person from inflating the count, the server keeps a scrambled code made from your IP address and a random secret that changes every day. When a new day starts, the old codes and the secret are deleted, so they can't be traced back to you.</p>
+<h2>Daily challenge leaderboard</h2>
+<p>If you submit a score, the name you type, your score, hits and average time are shown publicly on that day's leaderboard, so don't use your real name if you don't want it seen. Scores are deleted after about 30 days. Your browser keeps a random ID so your best score stays yours, and the server stores only a scrambled version of it. To limit fake entries, it also keeps a scrambled code made from your IP address for that day, the same way as the counter above. If you never submit a score, nothing is sent.</p>
+<p>Want a score removed? Ask on the <a href="/contact.html">contact page</a>. Your bests in the practice drills stay in your browser.</p>
 <h2>Hosting and server logs</h2>
 <p>The site is hosted by Netlify. Like most web hosts, Netlify may automatically log basic technical information such as your IP address, browser type and the pages you request, to deliver and secure the site.</p>
 <h2>Cookies and advertising</h2>
@@ -55,18 +60,29 @@ pages={
 <p>Your ADS speed is your hipfire sens multiplied by your ADS value. That means if you change hipfire, your ADS changes too. Always lock in hipfire first, then tune ADS.</p>
 <p>Siege has two ADS modes. <b>Standard</b> uses one value for every zoom level. <b>Advanced</b> lets you set 1.0x, 2.5x, 3.5x and 8.0x separately. The same value moves your view at the same speed on screen at every zoom, but almost every pro runs magnified sights higher, usually with the 2.5x around 1.6 to 1.8 times their 1.0x. The calculator's <b>Set scopes from 1.0x like the pros</b> button fills that in, then fine-tune in T-Hunt or with the sens finder.</p>
 <h2>Overflicking or underflicking?</h2>
-<p>The fastest way to tune is to watch your flicks. If you keep going past the target, your sens is too high. If you keep stopping short, it's too low. The <a href="/">sens finder</a> uses exactly this: you report what's happening, and it adjusts in smaller and smaller steps until it lands on your sweet spot.</p>
+<p>The fastest way to tune is to watch your flicks. If you keep going past the target, your sens is too high. If you keep stopping short, it's too low. The <a href="/#finder">sens finder</a> uses exactly this: its aim test measures your flicks (or you report what you feel in game), and it adjusts in smaller and smaller steps until it lands on your sweet spot.</p>
 <h2>Give it time</h2>
 <p>Any new sens feels weird for the first few sessions. Once you've found a sens that tests well, stick with it for at least a week before changing again. Consistency beats a "perfect" number you keep switching.</p>
 <h2>More tools</h2>
 <p><a href="/edpi.html">eDPI calculator</a>: get your eDPI and <span data-u="per">in/360</span>, and keep the same feel when you change DPI.<br>
 <a href="/fov.html">FOV converter</a>: see your Siege FOV in horizontal degrees and match the FOV from other games.<br>
+<a href="/convert.html">Sens converter</a>: bring your aim over from Valorant, CS2, Apex and more.<br>
 <a href="/pros.html">Pro settings</a>: compare your sens with pro players and find whose setup is closest to yours.<br>
+<a href="/graphics.html">Graphics settings</a>: what to run on your graphics card so you can see enemies.<br>
 <a href="/share.html">Share code</a>: turn your whole setup into one code or link for your team.</p>
 '''),
 }
 for f,(t,d,b) in pages.items():
-    open(os.path.join(D,f),'w').write(HEAD.format(title=t,desc=d)+b+FOOT)
+    open(os.path.join(D,f),'w').write(canon(HEAD.format(title=t,desc=d)+b+FOOT,f))
+# shown by Netlify for any address that doesn't exist
+nf=canon(HEAD.format(title='Page not found',desc='That page does not exist.'),'404.html').replace('<link rel="canonical" href="https://siegesenslab.com/404.html">','<meta name="robots" content="noindex">')
+open(os.path.join(D,'404.html'),'w').write(nf+'''<h1>Page not found</h1>
+<p>That page doesn't exist or has moved. Here's where most people are headed:</p>
+<p><a href="/">Sens calculator and aim test</a><br>
+<a href="/pros.html">Pro settings</a><br>
+<a href="/convert.html">Sens converter</a><br>
+<a href="/graphics.html">Graphics settings</a></p>
+'''+FOOT)
 # add footer + meta description to index
 p=os.path.join(D,'index.html');h=open(p).read()
 if 'name="description"' not in h:

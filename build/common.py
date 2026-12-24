@@ -1,4 +1,7 @@
 import os
+def canon(html,path):
+    # fills in the page's own address (canonical link and og:url)
+    return html.replace('https://siegesenslab.com/CANON','https://siegesenslab.com/'+path)
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','site')
 HEAD='''<!DOCTYPE html>
 <html lang="en">
@@ -6,6 +9,8 @@ HEAD='''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Siege Sens Lab</title>
+<link rel="canonical" href="https://siegesenslab.com/CANON">
+<meta property="og:url" content="https://siegesenslab.com/CANON">
 <meta name="description" content="{desc}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">

@@ -9,7 +9,7 @@ td.n b{color:var(--ink)}tr.me td{color:var(--red);font-weight:700}
 .swap{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:28px}
 </style>''', 1)
     out = h + body + FOOT.replace('</body>', '<script>\n{\n' + script + '\n}\n</script>\n</body>')
-    open(os.path.join(D, fname), 'w').write(out)
+    open(os.path.join(D, fname), 'w').write(canon(out, fname))
 
 page('convert.html', 'Siege sens converter: Valorant, CS2, Apex, Fortnite and more',
 'Convert your sensitivity between Rainbow Six Siege and Valorant, CS2, Apex Legends, Overwatch 2, Call of Duty, Fortnite, Marvel Rivals and Deadlock with the same cm/360.',
@@ -47,7 +47,7 @@ page('convert.html', 'Siege sens converter: Valorant, CS2, Apex, Fortnite and mo
 
 <h2>What this does and doesn't match</h2>
 <p><b>It matches hipfire 360 distance.</b> Every shooter turns your view a fixed amount per mouse count. The converter uses each game's value, so a full turn feels the same distance on your pad. It's the most common way to carry aim between games, and the best starting point.</p>
-<p><b>FOV changes the feel a little.</b> Siege's FOV is measured differently from most games, so the same <span data-u="per">in/360</span> can look slightly faster or slower on screen. If it feels off, adjust a step or two, then lock it in with the <a href="/">sens finder</a>.</p>
+<p><b>FOV changes the feel a little.</b> Siege's FOV is measured differently from most games, so the same <span data-u="per">in/360</span> can look slightly faster or slower on screen. If it feels off, adjust a step or two, then lock it in with the <a href="/#finder">sens finder</a>.</p>
 <p><b>ADS and scopes don't carry over directly.</b> Every game handles zoom differently. Set your hipfire here, then dial in Siege's ADS values in the <a href="/">calculator</a>.</p>
 <p><b>Siege only takes whole numbers.</b> If your converted Siege sens lands between two numbers, the closest one can be a few percent off. Set the multiplier in GameSettings.ini to 0.002 for steps that are 10 times finer. The converter shows the exact value to use when that helps.</p>
 <p><b>Turn off mouse acceleration</b> in Windows (untick "Enhance pointer precision") and in any game that has it, or no converter can match your aim.</p>
@@ -70,7 +70,9 @@ const yaw=(g,m)=>g==='siege'?m*SIEGE_K:G[g][1];
 const num=id=>parseFloat($(id).value);
 ['g1','g2'].forEach(id=>{for(const k in G){const o=document.createElement('option');o.value=k;o.textContent=G[k][0];$(id).appendChild(o)}});
 let st={g1:'val',s1:0.4,d1:800,m1:0.02,g2:'siege',d2:800,m2:0.02};
+try{const l=JSON.parse(localStorage.getItem('sensLab')||'null');if(l&&l.dpi>0){st.d1=st.d2=l.dpi;if(l.unit>0)st.m1=st.m2=l.unit}}catch(e){} // your DPI from the calculator
 try{Object.assign(st,JSON.parse(localStorage.getItem('sslConv')||'{}'))}catch(e){}
+if(!G[st.g1])st.g1='val';if(!G[st.g2])st.g2='siege';
 ['g1','s1','d1','m1','g2','d2','m2'].forEach(k=>{$(k).value=st[k]});
 const fmtN=(v,d)=>{const r=Number(v.toFixed(d));return r.toLocaleString(undefined,{maximumFractionDigits:d})};
 let last='',lastSet=null;
@@ -94,21 +96,21 @@ function go(){
       else if(off>0.001)note+=` Rounded to a whole number, about ${(off*100).toFixed(1)}% off, which you won't feel.`}
     note+=' Set vertical to match, or keep your usual vertical ratio.';
   }
-  lastSet=dec===0?Math.round(exact):set;
-  $('out').innerHTML=(dec===0?Math.round(exact):fmtN(set,dec))+u+(st.g2==='siege'&&m2!==0.02?`<small>multiplier ${m2}</small>`:'');
+  lastSet=dec===0?(set<1?Number(exact.toFixed(2)):Math.round(exact)):set;
+  $('out').innerHTML=(dec===0?(set<1?fmtN(exact,2):Math.round(exact)):fmtN(set,dec))+u+(st.g2==='siege'&&m2!==0.02?`<small>multiplier ${m2}</small>`:'');
   $('note').textContent=note;
   last=`${G[st.g1][0]} ${s1}${G[st.g1][3]} at ${d1} DPI = ${G[st.g2][0]} ${$('out').textContent} at ${d2} DPI (${fmtN(cm,1)} cm/360, ${fmtN(cm/2.54,1)} in/360)`;
   // every game at the target DPI
   $('tabhint').textContent=`Your ${fmtN(U.v(cm),1)} ${U.per} at ${d2} DPI in every game${st.g2==='siege'||st.g1==='siege'?`, Siege at multiplier ${st.g2==='siege'?m2:0.02}`:''}.`;
   const sm=st.g2==='siege'?m2:0.02;
   $('tab').innerHTML=Object.keys(G).map(k=>{const y=yaw(k,sm),d=G[k][2],s=Number((degIn/(y*d2)).toFixed(d));
-    return `<tr class="${k===st.g2?'me':''}"><td>${G[k][0]}</td><td class="n"><b>${d===0?Math.round(s):fmtN(s,d)}${G[k][3]}</b></td><td class="n">${k==='fn'?'–':Math.round(s*d2*(k==='siege'?sm/0.02:1)).toLocaleString()}</td></tr>`}).join('');
+    return `<tr class="${k===st.g2?'me':''}"><td>${G[k][0]}</td><td class="n"><b>${d===0?(s<1?'under 1':Math.round(s)):fmtN(s,d)}${G[k][3]}</b></td><td class="n">${k==='fn'?'–':Math.round(s*d2*(k==='siege'?sm/0.02:1)).toLocaleString()}</td></tr>`}).join('');
 }
 document.querySelectorAll('.tool input,.tool select').forEach(i=>i.addEventListener('input',go));
 addEventListener('unitchange',go);
 $('swap').onclick=()=>{const out=lastSet;const g=$('g1').value;$('g1').value=$('g2').value;$('g2').value=g;
   const d=$('d1').value;$('d1').value=$('d2').value;$('d2').value=d;const m=$('m1').value;$('m1').value=$('m2').value;$('m2').value=m;
   if(out)$('s1').value=out;go()};
-$('copy').onclick=async()=>{if(!last)return;try{await navigator.clipboard.writeText(last);$('copied').textContent='Copied'}catch(e){$('copied').textContent=last}};
+$('copy').onclick=async()=>{if(!last)return;try{await navigator.clipboard.writeText(last);$('copied').textContent='Copied';setTimeout(()=>{$('copied').textContent=''},2500)}catch(e){$('copied').textContent=last}};
 go();
 """)

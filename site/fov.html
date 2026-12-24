@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siege FOV converter | Siege Sens Lab</title>
+<link rel="canonical" href="https://siegesenslab.com/fov.html">
+<meta property="og:url" content="https://siegesenslab.com/fov.html">
 <meta name="description" content="Convert Rainbow Six Siege FOV between vertical and horizontal for any aspect ratio, and match the FOV you use in other games.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -107,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
   <div class="g2">
     <div><label for="hfov">Horizontal FOV you want</label><input type="number" id="hfov" value="103" min="40" max="170" step="0.1"></div>
     <div><label for="ar2">Your aspect ratio</label><select id="ar2">
-      <option value="16/9">16:9</option><option value="16/10">16:10</option><option value="4/3">4:3</option><option value="5/4">5:4</option><option value="21/9">21:9</option></select></div>
+      <option value="16/9">16:9</option><option value="16/10">16:10</option><option value="3/2">3:2</option><option value="4/3">4:3</option><option value="5/4">5:4</option><option value="21/9">21:9</option><option value="32/9">32:9</option></select></div>
   </div>
   <div class="actions" id="presets"><button class="btn" data-h="103" data-a="16/9">Valorant (103°)</button><button class="btn" data-h="106.26" data-a="16/9">CS2 at 16:9 (106°)</button><button class="btn" data-h="90" data-a="4/3">CS2 stretched 4:3 (90°)</button></div>
   <div class="reads" style="margin-top:18px">
@@ -134,7 +136,8 @@ const $=id=>document.getElementById(id);
 const K=0.28647889757;
 const cm360=(sens,dpi,unit=0.02)=>360/(sens*unit*K)/dpi*2.54;
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'–';
-const num=id=>parseFloat($(id).value);
+const num=id=>{const v=parseFloat($(id).value);return v>0?v:NaN}; // blank, zero and negative all count as empty
+const saved=()=>{try{const s=JSON.parse(localStorage.getItem('sensLab')||'null');return s&&typeof s==='object'?s:null}catch(e){return null}};
 
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
 const v2h=(v,a)=>deg(2*Math.atan(Math.tan(rad(v)/2)*a));
