@@ -104,3 +104,10 @@ footer .tipl,.sitefoot .tipl{color:var(--red)!important;font-weight:600}
 .unit button{font:600 14px Barlow,sans-serif;min-height:32px;min-width:40px;padding:0 10px;background:transparent;color:#B6C4CE;border:0;cursor:pointer}
 .unit button[aria-pressed=true]{background:var(--fill);color:#fff}
 @media(max-width:1180px){nav.site .links .unit{margin:12px 0 6px;align-self:flex-start}.unit button{min-height:40px;min-width:52px}}
+
+/* daily challenge */
+.dl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:20px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.dl-go{flex:0 1 240px;display:flex;flex-direction:column;gap:8px}
+.dl .scroll{flex:1 1 380px;min-width:0}
+.dl tr.me td{color:var(--red)}
+.dl th.n{text-align:right}
