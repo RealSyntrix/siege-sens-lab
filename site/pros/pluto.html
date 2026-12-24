@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pluto R6 settings: sens, DPI & ADS | Siege Sens Lab</title>
 <link rel="canonical" href="https://siegesenslab.com/pros/pluto.html">
+<meta property="og:url" content="https://siegesenslab.com/pros/pluto.html">
 <meta name="description" content="Pluto (MAN LFO) Rainbow Six Siege settings: 28/3 sens at 1600 DPI, 35.6 cm/360, ADS 32/54, FOV 87, 3:2, Logitech G Pro X2 Superstrike.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -60,7 +61,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.chip .n{opacity:.7;margin-left:4px;font-weight:400}
+.chip .n{opacity:.7;margin-left:4px;font-weight:400}.chip[aria-pressed=true] .n{opacity:1}
 .ctrl{display:grid;grid-template-columns:100px 100px 120px minmax(0,1fr) 190px;gap:12px;align-items:end}
 @media(max-width:760px){.ctrl{grid-template-columns:repeat(3,minmax(0,1fr))}.ctrl .wide{grid-column:1/-1}}
 .plist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
@@ -69,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .prow.head{background:light-dark(#eef2f5,#112029);font-size:13px;color:var(--mute);padding-block:6px}
 .prow.head button{font:600 13px Barlow,sans-serif;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0;min-height:32px;text-align:left}
-.prow.head button[aria-sort]{color:var(--red)}
+.prow.head button[data-sort]{color:var(--red)}.prow.head button[data-sort=up]::after{content:" ▲" / ""}.prow.head button[data-sort=down]::after{content:" ▼" / ""}
 .who{display:flex;gap:12px;align-items:center;min-width:0}.who b{display:block;font-size:16px}.who small{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cmc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center}
@@ -113,7 +114,7 @@ a.prow:hover{background:light-dark(#f6f8fa,#1a2b39)}a.prow:focus-visible{outline
 <main style="max-width:1000px">
 <p class="crumbs"><a href="/pros.html">Pro settings</a> › <a href="/pros.html#oce">Oceania</a> › Pluto</p>
 <div class="phead"><span class="av-l" style="--h:327" aria-hidden="true">PL</span><div><h1>Pluto R6 settings</h1><div class="meta">MAN LFO · Oceania · Updated June 2, 2026</div></div></div>
-
+<div class="note">⚠ The listed vertical sens (3) is far from the horizontal (28), so it may be a typo. Check it before copying.</div>
 <div class="pt"><div class="tile feat" style="--h:327"><div class="lab"><span data-u>in</span> per 360°</div><div class="big r"><span data-cm="35.6234" data-d="1">14.0</span><small data-u>in</small></div><div class="sub">Medium sens · pro median is <span data-cm="39.8982" data-d="1">15.7</span> <span data-u>in</span></div></div><div class="tile"><div class="lab">eDPI</div><div class="big" style="font-size:30px">4,480</div></div><div class="tile"><div class="lab">DPI</div><div class="big" style="font-size:30px">1600</div></div><div class="tile"><div class="lab">Sens</div><div class="big" style="font-size:30px">28/3</div></div><div class="tile"><div class="lab">Multiplier</div><div class="big" style="font-size:30px">0.002</div></div><div class="tile"><div class="lab">ADS 1x</div><div class="big" style="font-size:30px">32</div></div><div class="tile"><div class="lab">ADS 2.5x</div><div class="big" style="font-size:30px">54</div></div><div class="tile"><div class="lab">FOV</div><div class="big" style="font-size:30px">87</div></div><div class="tile"><div class="lab">Aspect ratio</div><div class="big" style="font-size:30px">3:2</div></div></div>
 <div class="tile" style="margin-top:12px"><div class="lab">Mouse</div><div style="font-size:19px;font-weight:600">Logitech G Pro X2 Superstrike</div></div>
 <div class="actions"><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="/?c=SSL1-1600-28-3-0.002-87-3x2-A32_54-Pluto">Load Pluto's settings into the calculator</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="/share.html?c=SSL1-1600-28-3-0.002-87-3x2-A32_54-Pluto">Share code</a></div>

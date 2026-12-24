@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siege Sens Lab</title>
+<title>Siege Sens Lab: R6 sens calculator, aim test and pro settings</title>
+<link rel="canonical" href="https://siegesenslab.com/">
 <meta name="description" content="Free Rainbow Six Siege sensitivity calculator and sens finder. Get your cm/360, eDPI, vertical ratio and ADS values for every zoom level.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -104,8 +105,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
       <div class="kicker">// Rainbow Six Siege aim toolkit</div>
       <h1>Find your perfect <em>Siege sens</em></h1>
       <p class="lede">Flick and micro-adjust right in your browser, at your exact DPI, FOV and aspect ratio. The aim test tells you if you're too fast or too slow, for hipfire and every sight, until you land on your number. Your settings are remembered on this device.</p>
-      <div class="ctas"><a class="go" href="#finder">Start the aim test</a><a class="alt" href="#calc">Open the calculator</a></div>
-      <div class="stats"><div id="helped" hidden><b id="helpedn"></b><span>Players helped</span></div><div><b>172</b><span>Pros tracked</span></div><div><b>9</b><span>Games to convert</span></div></div>
+      <div class="ctas"><a class="go" href="#finder">Start the aim test</a><a class="alt" href="#calc">Open the calculator</a><a class="alt" href="#daily">Daily challenge</a></div>
+      <div class="stats"><div id="helped" hidden><b id="helpedn">0</b><span>Players helped</span></div><div><b>172</b><span>Pros tracked</span></div><div><b>9</b><span>Games to convert</span></div></div>
     </div>
     <div class="preview" aria-hidden="true">
       <div class="bar2"><span>AIM TEST · 2.5x</span><span class="live">● LIVE</span></div>
@@ -114,13 +115,14 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
     </div>
   </section>
 
-  <div class="tabs" role="tablist">
-    <button role="tab" id="t-calc" aria-selected="true">Calculator</button>
-    <button role="tab" id="t-find" aria-selected="false">Sens finder</button>
+  <div class="loaded" id="loaded" role="status" hidden><span id="loadedmsg"></span><button class="btn" id="loadedundo" type="button">Undo</button></div>
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" id="t-calc" aria-controls="p-calc" aria-selected="true">Calculator</button>
+    <button role="tab" id="t-find" aria-controls="p-find" aria-selected="false" tabindex="-1">Sens finder</button>
   </div>
 
   <!-- CALCULATOR -->
-  <section id="p-calc">
+  <section id="p-calc" role="tabpanel" aria-labelledby="t-calc">
     <div class="card">
       <div class="reads">
         <div class="read hero"><div class="lab">Hipfire 360°</div><div class="big" id="r-cm">–<small data-u>in</small></div></div>
@@ -137,34 +139,37 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
       <div class="card">
         <h2>Hipfire</h2>
         <label for="dpi">Mouse DPI</label>
-        <div class="row"><input type="range" id="dpi-r" min="200" max="3200" step="50"><input type="number" id="dpi" min="100" max="32000" step="50"></div>
+        <div class="row"><input type="range" id="dpi-r" aria-label="Mouse DPI slider" min="200" max="3200" step="50"><input type="number" id="dpi" min="50" max="32000" step="50"></div>
         <div class="presets" data-for="dpi"><button>400</button><button>800</button><button>1600</button></div>
 
         <label for="hori">Horizontal sens</label>
-        <div class="row"><input type="range" id="hori-r" min="1" max="40" step="1"><input type="number" id="hori" min="1" max="100" step="1"></div>
+        <div class="row"><input type="range" id="hori-r" aria-label="Horizontal sens slider" min="1" max="40" step="1"><input type="number" id="hori" min="1" max="100" step="1"></div>
 
         <label for="vert">Vertical sens <span class="hint">· <span id="vratio"></span></span></label>
-        <div class="row"><input type="range" id="vert-r" min="1" max="40" step="1"><input type="number" id="vert" min="1" max="100" step="1"></div>
+        <div class="row"><input type="range" id="vert-r" aria-label="Vertical sens slider" min="1" max="40" step="1"><input type="number" id="vert" min="1" max="100" step="1"></div>
         <div class="presets" id="vpresets"><button data-v="1">1:1</button><button data-v="0.9">90%</button><button data-v="0.8">80%</button><button data-v="0.7">70%</button></div>
         <p class="tip" id="vtip"></p>
 
         <label for="pad">Mousepad width <span class="hint">· <span data-u>in</span></span></label>
-        <div class="row"><input type="range" id="pad-r" min="20" max="120" step="1"><input type="number" id="pad" min="10" max="200" step="1"></div>
+        <div class="row"><input type="range" id="pad-r" aria-label="Mousepad width slider" min="20" max="120" step="1"><input type="number" id="pad" min="10" max="200" step="1"></div>
         <div class="presets" data-for="pad"><button data-p="32">Small <span data-cm="32" data-d="0">13</span></button><button data-p="45">Large <span data-cm="45" data-d="0">18</span></button><button data-p="90">XL desk mat <span data-cm="90" data-d="0">35</span></button></div>
 
-        <details><summary>Advanced: GameSettings.ini multiplier</summary>
-          <label for="unit">MouseSensitivityMultiplierUnit <span class="hint">· leave at 0.02 unless you changed the file</span></label>
-          <input type="number" id="unit" min="0.001" max="1" step="0.001">
+        <details><summary>Advanced: GameSettings.ini multipliers</summary>
+          <label for="unit">MouseSensitivityMultiplierUnit <span class="hint">· hipfire. Leave at 0.02 unless you changed the file</span></label>
+          <input type="number" id="unit" min="0.0001" max="1" step="0.001">
+          <label for="xf">XFactorAiming <span class="hint">· ADS. Leave at 0.02 unless you changed the file</span></label>
+          <input type="number" id="xf" min="0.0001" max="1" step="0.001">
         </details>
       </div>
 
       <div class="card">
         <h2>Aim down sights</h2>
         <label for="base">Standard ADS Sensitivity <span class="hint">· in game: Mouse ADS Sensitivity → Standard. One value for every zoom (default 50)</span></label>
-        <div class="row"><input type="range" id="base-r" min="1" max="200" step="1"><input type="number" id="base" min="1" max="200" step="1"></div>
+        <div class="row"><input type="range" id="base-r" aria-label="Standard ADS Sensitivity slider" min="1" max="200" step="1"><input type="number" id="base" min="1" max="200" step="1"></div>
         <div class="presets" id="fpresets"><button data-b="40">Slower 40</button><button data-b="50">Default 50</button><button data-b="60">Faster 60</button></div>
 
-        <table style="margin-top:16px"><thead><tr><th>Advanced mode</th><th style="text-align:right">Value</th></tr></thead><tbody id="scopes"></tbody></table>
+        <table style="margin-top:16px"><thead><tr><th>Advanced mode</th><th style="text-align:right"><span data-u="per">in/360</span></th><th style="text-align:right">Value</th></tr></thead><tbody id="scopes"></tbody></table>
+        <p class="lab" style="margin:8px 0 0">The distance is how far your mouse moves for a full turn while aimed in, at your FOV. Zoomed sights always need more, because the same move covers less of the map. The 8.0x distance is a close estimate.</p>
         <div class="actions"><button class="btn" id="sratio">Set scopes from 1.0x like the pros</button><button class="btn" id="sreset">Reset all to Standard value</button></div>
         <p class="tip">Want different speeds per scope? Switch Mouse ADS Sensitivity to <b>Advanced</b> in game and set each magnification from this table. The same value moves your view at the same speed on screen at every zoom, but almost every pro runs magnified sights higher anyway, because enemies are still the same distance away. On the pro list, the 2.5x is usually about 1.6 to 1.8 times the 1.0x. <b>Set scopes from 1.0x like the pros</b> fills that in from your 1.0x value, then tweak in T-Hunt. The 3.5x and 8.0x follow the same curve as an estimate.</p>
 
@@ -179,15 +184,15 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
     <div class="card" style="margin-top:20px">
       <h2>Display</h2>
       <p class="tip" style="margin-top:0">Aspect ratio doesn't change your <span data-u="per">in/360</span>. It changes how much you see and, if you play stretched, how fast things move left and right across your screen. The aim test in the sens finder uses these too.</p>
-      <label>In-game aspect ratio <span class="hint">· display settings in Siege</span></label>
-      <div class="presets" id="arpre"><button data-a="16:9">16:9</button><button data-a="16:10">16:10</button><button data-a="3:2">3:2</button><button data-a="4:3">4:3</button><button data-a="5:4">5:4</button></div>
+      <p class="flabel">In-game aspect ratio <span class="hint">· display settings in Siege</span></p>
+      <div class="presets" id="arpre" role="group" aria-label="In-game aspect ratio"><button data-a="16:9">16:9</button><button data-a="16:10">16:10</button><button data-a="3:2">3:2</button><button data-a="4:3">4:3</button><button data-a="5:4">5:4</button><button data-a="21:9">21:9</button><button data-a="32:9">32:9</button></div>
       <p class="lab" style="margin:8px 0 0">Not sure which one your monitor is? <a href="/fov.html#monitor">Find your monitor</a></p>
       <div class="two">
-        <div><label>Monitor</label><div class="presets" id="monpre"><button data-m="16:9">16:9</button><button data-m="16:10">16:10</button><button data-m="21:9">21:9</button></div></div>
-        <div><label>Letterbox <span class="hint">· in game display settings</span></label><div class="presets" id="lbpre"><button data-l="0">Off · stretched</button><button data-l="1">On · black bars</button></div></div>
+        <div><p class="flabel">Monitor</p><div class="presets" id="monpre" role="group" aria-label="Monitor"><button data-m="16:9">16:9</button><button data-m="16:10">16:10</button><button data-m="21:9">21:9</button><button data-m="32:9">32:9</button></div></div>
+        <div><p class="flabel">Letterbox <span class="hint">· in game display settings</span></p><div class="presets" id="lbpre" role="group" aria-label="Letterbox"><button data-l="0">Off · stretched</button><button data-l="1">On · black bars</button></div></div>
       </div>
       <label for="fov">Field of view <span class="hint">· 60 to 90</span></label>
-      <div class="row"><input type="range" id="fov-r" min="60" max="90" step="1"><input type="number" id="fov" min="60" max="90" step="1"></div>
+      <div class="row"><input type="range" id="fov-r" aria-label="Field of view slider" min="60" max="90" step="1"><input type="number" id="fov" min="60" max="90" step="1"></div>
       <table style="margin-top:14px"><tbody>
         <tr><td>Aspect ratio</td><td class="n" id="o-ar">–</td></tr>
         <tr><td>Horizontal FOV you see</td><td class="n" id="o-hfov">–</td></tr>
@@ -200,30 +205,30 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
       <table class="stack"><thead><tr><th>Hipfire 360°</th><th>Style</th><th>Who it suits</th></tr></thead><tbody>
         <tr><td>Under <span data-cm="25" data-d="0">10</span> <span data-u>in</span></td><td>Fast</td><td>Wrist aimers, small pads, aggressive entry</td></tr>
         <tr><td><span data-cm="25" data-d="0">10</span>–<span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>Medium</td><td>Where most Siege pros sit. Good balance of flicks and holds</td></tr>
-        <tr><td>Over <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>Slow</td><td>Big arm aimers who prioritise micro-adjusting and holding angles</td></tr>
+        <tr><td>Over <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>Slow</td><td>Big arm aimers who prioritize micro-adjusting and holding angles</td></tr>
       </tbody></table>
       <p class="tip">Siege rewards precise holds and head-level crosshair placement more than huge flicks, which is why most players land on the slower side compared to other shooters.</p>
     </details>
   </section>
 
   <!-- SENS FINDER -->
-  <section id="p-find" hidden>
+  <section id="p-find" role="tabpanel" aria-labelledby="t-find" hidden>
     <div class="card">
       <h2>Sens finder</h2>
       <p class="lede" style="margin-bottom:8px">Your ADS speed is your hipfire sens times your ADS value, so changing hipfire also changes how ADS feels. That's why this goes in order: lock in hipfire first, then tune ADS on top of it. Each round, run the quick flick and micro adjustment test right here for hipfire and every ADS sight (or play a few minutes of T-Hunt) and it tells you if you're overflicking or underflicking. The steps get smaller until you land on your sweet spot.</p>
       <div id="f-start">
         <div class="two">
-          <div><label for="fdpi">Mouse DPI</label><input type="number" id="fdpi" min="100" max="32000" step="50"></div>
+          <div><label for="fdpi">Mouse DPI</label><input type="number" id="fdpi" min="50" max="32000" step="50"></div>
           <div><label for="funit">Multiplier <span class="hint">· GameSettings.ini</span></label><input type="number" id="funit" min="0.0001" max="1" step="0.001"></div>
         </div>
         <div class="presets" id="funitp"><button data-u="0.02">0.02 default</button><button data-u="0.01">0.01</button><button data-u="0.002">0.002</button><button data-u="0.001">0.001</button></div>
         <label for="fstart">Current horizontal sens <span class="hint" id="fnorm"></span></label>
-        <div class="row"><input type="range" id="fstart-r" min="1" max="40" step="1"><input type="number" id="fstart" min="1" max="100" step="1"></div>
+        <div class="row"><input type="range" id="fstart-r" aria-label="Current horizontal sens slider" min="1" max="40" step="1"><input type="number" id="fstart" min="1" max="100" step="1"></div>
         <p class="tip">Changed <b>MouseSensitivityMultiplierUnit</b> in GameSettings.ini? Enter it above so every number here matches what you type in game. A smaller multiplier like 0.002 gives you 10× finer steps, so the finder can land closer to your exact sweet spot.</p>
-        <label>ADS mode in game</label>
-        <div class="presets" id="fmode"><button data-m="std" class="on">Standard (one value)</button><button data-m="adv">Advanced (per zoom)</button></div>
-        <label>What to tune</label>
-        <div class="presets" id="fwhat"><button data-w="both" class="on">Hipfire, then ADS</button><button data-w="hip">Hipfire only</button><button data-w="ads">ADS only</button></div>
+        <p class="flabel">ADS mode in game</p>
+        <div class="presets" id="fmode" role="group" aria-label="ADS mode in game"><button data-m="std" class="on" aria-pressed="true">Standard (one value)</button><button data-m="adv">Advanced (per zoom)</button></div>
+        <p class="flabel">What to tune</p>
+        <div class="presets" id="fwhat" role="group" aria-label="What to tune"><button data-w="both" class="on" aria-pressed="true">Hipfire, then ADS</button><button data-w="hip">Hipfire only</button><button data-w="ads">ADS only</button></div>
         <p class="tip" id="fdisp"></p>
         <p class="tip">Your starting ADS values come from the Calculator tab, so set them there first if you want to start from your current ones.</p>
         <div class="actions"><button class="btn primary" id="fgo">Start finding</button></div>
@@ -258,18 +263,35 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
     </div>
   </section>
 
-  <div id="aim" hidden>
+  <div id="aim" role="dialog" aria-modal="true" aria-label="Aim test" hidden>
     <canvas id="aimc"></canvas>
     <div class="hud"><span id="aimhud"></span><span id="aimhud2"></span></div>
-    <div class="scr" id="aimscr"><div id="aimbox"></div></div>
+    <div class="scr" id="aimscr"><div id="aimbox" tabindex="-1"></div></div>
   </div>
 
   <p class="foot">Hipfire math: degrees per mouse count = sens × multiplier × 0.2865 (0.00573 per sens at the default 0.02). ADS values are starting points, not exact matches. Always confirm in game.</p>
+  <section class="daily" id="daily" aria-labelledby="dailyh" style="margin-top:48px">
+    <h2 id="dailyh">Daily aim challenge</h2>
+    <p class="mute" style="margin:0 0 14px">20 targets, the same for everyone today, played at your own sens. Fast, clean hits score the most. New targets every day<span id="dlreset"> at midnight UTC</span>.</p>
+    <div class="dl">
+      <div class="dl-go"><button class="btn primary" id="dailygo" type="button">Play today's challenge</button><p class="lab" id="dailynote" hidden>The challenge needs a mouse on a computer.</p><p class="lab" id="lbcount" aria-live="polite"></p></div>
+      <div class="scroll"><table aria-label="Today's top scores"><thead><tr><th class="n">#</th><th>Player</th><th class="n">Score</th><th class="n">Hits</th><th class="n">Avg</th></tr></thead><tbody id="lbrows"><tr><td colspan="5" class="mute">Loading today's scores…</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section class="practice" id="practice" aria-labelledby="pracH" style="margin-top:48px">
+    <h2 id="pracH">Aim practice</h2>
+    <p class="mute" style="margin:0 0 14px">Two more drills at your own sens. Your best scores are saved on this device.</p>
+    <div class="prac">
+      <div class="pcard"><h3>Tracking</h3><p>Keep your crosshair on a strafing target for 30 seconds, like holding on a player crossing a doorway. Scored on how long you stay on it.</p><p class="lab" id="pbest-track"></p><button class="btn primary pgo" id="trackgo" type="button">Start tracking</button></div>
+      <div class="pcard"><h3>Peek</h3><p>20 targets peek out from cover for under a second, then duck back. Snap to each one and click before it's gone.</p><p class="lab" id="pbest-peek"></p><button class="btn primary pgo" id="peekgo" type="button">Start peek drill</button></div>
+    </div>
+    <p class="lab" id="pracnote" hidden>The drills need a mouse on a computer.</p>
+  </section>
   <section class="toolsec" aria-labelledby="toolsh" style="margin-top:48px">
     <h2 id="toolsh">Every tool for your aim</h2>
     <div class="tools">
       <a class="toolcard feat" href="#finder"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FF5A4E" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg><h3>Sens finder + aim test</h3><p>8 flicks and 6 micro adjustments per round. Hipfire first, then every ADS sight, calibrated to how the pros set them.</p><span class="more">Start finding →</span></a>
-      <a class="toolcard" href="/convert.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><h3>Sens converter</h3><p>Bring your aim from Valorant, CS2, Apex and 6 more games.</p></a>
+      <a class="toolcard" href="/convert.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><h3>Sens converter</h3><p>Bring your aim from Valorant, CS2, Apex and 5 more games.</p></a>
       <a class="toolcard" href="/pros.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg><h3>Pro settings</h3><p>172 pros across 7 regions, compared to your own sens.</p></a>
       <a class="toolcard" href="/graphics.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4"/></svg><h3>Graphics settings</h3><p>Settings for your card that keep shadows and enemies visible.</p></a>
       <a class="toolcard" href="/edpi.html"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg><h3>eDPI and FOV</h3><p>Compare eDPI, change DPI without changing feel, and see your real FOV.</p></a>
@@ -284,7 +306,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
 {
 const $=id=>document.getElementById(id);
 const K=0.28647889757; // deg per count per (sens×unit)
-const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{},fov:90,ar:'16:9',mon:'16:9',lb:0};
+const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{},fov:90,ar:'16:9',mon:'16:9',lb:0,vmode:'match',xf:0.02};
 // zoom levels currently in Siege's ADS menu
 const SCOPES=['1.0x','2.5x','3.5x','8.0x'];
 // How much higher players run magnified sights than their 1.0x. Fitted to the pro list: 169 of 172 pros run 2.5x higher,
@@ -292,51 +314,73 @@ const SCOPES=['1.0x','2.5x','3.5x','8.0x'];
 const ZEXP=Math.log(1.71)/Math.log(2.5),zRatio=z=>{const m=parseFloat(z);return m>1?Math.pow(m,ZEXP):1};const SNAME=z=>z+' Magnification';
 const clampA=v=>Math.max(1,Math.min(200,Math.round(v)));
 const allScopes=()=>SCOPES.map(z=>[z,S.sc[z]??S.base]);
-try{Object.assign(S,JSON.parse(localStorage.getItem('sensLab')||'{}'))}catch(e){}
-// load a settings share code from ?c=
-try{const c=new URLSearchParams(location.search).get('c');if(c){const p=c.split('-');if(p[0]==='SSL1'&&p.length>=8){const [dpi,hh,vv,mm]=p.slice(1,5).map(Number);const mode=p[7][0],ads=p[7].slice(1).split('_').map(Number);
-  if([dpi,hh,vv,mm].every(Number.isFinite)){Object.assign(S,{dpi,hori:hh,vert:vv,unit:mm});const fv=Number(p[5]),ar=(p[6]||'').replace('x',':');if(fv>=60&&fv<=90)S.fov=fv;if(/^\d+:\d+$/.test(ar))S.ar=ar;
-  if(mode==='S'&&Number.isFinite(ads[0])){S.base=ads[0];S.sc={}}
-  else if(mode==='A'&&ads.length>=1&&Number.isFinite(ads[0])){S.base=ads[0];S.sc={};['1.0x','2.5x','3.5x','8.0x'].forEach((z,i)=>{if(Number.isFinite(ads[i]))S.sc[z]=ads[i]})}}}}}catch(e){}
+// limits for every setting: typing outside them is ignored, and leaving the box snaps it back in range
+const LIM={dpi:[50,32000],hori:[1,100],vert:[1,100],base:[1,200],fov:[60,90],unit:[0.0001,1],xf:[0.0001,1],pad:[10,200]};
+const WHOLE=new Set(['dpi','hori','vert','base','fov']); // the game (and mouse software) only take whole numbers here
+const DEF={...S},ARS=['16:9','16:10','3:2','4:3','5:4','21:9','32:9'],MONS=['16:9','16:10','21:9','32:9'];
+const within=(k,v)=>{const [lo,hi]=LIM[k],x=Math.min(hi,Math.max(lo,v));return WHOLE.has(k)?Math.round(x):x};
+// saved settings can be old, half-written or edited by hand, so everything is checked before it's used
+function clean(){
+  for(const k in LIM){const v=typeof S[k]==='number'?S[k]:parseFloat(S[k]);S[k]=Number.isFinite(v)&&v>0?within(k,v):DEF[k]}
+  if(!ARS.includes(S.ar))S.ar=DEF.ar;if(!MONS.includes(S.mon))S.mon=DEF.mon;S.lb=S.lb?1:0;if(S.vmode!=='own')S.vmode='match';
+  const sc={};SCOPES.forEach(z=>{const v=S.sc&&typeof S.sc==='object'?parseFloat(S.sc[z]):NaN;if(v>0)sc[z]=clampA(v)});S.sc=sc;
+}
+const load=()=>{try{const j=JSON.parse(localStorage.getItem('sensLab')||'{}');if(j&&typeof j==='object'&&!Array.isArray(j))Object.assign(S,j)}catch(e){}};
+load();clean();
+// load a settings share code from ?c=, then drop it from the address so a refresh keeps whatever you change next
+let loadedFrom=null;
+{const c=new URLSearchParams(location.search).get('c');
+ if(c){
+  const p=c.trim().split('-'),[dpi,hh,vv,mm,fv]=p.slice(1,6).map(Number),mode=(p[7]||'')[0],ads=(p[7]||'').slice(1).split('_').map(Number);
+  if(p[0]==='SSL1'&&p.length>=8&&[dpi,hh,vv,mm].every(x=>Number.isFinite(x)&&x>0)&&/^[SA]$/.test(mode)&&ads.length&&ads.every(x=>Number.isFinite(x)&&x>0)){
+   const before=JSON.stringify(S),ar=(p[6]||'').replace('x',':');
+   Object.assign(S,{dpi,hori:hh,vert:vv,unit:mm,xf:0.02,base:ads[0],sc:{}});if(fv>=60&&fv<=90)S.fov=fv;if(ARS.includes(ar))S.ar=ar;
+   // codes with only 1.0x and 2.5x (most pros) get the 3.5x and 8.0x from the same curve the calculator uses
+   if(mode==='A')SCOPES.forEach((z,i)=>{S.sc[z]=clampA(ads[i]??ads[0]*zRatio(z))});
+   clean();loadedFrom={name:(p[8]||'').slice(0,24),est:mode==='A'&&ads.length<4,before};
+  }else loadedFrom={bad:true};
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+ }}
 const save=()=>{try{localStorage.setItem('sensLab',JSON.stringify(S))}catch(e){}};
 const cm360=(sens,dpi,unit)=>360/(sens*unit*K)/dpi*2.54;
+// How Siege does ADS since Y5S3 (Ubisoft's ADS sensitivity guide): a sight multiplies your FOV by a set amount, and
+// ADS speed = hipfire speed x (ADS value x XFactorAiming) x tan(sight FOV / 2) / tan(your FOV / 2). 50 x 0.02 = 1, "neutral".
+// Checks out against Ubisoft's own example (FOV 60, old 30 -> new 20). 8.0x isn't published; it's worked out from the zoom.
+const FM={'1.0x':0.9,'2.5x':0.42,'3.5x':0.3,'8.0x':0.138};
+const adsScale=(z,fov)=>{const t=Math.PI/360;return Math.tan(fov*FM[z]*t)/Math.tan(fov*t)};
+const adsCm=(z,v)=>cm360(S.hori,S.dpi,S.unit)/(v*S.xf*adsScale(z,fovC()));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'–';
 
-// sane limits per box: typing outside them is ignored, and leaving the box snaps it back in range
-const LIM={dpi:[50,32000],hori:[1,100],vert:[1,100],base:[1,200],fov:[60,90]};
 function pair(key){
-  const n=$(key),r=$(key+'-r'),[lo,hi]=LIM[key]||[1e-9,1e9];
-  if(!(S[key]>=lo&&S[key]<=hi))S[key]=Math.min(hi,Math.max(lo,Number(S[key])||lo));
+  const n=$(key),r=$(key+'-r'),[lo,hi]=LIM[key];
   n.value=S[key]; if(r) r.value=S[key];
   const set=v=>{v=parseFloat(v);if(!Number.isFinite(v)||v<lo||v>hi)return;S[key]=v;if(document.activeElement!==n)n.value=v;if(r)r.value=v;render()};
   n.addEventListener('input',()=>set(n.value));
-  n.addEventListener('change',()=>{const v=parseFloat(n.value);S[key]=Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):S[key];n.value=S[key];if(r)r.value=S[key];render()});
+  n.addEventListener('change',()=>{const v=parseFloat(n.value);if(v>0)S[key]=within(key,v);n.value=S[key];if(r)r.value=S[key];render()});
   if(r) r.addEventListener('input',()=>set(r.value));
   return set;
 }
-const setDpi=pair('dpi'),setHori=pair('hori'),setVert=pair('vert'),setBase=pair('base'),setFov=pair('fov');
+const setDpi=pair('dpi'),setHori=pair('hori'),setVert=pair('vert'),setBase=pair('base'),setFov=pair('fov'),setUnit=pair('unit'),setXf=pair('xf');
 // mousepad width is stored in cm and shown in the chosen unit
 const padIn=$('pad'),padR=$('pad-r');
 function padShow(){const inch=U.unit==='in',v=inch?Math.round(S.pad/2.54*10)/10:Math.round(S.pad);
   padR.min=inch?8:20;padR.max=inch?48:120;padR.step=inch?0.5:1;padIn.step=inch?0.1:1;padIn.min=inch?4:10;padIn.max=inch?79:200;padIn.value=v;padR.value=v}
-if(!(S.pad>=10&&S.pad<=200))S.pad=45;
 const setPad=v=>{v=parseFloat(v);if(!Number.isFinite(v))return;const cm=U.toCm(v);if(cm<10||cm>200)return;S.pad=cm;if(document.activeElement!==padIn)padIn.value=v;padR.value=v;render()};
 padIn.addEventListener('input',()=>setPad(padIn.value));padR.addEventListener('input',()=>setPad(padR.value));
-padIn.addEventListener('change',()=>{const cm=U.toCm(parseFloat(padIn.value));if(Number.isFinite(cm))S.pad=Math.min(200,Math.max(10,cm));padShow();render()});
+padIn.addEventListener('change',()=>{const cm=U.toCm(parseFloat(padIn.value));if(cm>0)S.pad=Math.min(200,Math.max(10,cm));padShow();render()});
 padShow();
 // display: in-game aspect ratio, monitor, letterbox, FOV
 const ratio=t=>{const [a,b]=String(t).split(':').map(Number);return a/b};
 const fovC=()=>Math.min(90,Math.max(60,S.fov||90));
 const gAR=()=>ratio(S.ar)||16/9;
 const stretchF=()=>S.lb?1:ratio(S.mon)/gAR(); // >1: wider on screen than it's rendered
-const arName=a=>{const k=[['4:3',4/3],['5:4',5/4],['3:2',3/2],['16:10',1.6],['16:9',16/9],['21:9',64/27]].find(x=>Math.abs(x[1]-a)<0.012);return k?k[0]:fmt(a,2)+':1'};
 const hFov=()=>2*Math.atan(Math.tan(fovC()*Math.PI/360)*gAR())*180/Math.PI;
 const dispTxt=()=>`${S.ar}${Math.abs(stretchF()-1)<0.01?'':S.lb?' with black bars':` stretched on ${S.mon}`}, FOV ${fovC()}`;
 document.querySelectorAll('#arpre button').forEach(b=>b.onclick=()=>{S.ar=b.dataset.a;render()});
 document.querySelectorAll('#monpre button').forEach(b=>b.onclick=()=>{S.mon=b.dataset.m;render()});
 document.querySelectorAll('#lbpre button').forEach(b=>b.onclick=()=>{S.lb=+b.dataset.l;render()});
 document.querySelectorAll('[data-for=pad] button').forEach(b=>b.onclick=()=>{S.pad=+b.dataset.p;padShow();render()});
-$('unit').value=S.unit;$('unit').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){S.unit=v;$('funit').value=v;render()}});
+const mark=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))};
 const isDef=()=>Math.abs(S.unit-0.02)<1e-9;
 const eqSens=s=>s*S.unit/0.02; // same feel at the default 0.02
 const eDPI=()=>Math.round(S.dpi*eqSens(S.hori));
@@ -351,33 +395,34 @@ $('base').addEventListener('input',()=>{S.sc={};render()});$('base-r').addEventL
 function render(){
   const hc=cm360(S.hori,S.dpi,S.unit), vr=S.vert/S.hori;
   $('r-cm').innerHTML=fmt(U.v(hc))+'<small>'+U.unit+'</small>';
-  $('r-edpi').textContent=eDPI();
+  $('r-edpi').textContent=eDPI().toLocaleString();
   const mx=S.unit<0.015?100:40;['hori-r','vert-r','fstart-r'].forEach(id=>{$(id).max=mx});
   if(document.activeElement!==$('fdpi'))$('fdpi').value=S.dpi;
   if(document.activeElement!==$('funit'))$('funit').value=S.unit;
   {const a=$('fstart'),b=$('fstart-r');if(document.activeElement!==a)a.value=S.hori;if(document.activeElement!==b)b.value=S.hori}
-  document.querySelectorAll('#funitp button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.u-S.unit)<1e-9));
+  document.querySelectorAll('#funitp button').forEach(b=>mark(b,Math.abs(+b.dataset.u-S.unit)<1e-9));
   fnorm();
   // display readouts
   {const a=gAR(),st=stretchF(),hf=hFov();
-   document.querySelectorAll('#arpre button').forEach(b=>b.classList.toggle('on',b.dataset.a===S.ar));
-   document.querySelectorAll('#monpre button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mon));
-   document.querySelectorAll('#lbpre button').forEach(b=>b.classList.toggle('on',+b.dataset.l===S.lb));
-   $('o-ar').textContent=arName(a)+(Math.abs(st-1)<0.01?'':S.lb?' · black bars':' · stretched');
+   document.querySelectorAll('#arpre button').forEach(b=>mark(b,b.dataset.a===S.ar));
+   document.querySelectorAll('#monpre button').forEach(b=>mark(b,b.dataset.m===S.mon));
+   document.querySelectorAll('#lbpre button').forEach(b=>mark(b,+b.dataset.l===S.lb));
+   $('o-ar').textContent=S.ar+(Math.abs(st-1)<0.01?'':S.lb?' · black bars':' · stretched');
    $('o-hfov').textContent=fmt(hf)+'°';
    $('o-str').textContent=Math.abs(st-1)<0.01?'Native':`${st>1?'+':''}${Math.round((st-1)*100)}% vs native`;
    const tips=[];
-   if(st>1.01)tips.push(`Stretching ${arName(a)} to fill a ${S.mon} monitor makes everything ${Math.round((st-1)*100)}% wider, so left and right movement looks ${Math.round((st-1)*100)}% faster on screen than up and down, even at 1:1. Your turn distance per 360 is exactly the same. Heads also look wider, which is why so many pros play stretched.`);
-   else if(st<0.99)tips.push(`A ${arName(a)} aspect ratio on a ${S.mon} monitor without black bars gets squished, so left and right looks ${Math.round((1-st)*100)}% slower on screen.`);
+   if(st>1.01)tips.push(`Stretching ${S.ar} to fill a ${S.mon} monitor makes everything ${Math.round((st-1)*100)}% wider, so left and right movement looks ${Math.round((st-1)*100)}% faster on screen than up and down, even at 1:1. Your turn distance per 360 is exactly the same. Heads also look wider, which is why so many pros play stretched.`);
+   else if(st<0.99)tips.push(`A ${S.ar} aspect ratio on a ${S.mon} monitor without black bars gets squished, so left and right looks ${Math.round((1-st)*100)}% slower on screen.`);
    else if(S.lb&&Math.abs(ratio(S.mon)/a-1)>0.01)tips.push(`Black bars keep everything its normal shape. You just see ${fmt(hf)}° across instead of the full width.`);
-   if(!tips.length)tips.push(`Native ${arName(a)}: everything keeps its normal shape and moves at the same speed in every direction.`);
+   if(!tips.length)tips.push(`Native ${S.ar}: everything keeps its normal shape and moves at the same speed in every direction.`);
    $('restip').textContent=tips.join(' ');
    $('fdisp').textContent=`Aim test display: ${dispTxt()}. Change it under Display in the Calculator tab.`;}
   const sc=allScopes();
   $('r-ads').innerHTML=Math.round(vr*100)+'<small>%</small>';
   $('vratio').textContent=Math.round(vr*100)+'% of horizontal';
   const tb=$('scopes');
-  if(document.activeElement?.closest?.('#scopes')){}else tb.innerHTML=sc.map(([z,v])=>`<tr><td>${SNAME(z)}</td><td class="n"><input type="number" min="1" max="200" step="1" data-z="${z}" value="${v}" aria-label="${z} ADS value" style="width:96px"></td></tr>`).join('');
+  if(document.activeElement?.closest?.('#scopes')){}else tb.innerHTML=sc.map(([z,v])=>`<tr><td>${SNAME(z)}</td><td class="n" data-d360="${z}"></td><td class="n"><input type="number" min="1" max="200" step="1" data-z="${z}" value="${v}" aria-label="${z} ADS value" style="width:88px"></td></tr>`).join('');
+  tb.querySelectorAll('[data-d360]').forEach(c=>{const z=c.dataset.d360;c.textContent=fmt(U.v(adsCm(z,S.sc[z]??S.base)))+' '+U.unit});
   $('o-vr').textContent=fmt(vr,2)+' : 1';
   $('o-v180').textContent=fmt(U.v(cm360(S.vert,S.dpi,S.unit)/2))+' '+U.unit;
   $('vtip').textContent= vr>=0.98
@@ -397,13 +442,18 @@ function render(){
 
 $('copy').onclick=async()=>{
   const ads=allScopes().map(([z,v])=>`${z} ${v}`).join(', ');
-  const t=`Siege settings: ${S.dpi} DPI | Horizontal ${S.hori} | Vertical ${S.vert}${isDef()?'':' | Multiplier '+S.unit} | ADS ${ads} | eDPI ${eDPI()} | ${fmt(cm360(S.hori,S.dpi,S.unit))} cm/360 (${fmt(cm360(S.hori,S.dpi,S.unit)/2.54)} in/360) | ${dispTxt()}`;
-  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('copied').textContent=t}
+  const t=`Siege settings: ${S.dpi} DPI | Horizontal ${S.hori} | Vertical ${S.vert}${isDef()?'':' | Multiplier '+S.unit} | ADS ${ads}${S.xf===0.02?'':` (XFactorAiming ${S.xf})`} | eDPI ${eDPI()} | ${fmt(cm360(S.hori,S.dpi,S.unit))} cm/360 (${fmt(cm360(S.hori,S.dpi,S.unit)/2.54)} in/360) | ${dispTxt()}`;
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied';setTimeout(()=>{$('copied').textContent=''},2500)}catch(e){$('copied').textContent=t}
 };
 
 // tabs
 const tabs=[['t-calc','p-calc'],['t-find','p-find']];
-tabs.forEach(([t,p])=>$(t).onclick=()=>tabs.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',t2===t);$(p2).hidden=p2!==p}));
+tabs.forEach(([t,p])=>{$(t).onclick=()=>tabs.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',t2===t);$(t2).tabIndex=t2===t?0:-1;$(p2).hidden=p2!==p});
+  $(t).addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=$(tabs.find(x=>x[0]!==t)[0]);o.click();o.focus();e.preventDefault()}})});
+if(loadedFrom){const L=loadedFrom;$('loaded').hidden=false;
+  $('loadedmsg').textContent=L.bad?"That share link doesn't have a valid code, so your settings weren't changed.":`Loaded ${L.name?L.name+"'s":'shared'} settings.${L.est?' The 3.5x and 8.0x are estimates from their 1.0x.':''}`;
+  $('loadedundo').textContent=L.bad?'OK':'Undo, bring mine back';
+  $('loadedundo').onclick=()=>{if(L.bad){$('loaded').hidden=true;return}try{localStorage.setItem('sensLab',L.before)}catch(e){}location.reload()}}
 
 // sens finder: staged (hipfire, then ADS), overflick lowers, underflick raises, steps shrink
 const ROUNDS=8;let F=null,fMode='std',fWhat='both';
@@ -413,12 +463,12 @@ function fnorm(){
   $('fnorm').textContent=Number.isFinite(s)&&s>0?`· ${fmt(U.v(cm360(s,S.dpi,S.unit)))} ${U.per}`+(isDef()?'':`, same as ${fmt(eqSens(s),2)} at 0.02`):'';
 }
 fs.oninput=()=>{fr.value=fs.value;setHori(fs.value);fnorm()};fr.oninput=()=>{fs.value=fr.value;setHori(fr.value);fnorm()};
-fs.onchange=()=>{fs.value=fr.value=S.hori;fnorm()};
-$('fdpi').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0)setDpi(v)});
-const setUnit=v=>{v=parseFloat(v);if(!(v>0))return;S.unit=v;$('unit').value=v;render()};
+fs.onchange=()=>{const v=parseFloat(fs.value);if(v>0)setHori(within('hori',v));fs.value=fr.value=S.hori;fnorm()};
+$('fdpi').addEventListener('input',e=>setDpi(e.target.value));
 $('funit').addEventListener('input',e=>setUnit(e.target.value));
+[['fdpi','dpi'],['funit','unit']].forEach(([id,k])=>$(id).addEventListener('change',()=>{const v=parseFloat($(id).value);if(v>0)S[k]=within(k,v);$(id).value=$(k).value=S[k];render()}));
 document.querySelectorAll('#funitp button').forEach(b=>b.onclick=()=>{$('funit').value=b.dataset.u;setUnit(b.dataset.u)});
-const pick=(id,cb)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));cb(b)});
+const pick=(id,cb)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>mark(x,x===b));cb(b)});
 pick('fmode',b=>fMode=b.dataset.m);pick('fwhat',b=>fWhat=b.dataset.w);
 function mkStage(key,label,start,min,max,how){start=Math.max(min,Math.min(max,Math.round(start)));return{key,label,how,min,max,lo:Math.max(min,start*0.5),hi:Math.min(max,start*1.5),cur:start,hist:[],done:false}}
 function fstart(){
@@ -432,10 +482,14 @@ function fstart(){
 }
 const cur=()=>F.st[F.i];
 function fmove(dir){
-  const g=cur();g.hist.push({lo:g.lo,hi:g.hi,cur:g.cur});
-  if(dir<0){g.hi=g.cur;let n=Math.round((g.lo+g.cur)/2);if(n>=g.cur)n=g.cur-1;g.cur=Math.max(g.min,n)}
-  else{g.lo=g.cur;let n=Math.round((g.cur+g.hi)/2);if(n<=g.cur)n=g.cur+1;g.cur=Math.min(g.max,n)}
-  if(g.hi-g.lo<=1||g.hist.length>=ROUNDS)fnext();else fshow()
+  const g=cur();g.hist.push({lo:g.lo,hi:g.hi,cur:g.cur,dirs:g.dirs||''});g.dirs=(g.dirs||'')+(dir<0?'-':'+');
+  // while every answer points the same way, keep opening the range up in that direction. Once it flips, close in on the middle
+  if(dir<0){g.hi=g.cur;if(!g.dirs.includes('+'))g.lo=Math.max(g.min,Math.min(g.lo,g.cur*0.5,g.cur-3));
+    let n=Math.round((g.lo+g.cur)/2);if(n>=g.cur)n=g.cur-1;g.cur=Math.max(g.min,n)}
+  else{g.lo=g.cur;if(!g.dirs.includes('-'))g.hi=Math.min(g.max,Math.max(g.hi,g.cur*1.5,g.cur+3));
+    let n=Math.round((g.cur+g.hi)/2);if(n<=g.cur)n=g.cur+1;g.cur=Math.min(g.max,n)}
+  // done once the gap is too small to feel (1, or 3% on big numbers). The round limit only catches endless flip-flopping
+  if(g.hi-g.lo<=Math.max(1,g.cur*0.03)||g.cur===g.min&&dir<0||g.cur===g.max&&dir>0||g.hist.length>=16)fnext();else fshow()
 }
 function fnext(){
   const d=cur();
@@ -454,6 +508,22 @@ function countHelped(real){
     if(d.counted&&d.count>=HELP_MIN){$('fhelped').textContent=`You're one of ${d.count.toLocaleString()} players who've found their sens here.`;$('fhelped').hidden=false}}).catch(()=>{});
 }
 addEventListener('unitchange',()=>{padShow();render();if(F&&$('f-start').hidden)fshow()});
+// daily challenge leaderboard on the homepage
+// a random id kept on this device, so your best score and name stay yours even if someone else plays on your wifi
+function lbToken(){let t='';try{t=localStorage.getItem('sslLbToken')||''}catch(e){}
+  if(!/^[a-f0-9]{32}$/.test(t)){t=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('sslLbToken',t)}catch(e){}}return t}
+function lbShow(d){
+  if(!d||!Array.isArray(d.top))return;
+  let mine='';try{const v=localStorage.getItem('sslLbId')||'';if(v.startsWith(d.day+':'))mine=v.split(':')[1]}catch(e){}
+  $('lbcount').textContent=d.players?`${d.players} ${d.players===1?'player':'players'} today`:'';
+  $('lbrows').innerHTML=d.top.length?d.top.slice(0,10).map((r,i)=>`<tr${r.id===mine?' class="me"':''}><td class="n">${i+1}</td><td>${esc(r.name)}${r.id===mine?' <span class="lab">(you)</span>':''}</td><td class="n"><b>${r.score.toLocaleString()}</b></td><td class="n">${r.hits}/20</td><td class="n">${r.avg?(r.avg/1000).toFixed(2)+' s':'–'}</td></tr>`).join(''):'<tr><td colspan="5" class="mute">No scores yet today. Be the first.</td></tr>';
+}
+addEventListener('DOMContentLoaded',()=>{ // after the aim test code below is set up
+  if(aimOK)$('dailygo').onclick=dailyOpen;else{$('dailygo').hidden=true;$('dailynote').hidden=false}
+  if(aimOK){$('trackgo').onclick=()=>practiceOpen('track');$('peekgo').onclick=()=>practiceOpen('peek')}else{document.querySelectorAll('.pgo').forEach(b=>b.hidden=true);$('pracnote').hidden=false}
+  showBests();$('dlreset').textContent=` at ${resetAt()} your time`;
+  fetch('/api/leaderboard').then(r=>r.ok?r.json():null).then(d=>d?lbShow(d):Promise.reject()).catch(()=>{$('lbrows').innerHTML='<tr><td colspan="5" class="mute">The leaderboard is taking a break. Try again later.</td></tr>'});
+});
 fetch('/api/helped').then(r=>r.ok?r.json():null).then(d=>d&&showHelped(d.count)).catch(()=>{});
 function fshow(){
   $('f-start').hidden=true;
@@ -468,7 +538,7 @@ function fshow(){
   $('fwhatset').textContent=`Set in game: ${g.key==='hip'?'horizontal sens':g.key==='std'?'Standard ADS Sensitivity':g.key+' Magnification'}`;
   $('fcur').textContent=g.cur;
   const hipNow=F.st[0].key==='hip'?F.st[0].cur:F.hip;
-  $('fcur-c').textContent=g.key==='hip'?fmt(U.v(cm360(g.cur,S.dpi,S.unit)))+' '+U.per+' at '+S.dpi+' DPI'+(isDef()?'':`, ${S.unit} multiplier`):`Keep hipfire locked at ${hipNow}`;
+  $('fcur-c').textContent=g.key==='hip'?fmt(U.v(cm360(g.cur,S.dpi,S.unit)))+' '+U.per+' at '+S.dpi+' DPI'+(isDef()?'':`, ${S.unit} multiplier`):`${fmt(U.v(cm360(hipNow,S.dpi,S.unit)/(g.cur*S.xf*adsScale(g.key==='std'?'1.0x':g.key,fovC()))))} ${U.per} aimed in. Keep hipfire locked at ${hipNow}`;
   document.querySelectorAll('.rec').forEach(b=>b.classList.remove('rec'));
   if(lastTest&&lastTest.stage===g&&lastTest.val===g.cur){$('ftres').textContent=lastTest.msg;const b=$(lastTest.btn);if(b)b.classList.add('rec')}else $('ftres').textContent='';
   const canTest=aimOK;
@@ -477,10 +547,10 @@ function fshow(){
   $('ftnone').textContent='The in-browser flick test needs a mouse on a computer. Play a few minutes of T-Hunt and pick below.';
   $('ftdesc').textContent=g.key==='hip'
     ?'8 quick flicks and 6 micro adjustments in your browser at this exact sens, DPI and multiplier. We track every move and tell you if you\'re going past targets, stopping short or over-correcting on small adjustments, so you don\'t have to guess.'
-    :`8 quick flicks and 6 micro adjustments aiming down a ${g.key==='std'?'1.0x':g.key} sight at ADS ${g.cur}, with hipfire locked at ${hipNow}. It zooms and scales your turn speed the way Siege does, so you can tell if it's too fast or too slow for both. Recoil isn't in it, so confirm in T-Hunt too.`;
+    :`8 quick flicks and 6 micro adjustments aiming down a ${g.key==='std'?'1.0x':g.key} sight at ADS ${g.cur}, with hipfire locked at ${hipNow}. The sight zooms the way Siege's does, and magnified sights are calibrated to how pros set them against their 1.0x, so you can tell if it's too fast or too slow for both. Recoil isn't in it, so confirm in T-Hunt too.`;
   $('fhow').textContent=g.how+' How are your flicks?';
-  $('fround').textContent=`${g.label}: round ${r+1} of up to ${ROUNDS}`;
-  $('fsteps').innerHTML=Array.from({length:ROUNDS},(_,i)=>`<i class="${i<r?'done':''}"></i>`).join('');
+  $('fround').textContent=`${g.label}: round ${r+1}${r<ROUNDS?` of about ${ROUNDS} at most`:''}`;
+  $('fsteps').innerHTML=Array.from({length:Math.max(ROUNDS,r+1)},(_,i)=>`<i class="${i<r?'done':''}"></i>`).join('');
   $('fundo').disabled=r===0&&F.i===0;
 }
 function fundo(){
@@ -505,17 +575,24 @@ $('scopes').addEventListener('input',e=>{const z=e.target.dataset.z;const v=pars
 $('scopes').addEventListener('change',e=>{const z=e.target.dataset.z;if(z){e.target.value=S.sc[z]??S.base}});
 
 // ---------- in-browser flick test (hipfire and ADS) ----------
-// ADS follows Siege's visuomotor gain model: turn speed scales linearly with the zoomed FOV,
-// so the same ADS value feels the same on screen at every zoom. 50 matches hipfire's on-screen speed.
+// ADS uses the same sight FOVs and turn speed formula as the calculator (FM and adsScale above), so 50 matches
+// hipfire's on-screen speed at every zoom, like in Siege.
 // Uses pointer lock so raw mouse counts turn the view exactly like Siege does:
 // degrees per count = sens × multiplier × 0.2865
 const aimOK=matchMedia('(pointer:fine)').matches&&'requestPointerLock' in Element.prototype;
 let lastTest=null;
 const A={on:false,state:'off'};
 const cv=$('aimc'),ctx=cv.getContext('2d');
-const TR=0.22,TRM=0.13,WALL=10,EYE=1.6,TIMEOUT=5000;
+const TR=0.22,TRM=0.13,WALL=10,EYE=1.6,TIMEOUT=5000,ROOM=10.6,RH=5,PLO=-7,PHI=14; // ROOM/RH: the range's walls. PLO/PHI: lowest and highest a target can sit (degrees), keeping it in front of the wall, under the top and above the floor
 // 8 flicks (big moves) and 6 micro adjustments (small corrections onto a head just off your crosshair)
-const PLAN='ffmfmfmfmfmfmf'.split(''),TOTAL=PLAN.length;
+const TPLAN='ffmfmfmfmfmfmf'.split(''),DPLAN='ffmffmfmffmffmfmffmf'.split(''); // daily challenge: 20 targets
+let PLAN=TPLAN,TOTAL=PLAN.length;
+// daily challenge: everyone gets the same targets on the same UTC day
+const resetAt=()=>{const n=new Date();return new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1)).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+const utcDay=()=>new Date().toISOString().slice(0,10);
+const seedRng=str=>{let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}let a=h>>>0;
+  return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const pts=ms=>ms==null?0:100+Math.round(Math.max(0,Math.min(1500,1650-ms))/7.5); // same formula as the server
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,wrap=a=>((a%360)+540)%360-180;
 const hfov=()=>deg(2*Math.atan(Math.tan(rad(A.fov)/2)*A.ar));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -526,58 +603,159 @@ const hipLocked=()=>F.st[0].key==='hip'?F.st[0].cur:F.hip;
 function setRate(){
   const g=A.stage,hip=g.key==='hip'?g.cur:hipLocked();
   A.z=zoomOf(g.key);A.sens=g.cur;A.hip=hip;
-  A.fov=A.z?A.baseFov/A.z:A.baseFov; // Siege divides FOV straight by the zoom (2.5x at FOV 90 = 36°), checked against in-game feel
+  const z=g.key==='std'?'1.0x':g.key;
+  A.fov=A.z?A.baseFov*FM[z]:A.baseFov;A.sc=A.z?adsScale(z,A.baseFov):1;
   // Same value = same on-screen speed in Siege, but players want magnified sights faster than that
-  // (they still turn at the same real-world distances). Scaling by 1/zRatio makes the test land where players do.
-  const gain=A.z?(g.cur/50)*(A.fov/A.baseFov)/zRatio(g.key==='std'?'1':g.key):1;
-  A.rate=hip*S.unit*K*gain;A.vrate=A.rate*S.vert/S.hori;
+  // (they still turn at the same real-world distances). Dividing by zRatio makes the test land where players do.
+  const gain=A.z?(g.cur*S.xf)*A.sc/zRatio(z):1;
+  A.rate=hip*S.unit*K*gain;A.vrate=A.rate*(S.vmode==='own'?S.vert/S.hori:1); // vertical: same as horizontal, or the player's own vertical/horizontal ratio
 }
 const rateCm=()=>360/A.rate/S.dpi*2.54;
 function aimOpen(){
   if(!F)return;const g=cur();if(!g)return;
-  Object.assign(A,{on:true,stage:g,baseFov:fovC(),ar:gAR(),lb:S.lb,yaw:0,pitch:0,trials:[],t:null});setRate();
-  $('aim').hidden=false;document.body.style.overflow='hidden';size();screen('intro');requestAnimationFrame(loop);
+  PLAN=TPLAN;TOTAL=PLAN.length;
+  Object.assign(A,{on:true,mode:'test',rng:Math.random,stage:g,baseFov:fovC(),ar:gAR(),lb:S.lb,yaw:0,pitch:0,trials:[],t:null});setRate();
+  aimShow();
 }
+// practice drills: tracking (30 s on a strafing target) and peek (20 targets that pop out from cover)
+const TRACK_S=30,PEEK_N=20,PEEK_LIFE=900,PEEK_SLIDE=110;
+function getBest(m){try{return JSON.parse(localStorage.getItem('sslBest_'+m)||'null')}catch(e){return null}}
+function setBest(m,v){try{localStorage.setItem('sslBest_'+m,JSON.stringify(v))}catch(e){}}
+function showBests(){const t=getBest('track'),p=getBest('peek');
+  $('pbest-track').textContent=t?`Your best: ${t.pct}% on target`:'';
+  $('pbest-peek').textContent=p?`Your best: ${p.score.toLocaleString()} (${p.hits}/${PEEK_N} hit)`:''}
+function practiceOpen(mode){
+  if(!aimOK)return;
+  PLAN=mode==='peek'?Array(PEEK_N).fill('p'):['t'];TOTAL=PLAN.length;
+  Object.assign(A,{on:true,mode,rng:Math.random,stage:{key:'hip',cur:S.hori,label:'Hipfire'},baseFov:fovC(),ar:gAR(),lb:S.lb,yaw:0,pitch:0,trials:[],t:null,onT:0,runT:0,last:0,hudT:0});setRate();
+  aimShow();
+}
+function dailyOpen(){
+  if(!aimOK)return;
+  PLAN=DPLAN;TOTAL=PLAN.length;
+  Object.assign(A,{on:true,mode:'daily',day:utcDay(),stage:{key:'hip',cur:S.hori,label:'Hipfire'},baseFov:fovC(),ar:gAR(),lb:S.lb,yaw:0,pitch:0,trials:[],t:null});
+  A.rng=seedRng('ssl-daily-'+A.day);setRate();
+  aimShow();
+}
+function aimShow(){A.back=document.activeElement;A.org={yaw:0,pitch:0};A.last=0;$('aim').hidden=false;document.body.style.overflow='hidden';size();screen('intro');requestAnimationFrame(loop)}
 function aimClose(){
   A.on=false;A.state='off';if(locked())document.exitPointerLock();
-  $('aim').hidden=true;document.body.style.overflow='';if(F)fshow();
+  $('aim').hidden=true;document.body.style.overflow='';if(F)fshow();if(A.back&&A.back.isConnected)A.back.focus({preventScroll:true});
 }
 async function lock(){
-  try{const p=cv.requestPointerLock({unadjustedMovement:true});if(p&&p.then)await p}
-  catch(e){try{const p=cv.requestPointerLock();if(p&&p.then)await p}catch(e2){}}
+  const b=$('aimgo'),label=b&&b.textContent;
+  const ask=async()=>{try{await cv.requestPointerLock({unadjustedMovement:true})}catch(e){if(e&&e.name==='NotSupportedError')await cv.requestPointerLock();else throw e}};
+  try{await ask()}catch(e){
+    // Chrome makes you wait about a second after Esc before a page can capture the mouse again
+    if(b){b.disabled=true;b.textContent='One second…'}
+    await new Promise(r=>setTimeout(r,1300));
+    if(!A.on||A.state==='run')return;
+    try{await ask()}catch(e2){}
+    if(b&&b.isConnected){b.disabled=false;b.textContent=label}
+    if(!locked())lockFail();
+  }
 }
+function lockFail(){if(!A.on||A.state==='run'||$('lockmsg'))return;const m=document.createElement('p');m.id='lockmsg';m.setAttribute('role','alert');m.style.cssText='font-size:14px;margin-top:12px;color:#ff8a80';m.textContent="Your browser didn't let the test capture your mouse. Click the button again, or try Chrome or Edge.";$('aimbox').appendChild(m)}
 function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
 addEventListener('resize',()=>{if(A.on)size()});
 
 function hud(){
+  if(A.mode==='track'){const left=Math.max(0,Math.ceil(TRACK_S-A.runT)),pc=A.runT>0?Math.round(A.onT/A.runT*100):0;
+    $('aimhud').textContent=`Tracking · ${left} s left · ${pc}% on target · Sens ${A.sens} · ${S.dpi} DPI`;$('aimhud2').textContent='Esc to pause';return}
+  if(A.mode==='peek'){const i=Math.min(TOTAL,A.trials.length+1);$('aimhud').textContent=`Peek · target ${i} of ${TOTAL} · Sens ${A.sens} · ${S.dpi} DPI`;$('aimhud2').textContent='Esc to pause';return}
   const i=Math.min(TOTAL,A.trials.length+1),n=`${PLAN[i-1]==='m'?'Micro':'Flick'} · target ${i} of ${TOTAL}`,dm=`${S.dpi} DPI${isDef()?'':' · ×'+S.unit}`;
   $('aimhud').textContent=A.z?`${n} · ${A.stage.label} ${A.sens} · Hipfire ${A.hip} · ${dm}`:`${n} · Sens ${A.sens} · ${dm} · ${fmt(U.v(rateCm()))} ${U.per}`;
   $('aimhud2').textContent='Esc to pause';
 }
+const vsel=()=>`<div class="vsel" role="group" aria-label="Vertical sens"><span>Vertical sens</span><button type="button" data-v="match" aria-pressed="${S.vmode!=='own'}">Same as horizontal</button><button type="button" data-v="own" aria-pressed="${S.vmode==='own'}">My vertical (${S.vert})</button></div>`;
+function vbind(box){const bs=box.querySelectorAll('.vsel button');bs.forEach(b=>b.onclick=()=>{S.vmode=b.dataset.v;save();setRate();bs.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===S.vmode)))})}
 function screen(kind){
   A.state=kind;const box=$('aimbox'),mult=isDef()?'':` with a <b>${S.unit}</b> multiplier`;
   $('aimscr').hidden=kind==='run';
   if(kind==='run'){hud();return}
+  $('aim').setAttribute('aria-label',A.mode==='daily'?'Daily aim challenge':A.mode==='track'?'Tracking drill':A.mode==='peek'?'Peek drill':'Aim test');
+  box.focus({preventScroll:true});
+  box.style.pointerEvents=kind==='result'?'none':'';if(kind==='result')setTimeout(()=>{box.style.pointerEvents=''},450);
+  if(kind==='intro'&&(A.mode==='track'||A.mode==='peek')){
+    box.innerHTML=(A.mode==='track'?`<h2>Tracking</h2>
+      <p>A target strafes around the range for ${TRACK_S} seconds, changing direction like a player would. Keep your crosshair on it the whole time. No clicking, just follow it. Your score is how much of the time you stayed on target.</p>`
+      :`<h2>Peek drill</h2>
+      <p>${PEEK_N} targets peek out from behind cover for under a second, then duck back. Snap to each one and click before it hides. Faster hits score more, up to 300 each.</p>`)+`
+      <p style="font-size:14px">Sens <b>${A.sens}</b> at <b>${S.dpi} DPI</b>${mult}. Display: <b>${dispTxt()}</b>.</p>
+      ${vsel()}
+      <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
+    vbind(box);$('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
+  }
+  if(kind==='result'&&A.mode==='track'){
+    const pc=Math.round(A.onT/Math.max(0.001,A.runT)*100),b=getBest('track'),nb=!b||pc>b.pct;if(nb)setBest('track',{pct:pc});showBests();
+    box.innerHTML=`<h2>${pc}% on target</h2>
+      <p>You stayed on the target for ${fmt(A.onT)} of ${TRACK_S} seconds.${nb?' <b>New best!</b>':` Your best is ${b.pct}%.`}</p>
+      <p style="font-size:14px">Losing it when it changes direction usually means your sens is a little fast for tracking. Falling behind on long strafes usually means it's a little slow.</p>
+      <div class="actions"><button class="btn primary" id="aimre">Play again</button><button class="btn" id="aimx">Close</button></div>`;
+    $('aimre').onclick=()=>{Object.assign(A,{trials:[],t:null,onT:0,runT:0,last:0,yaw:0,pitch:0});screen('intro')};$('aimx').onclick=aimClose;return;
+  }
+  if(kind==='result'&&A.mode==='peek'){
+    const ms=A.trials.map(x=>x.hit?x.ms:null),score=ms.reduce((a,x)=>a+pts(x),0),hits=ms.filter(x=>x!=null),avg=hits.length?Math.round(hits.reduce((a,x)=>a+x,0)/hits.length):null;
+    const b=getBest('peek'),nb=!b||score>b.score;if(nb)setBest('peek',{score,hits:hits.length});showBests();
+    box.innerHTML=`<h2>Score: ${score.toLocaleString()}</h2>
+      <p>${hits.length} of ${TOTAL} hit${avg?` · ${(avg/1000).toFixed(2)} s average reaction`:''}.${nb?' <b>New best!</b>':` Your best is ${b.score.toLocaleString()}.`}</p>
+      <div class="actions"><button class="btn primary" id="aimre">Play again</button><button class="btn" id="aimx">Close</button></div>`;
+    $('aimre').onclick=()=>{Object.assign(A,{trials:[],t:null,yaw:0,pitch:0});screen('intro')};$('aimx').onclick=aimClose;return;
+  }
+  if(kind==='intro'&&A.mode==='daily'){
+    box.innerHTML=`<h2>Daily aim challenge</h2>
+      <p>20 targets, the same for everyone today, at your own sens: <b>${A.sens}</b> at <b>${S.dpi} DPI</b>${mult}. Each hit scores 100, plus up to 200 more the faster you hit it. A miss or a timeout scores nothing.</p>
+      <p>Targets float all around the range, so you'll snap up, down and diagonally, not just left and right.</p>
+      ${vsel()}
+      <p style="font-size:14px">Display: <b>${dispTxt()}</b>. Your best score today counts, so you can play as many times as you like. New targets at ${resetAt()} your time.</p>
+      <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
+    vbind(box);$('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
+  }
   if(kind==='intro'){
     const zl=A.stage.key==='std'?'1.0x':A.stage.key;
     box.innerHTML=A.z?`<h2>ADS aim test</h2>
-      <p>Testing <b>${A.stage.label}</b> at <b>${A.sens}</b>, with hipfire locked at <b>${A.hip}</b> and <b>${S.dpi} DPI</b>${mult}. You're aiming down a ${zl} sight, zoomed and scaled the way Siege's ADS works.</p>
-      <p>A head pops up in your sight. Flick to it in one quick motion and click. Don't slow down to be careful. Some heads pop up just off your crosshair. Adjust onto those with one small, clean move, the way you'd fix crosshair placement in a fight. ${TOTAL} targets. There's no recoil here, so give it a quick check in T-Hunt after.</p>`
+      <p>Testing <b>${A.stage.label}</b> at <b>${A.sens}</b>, with hipfire locked at <b>${A.hip}</b> and <b>${S.dpi} DPI</b>${mult}. You're aiming down a ${zl} sight with Siege's zoom.${A.z>1?' Speed is calibrated to how pros set this scope against their 1.0x.':''}</p>
+      <p>A target pops up somewhere in your sight, above, below or to the side. Flick to it in one quick motion and click. Don't slow down to be careful. Some are small and pop up just off your crosshair. Adjust onto those with one small, clean move, the way you'd fix crosshair placement in a fight. ${TOTAL} targets. There's no recoil here, so give it a quick check in T-Hunt after.</p>`
     :`<h2>Aim test</h2>
       <p>Testing <b>${A.sens}</b> horizontal sens at <b>${S.dpi} DPI</b>${mult}. That's <b>${fmt(U.v(rateCm()))} ${U.per}</b>, exactly how it turns in Siege.</p>
-      <p>A target pops up to the side. Flick to it in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. Some heads pop up just off your crosshair. Adjust onto those with one small, clean move. ${TOTAL} targets.</p>`;
+      <p>Targets float all around the range, like Siege's shooting range: high, low, left, right and diagonal. Flick to each one in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. Some are small and pop up just off your crosshair. Adjust onto those with one small, clean move. ${TOTAL} targets.</p>`;
     box.innerHTML+=`
       <p style="font-size:14px">Display: <b>${dispTxt()}</b>. Change aspect ratio and letterbox under Display in the Calculator tab.</p>
+      ${vsel()}
       <label for="aimfov">Your Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="aimfov" min="60" max="90" step="1" value="${A.baseFov}">
-      <p style="font-size:14px;margin-top:12px">For accurate results, turn off mouse acceleration (on Windows, untick "Enhance pointer precision").</p>
+      <p style="font-size:14px;margin-top:12px">For accurate results, turn off mouse acceleration (on Windows, untick "Enhance pointer precision") and use Chrome or Edge, which read your mouse directly.</p>
       <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
-    $('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.baseFov=v;setFov(v);setRate()}};
+    vbind(box);$('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.baseFov=v;setFov(v);setRate()}};
     $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
   }
   if(kind==='paused'){
-    box.innerHTML=`<h2>Paused</h2><p>${A.trials.length} of ${TOTAL} targets done.</p>
-      <div class="actions"><button class="btn primary" id="aimgo">Resume</button><button class="btn" id="aimx">Quit test</button></div>`;
+    box.innerHTML=`<h2>Paused</h2><p>${A.mode==='track'?`${Math.max(0,Math.ceil(TRACK_S-A.runT))} seconds left.`:`${A.trials.length} of ${TOTAL} targets done.${A.mode==='daily'?' The clock is still running on the current target, so pausing can cost you it.':' You get a fresh target when you resume.'}`}</p>
+      <div class="actions"><button class="btn primary" id="aimgo">Resume</button><button class="btn" id="aimx">Quit</button></div>`;
     $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
+  }
+  if(kind==='result'&&A.mode==='daily'){
+    const ms=A.trials.map(x=>x.hit?x.ms:null),score=ms.reduce((a,x)=>a+pts(x),0),hits=ms.filter(x=>x!=null),avg=hits.length?Math.round(hits.reduce((a,x)=>a+x,0)/hits.length):null;
+    let nm='';try{nm=localStorage.getItem('sslLbName')||''}catch(e){}
+    box.innerHTML=`<h2>Score: ${score.toLocaleString()}</h2>
+      <p>${hits.length} of ${TOTAL} hit${avg?` · ${(avg/1000).toFixed(2)} s average`:''}.</p>
+      <label for="lbname">Name for the leaderboard</label><input id="lbname" maxlength="16" autocomplete="nickname" placeholder="Your IGN" value="${esc(nm)}" aria-describedby="lbmsg">
+      <p id="lbmsg" aria-live="polite" style="font-size:14px;min-height:1.4em"></p>
+      <div class="actions"><button class="btn primary" id="lbsend">Submit score</button><button class="btn" id="aimre">Play again</button><button class="btn" id="aimx">Close</button></div>`;
+    $('aimre').onclick=()=>{A.day=utcDay();Object.assign(A,{trials:[],t:null,rng:seedRng('ssl-daily-'+A.day),yaw:0,pitch:0,org:{yaw:0,pitch:0}});screen('intro')};
+    $('aimx').onclick=aimClose;
+    $('lbsend').onclick=async()=>{
+      const name=$('lbname').value.trim(),msg=$('lbmsg');
+      if(!/^[A-Za-z0-9 _.\-]{2,16}$/.test(name)){msg.textContent='Use 2 to 16 letters, numbers, spaces, dots, dashes or underscores.';$('lbname').focus();return}
+      try{localStorage.setItem('sslLbName',name)}catch(e){}
+      $('lbsend').disabled=true;msg.textContent='Saving…';
+      try{const r=await fetch('/api/leaderboard',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({day:A.day,name,ms,token:lbToken()})});const d=await r.json();
+        if(!r.ok){msg.textContent=d.error||'Could not save that score.';$('lbsend').disabled=false;return}
+        try{localStorage.setItem('sslLbId',d.day+':'+d.you.id)}catch(e){}
+        msg.textContent=d.you.best>score?`Saved. Your best today is still ${d.you.best.toLocaleString()}, ranked #${d.you.rank} of ${d.players}.`:`Saved! You're #${d.you.rank} of ${d.players} today.`;
+        lbShow(d);
+      }catch(e){msg.textContent='Could not reach the leaderboard. Try again in a moment.';$('lbsend').disabled=false}
+    };
+    return;
   }
   if(kind==='result'){
     const R=verdict();A.result=R;
@@ -596,25 +774,55 @@ function screen(kind){
     $('aimx').onclick=aimClose;
   }
 }
+document.addEventListener('pointerlockerror',()=>{if(A.on&&A.state!=='run'&&!$('aimgo')?.disabled)setTimeout(()=>{if(!locked()&&!$('aimgo')?.disabled)lockFail()},50)});
 document.addEventListener('pointerlockchange',()=>{
   if(!A.on)return;
-  if(locked()){if(A.state!=='run'){screen('run');if(!A.t)spawn()}}
+  if(locked()){if(A.state!=='run'){
+    const resumed=A.state==='paused';
+    // practice and the finder: a paused target would score unfairly, so it's swapped for a fresh one. The daily keeps its clock running
+    if(resumed&&(A.mode==='test'||A.mode==='peek'))A.t=null;
+    screen('run');if(!A.t){if(resumed)setTimeout(()=>{if(A.on&&A.state==='run'&&!A.t)spawn()},400);else spawn()}}}
   else if(A.state==='run')screen('paused');
 });
-document.addEventListener('keydown',e=>{if(A.on&&e.key==='Escape'&&!locked()&&A.state!=='run')aimClose()});
+document.addEventListener('keydown',e=>{
+  if(!A.on||locked())return;
+  if(e.key==='Escape'&&A.state!=='run'&&!(e.target.tagName==='INPUT'))aimClose();
+  if(e.key==='Tab'){ // keep keyboard focus inside the window
+    const f=[...$('aimbox').querySelectorAll('button:not([disabled]),input,a[href]')];if(!f.length)return;
+    const i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1||i<0){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}
+});
 
+// put a target dyaw/dp degrees from where you're aiming. If that's too high or low, flip it to the other side vertically
+// (the daily challenge measures from the last target instead of your crosshair, so the targets sit in the same spots for everyone)
+// min: if the wall's edge squeezes the height out of a flick, move it further sideways so it's still a flick
+function place(dyaw,dp,min=0){const o=A.mode==='daily'?A.org:A;let p=o.pitch+dp;if(p>PHI||p<PLO)p=o.pitch-dp;p=Math.max(PLO,Math.min(PHI,p));
+  const h=p-o.pitch;if(Math.hypot(dyaw,h)<min)dyaw=(dyaw<0?-1:1)*Math.sqrt(Math.max(0,min*min-h*h));const r={yaw:wrap(o.yaw+dyaw),pitch:p};if(A.mode==='daily')A.org=r;return r}
+function spawnPractice(){
+  const rnd=Math.random,now=performance.now();
+  if(A.mode==='track'){ // starts right on your crosshair, then strafes
+    A.t={kind:'t',yaw:A.yaw,pitch:Math.max(PLO+2,Math.min(PHI-2,A.pitch)),r:deg(Math.atan(0.3/WALL)),vy:0,vp:0,turn:now,born:now,s:[]};hud();return}
+  // peek: a pillar somewhere in view, the target slides out from one side of it after a short wait
+  const h=hfov()/2,ang=rnd()*Math.PI*2,m=6+rnd()*(Math.min(h*0.7,32)-6),pos=place(m*Math.cos(ang),m*Math.sin(ang)*0.4);
+  const r=deg(Math.atan(TR/WALL)),pw=deg(Math.atan(0.45/(WALL*0.85))),side=rnd()<.5?-1:1;
+  A.t={kind:'p',py:pos.yaw,yaw:pos.yaw,pitch:pos.pitch,r,pw,side,prog:0,born:now+350+rnd()*650,life:PEEK_LIFE,s:[{t:now,y:A.yaw,p:A.pitch}]};hud();
+}
 function spawn(){
-  // hipfire: targets can be off screen. ADS: inside the sight, scaled to the zoom so they look like far-away heads
-  const h=hfov()/2,sc=A.z?A.fov/A.baseFov:1,side=Math.random()<.5?-1:1;
-  let off;
-  if(A.z){const reach=A.z>1?Math.min(h,deg(Math.atan(Math.tan(rad(A.fov)/2)*0.9))):h;off=reach*(0.3+Math.random()*0.55)*side}
-  else{const maxOff=Math.max(20,Math.min(70,h*0.8));off=(15+Math.random()*(maxOff-15))*side}
-  const dy=-0.15+Math.random()*0.55; // head height around eye level
-  const now=performance.now(),kind=PLAN[A.trials.length]||'f';
-  if(kind==='m'){ // a smaller head a few degrees off wherever you're aiming now
-    const mag=(1.2+Math.random()*2.6)*sc,ang=(Math.random()<.5?0:Math.PI)+(Math.random()-.5)*1.2;
-    A.t={kind,yaw:wrap(A.yaw+mag*Math.cos(ang)),pitch:Math.max(-30,Math.min(30,A.pitch+mag*Math.sin(ang))),r:deg(Math.atan(TRM/WALL))*sc,born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
-  }else A.t={kind,yaw:wrap(A.yaw+off),pitch:deg(Math.atan2(dy,WALL))*sc,r:deg(Math.atan(TR/WALL))*sc,born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
+  if(A.mode==='track'||A.mode==='peek')return spawnPractice();
+  // targets come from any direction: up, down, sideways and diagonal. Hipfire: can be off screen. ADS: inside the sight
+  const rnd=A.rng||Math.random,h=hfov()/2,sc=A.sc,ang=rnd()*Math.PI*2,c=Math.cos(ang),sn=Math.sin(ang);
+  const now=performance.now(),kind=PLAN[A.trials.length]||'f';let pos,r;
+  if(kind==='m'){ // a smaller target a few degrees off wherever you're aiming now
+    const mag=(A.mode==='daily'?2.4+rnd()*1.6:1.2+rnd()*2.6)*sc;pos=place(mag*c,mag*sn);r=deg(Math.atan(TRM/WALL))*sc;
+  }else if(A.z){
+    const reach=A.z>1?Math.min(h,deg(Math.atan(Math.tan(rad(A.fov)/2)*0.9))):h,m=reach*(0.3+rnd()*0.55);
+    pos=place(m*c,m*sn*0.8,reach*0.24);r=deg(Math.atan(TR/WALL))*sc;
+  }else{
+    const maxOff=A.mode==='daily'?45:Math.max(20,Math.min(70,h*0.8)),m=15+rnd()*(maxOff-15);
+    // vertical reach is smaller than sideways (a range has a floor and a ceiling), but every flick has some height to it
+    let dy=m*c,dp=m*sn*0.4;const len=Math.hypot(dy,dp);if(len<12){dy*=12/len;dp*=12/len}
+    pos=place(dy,dp,12);r=deg(Math.atan(TR/WALL));
+  }
+  A.t={kind,yaw:pos.yaw,pitch:pos.pitch,r,born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
   hud();
 }
 document.addEventListener('mousemove',e=>{
@@ -625,16 +833,20 @@ document.addEventListener('mousemove',e=>{
   if(A.t)A.t.s.push({t:performance.now(),y:A.yaw,p:A.pitch});
 });
 cv.addEventListener('mousedown',e=>{
-  if(e.button!==0||A.state!=='run'||!locked()||!A.t)return;
-  const t=A.t,hit=Math.hypot(wrap(A.yaw-t.yaw),A.pitch-t.pitch)<=t.r*1.15;
-  const r=analyze(t);r.hit=hit;A.trials.push(r);A.flash={hit,until:performance.now()+180};A.t=null;
+  if(e.button!==0||A.state!=='run'||!locked()||!A.t||A.mode==='track')return;
+  if(A.mode==='peek'&&A.t.prog<0.35)return; // still behind cover
+  if(A.mode==='daily'&&performance.now()-A.t.born<130)return; // nobody reacts that fast, so it's a leftover click from the last target
+  const t=A.t,hit=angDist(A.yaw,A.pitch,t.yaw,t.pitch)<=t.r*1.15;
+  const r=analyze(t);r.hit=hit;r.ms=Math.round(performance.now()-t.born);A.trials.push(r);A.flash={hit,until:performance.now()+180};A.t=null;
   const nextM=PLAN[A.trials.length]==='m';
   if(A.trials.length>=TOTAL){document.exitPointerLock();screen('result')}else setTimeout(()=>{if(A.on&&A.state==='run'&&!A.t)spawn()},nextM?220:320);
 });
+// real angle between two aim directions (yaw/pitch in degrees)
+function angDist(y1,p1,y2,p2){const a=rad(p1),b=rad(p2);return deg(Math.acos(Math.min(1,Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(rad(wrap(y1-y2))))))}
 // find where the first fast movement stopped, measured along the line to the target
 function analyze(t){
-  const s=t.s,s0=s[0],dx=wrap(t.yaw-s0.y),dz=t.pitch-s0.p,D=Math.hypot(dx,dz),ux=dx/D,uz=dz/D;
-  const P=s.map(q=>({t:q.t,p:wrap(q.y-s0.y)*ux+(q.p-s0.p)*uz}));
+  const s=t.s,s0=s[0],cy=Math.cos(rad((t.pitch+s0.p)/2)),dx=wrap(t.yaw-s0.y)*cy,dz=t.pitch-s0.p,D=Math.hypot(dx,dz),ux=dx/D,uz=dz/D; // yaw scaled so up/down and sideways count the same
+  const P=s.map(q=>({t:q.t,p:wrap(q.y-s0.y)*cy*ux+(q.p-s0.p)*uz}));
   const j=P.findIndex(q=>q.p>=0.5*D);
   let settle,k=P.length-1;
   if(j<0)settle=Math.max(...P.map(q=>q.p));
@@ -684,7 +896,20 @@ function verdict(){
 function loop(){
   if(!A.on)return;
   const now=performance.now();
-  if(A.state==='run'&&A.t&&now-A.t.born>TIMEOUT){A.trials.push({valid:false,hit:false,kind:A.t.kind});A.t=null;
+  const dt=A.last?Math.min(0.1,(now-A.last)/1000):0;A.last=now;
+  if(A.state==='run'&&A.t&&A.mode==='track'){
+    const t=A.t,rnd=Math.random;
+    if(now>=t.turn){t.vy=(rnd()<.5?-1:1)*(8+rnd()*22);t.vp=(rnd()-.5)*8;t.turn=now+400+rnd()*800} // change direction like a strafing player
+    t.yaw=wrap(t.yaw+t.vy*dt);t.pitch+=t.vp*dt;if(t.pitch>PHI-2||t.pitch<PLO+2){t.vp=-t.vp;t.pitch=Math.max(PLO+2,Math.min(PHI-2,t.pitch))}
+    t.on=angDist(A.yaw,A.pitch,t.yaw,t.pitch)<=t.r*1.15;A.runT+=dt;if(t.on)A.onT+=dt;
+    if(now-A.hudT>200){A.hudT=now;hud()}
+    if(A.runT>=TRACK_S){A.t=null;document.exitPointerLock();screen('result')}
+  }
+  if(A.state==='run'&&A.t&&A.mode==='peek'){ // slide out, hold, slide back behind cover
+    const t=A.t,e=now-t.born;t.prog=e<0?0:e<PEEK_SLIDE?e/PEEK_SLIDE:e>t.life-PEEK_SLIDE?Math.max(0,(t.life-e)/PEEK_SLIDE):1;
+    t.yaw=wrap(t.py+t.side*(t.pw+t.r*1.2)*t.prog);
+  }
+  if(A.state==='run'&&A.t&&A.mode!=='track'&&now-A.t.born>(A.t.life||TIMEOUT)){A.trials.push({valid:false,hit:false,kind:A.t.kind});A.t=null;
     if(A.trials.length>=TOTAL){document.exitPointerLock();screen('result')}else spawn()}
   draw();requestAnimationFrame(loop);
 }
@@ -696,29 +921,41 @@ function draw(){
   const C1=Math.cos(cyw),S1=Math.sin(cyw),C2=Math.cos(cp),S2=Math.sin(cp);
   const proj=(x,y,z)=>{y-=EYE;const X=x*C1-z*S1,Z=x*S1+z*C1,Y=y*C2-Z*S2,Z2=y*S2+Z*C2;return Z2<0.05?null:[cx+fx*X/Z2,cy-fy*Y/Z2,Z2]};
   const hy=cy+fy*Math.tan(cp);
-  ctx.fillStyle='#1b2a36';ctx.fillRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,hy-fy*2,0,hy);sky.addColorStop(0,'#0e1820');sky.addColorStop(1,'#1d2d3a');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#0b1218';ctx.fillRect(0,hy,W,H-hy);
   // floor spokes
   ctx.strokeStyle='rgba(159,177,191,.12)';ctx.lineWidth=1;
-  for(let a=0;a<360;a+=15){const s=Math.sin(rad(a)),c=Math.cos(rad(a)),p1=proj(s*1.5,0,c*1.5),p2=proj(s*WALL,0,c*WALL);if(p1&&p2){ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke()}}
+  for(let a=0;a<360;a+=15){const s=Math.sin(rad(a)),c=Math.cos(rad(a)),p1=proj(s*1.5,0,c*1.5),p2=proj(s*ROOM,0,c*ROOM);if(p1&&p2){ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke()}}
   // wall panels
   for(let a=0;a<360;a+=10){
-    const a1=rad(a),a2=rad(a+10),q=[proj(Math.sin(a1)*WALL,0,Math.cos(a1)*WALL),proj(Math.sin(a2)*WALL,0,Math.cos(a2)*WALL),proj(Math.sin(a2)*WALL,4,Math.cos(a2)*WALL),proj(Math.sin(a1)*WALL,4,Math.cos(a1)*WALL)];
+    const a1=rad(a),a2=rad(a+10),q=[proj(Math.sin(a1)*ROOM,0,Math.cos(a1)*ROOM),proj(Math.sin(a2)*ROOM,0,Math.cos(a2)*ROOM),proj(Math.sin(a2)*ROOM,RH,Math.cos(a2)*ROOM),proj(Math.sin(a1)*ROOM,RH,Math.cos(a1)*ROOM)];
     if(q.some(x=>!x))continue;
     ctx.fillStyle=(a/10)%2?'#24384a':'#2c4357';ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();
     if(a%90===0){ctx.strokeStyle='rgba(232,53,42,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);ctx.lineTo(q[3][0],q[3][1]);ctx.stroke()}
-    const e1=proj(Math.sin(a1)*WALL,EYE,Math.cos(a1)*WALL),e2=proj(Math.sin(a2)*WALL,EYE,Math.cos(a2)*WALL);
+    const e1=proj(Math.sin(a1)*ROOM,EYE,Math.cos(a1)*ROOM),e2=proj(Math.sin(a2)*ROOM,EYE,Math.cos(a2)*ROOM);
     if(e1&&e2){ctx.strokeStyle='rgba(238,243,247,.12)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e1[0],e1[1]);ctx.lineTo(e2[0],e2[1]);ctx.stroke()}
   }
-  // target
   const d=Math.min(2,devicePixelRatio||1);
-  if(A.t){
-    const ta=rad(A.t.yaw),R=WALL*0.95,ty=EYE+R*Math.tan(rad(A.t.pitch)),p=proj(Math.sin(ta)*R,ty,Math.cos(ta)*R);
-    if(p&&p[0]>L&&p[0]<L+vw&&p[1]>T&&p[1]<T+vh){const tr=Math.tan(rad(A.t.r)),ry=Math.max(4,fy*tr),rx=Math.max(4,fx*tr);
-      ctx.fillStyle='#e8352a';ctx.beginPath();ctx.ellipse(p[0],p[1],rx,ry,0,0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle='#fff';ctx.lineWidth=2*d;ctx.beginPath();ctx.ellipse(p[0],p[1],rx*0.45,ry*0.45,0,0,Math.PI*2);ctx.stroke();
-    }else{const side=wrap(A.t.yaw-A.yaw)>0?1:-1,x=side>0?L+vw-30*d:L+30*d;
-      ctx.fillStyle='#e8352a';ctx.beginPath();ctx.moveTo(x+side*14*d,cy);ctx.lineTo(x-side*8*d,cy-14*d);ctx.lineTo(x-side*8*d,cy+14*d);ctx.closePath();ctx.fill()}
+  // red arrow at the edge of the view pointing the way to turn, up and down included
+  const arrow=(ex,ey,round)=>{let vx=wrap(A.t.yaw-A.yaw)*Math.cos(rad(A.pitch))*fx/fy,vy=-(A.t.pitch-A.pitch);const n=Math.hypot(vx,vy)||1;vx/=n;vy/=n;
+    const k=round?1/Math.hypot(vx/ex,vy/ey):Math.min(ex/Math.max(1e-6,Math.abs(vx)),ey/Math.max(1e-6,Math.abs(vy)));
+    ctx.save();ctx.translate(cx+vx*k,cy+vy*k);ctx.rotate(Math.atan2(vy,vx));ctx.fillStyle='#ff5a4e';ctx.beginPath();ctx.moveTo(14*d,0);ctx.lineTo(-8*d,-14*d);ctx.lineTo(-8*d,14*d);ctx.closePath();ctx.fill();ctx.restore()};
+  // target
+  if(A.t){ // a floating ball, like the targets in Siege's shooting range, with a shadow on the floor under it
+    const ta=rad(A.t.yaw),R=WALL*0.95,sx=Math.sin(ta)*R,sz=Math.cos(ta)*R,ty=EYE+R*Math.tan(rad(A.t.pitch)),p=proj(sx,ty,sz);
+    if(p&&p[0]>L&&p[0]<L+vw&&p[1]>T&&p[1]<T+vh){
+      const rr=R/Math.cos(rad(A.t.pitch))*Math.tan(rad(A.t.r)),rx=Math.max(4,fx*rr/p[2]),ry=Math.max(4,fy*rr/p[2]),sh=proj(sx,0.01,sz);
+      if(sh&&ty>0.4){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(sh[0],sh[1],rx*0.9,ry*0.25,0,0,Math.PI*2);ctx.fill()}
+      const g=ctx.createRadialGradient(p[0]-rx*0.35,p[1]-ry*0.35,Math.min(rx,ry)*0.1,p[0],p[1],Math.max(rx,ry));
+      const onT=A.mode==='track'&&A.t.on; // tracking: the target lights up while you're on it
+      g.addColorStop(0,onT?'#c8ffd0':'#ff8a7a');g.addColorStop(0.45,onT?'#39c25a':'#e8352a');g.addColorStop(1,onT?'#0e5a22':'#7a140e');
+      ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(p[0],p[1],rx,ry,0,0,Math.PI*2);ctx.fill();
+    }else if(!(A.z>1))arrow(vw/2-34*d,vh/2-34*d,false); // off screen
+  }
+  if(A.t&&A.mode==='peek'){ // the cover the target peeks from, drawn in front of it
+    const t=A.t,Rp=WALL*0.85,top=Math.max(2.4,EYE+Rp*Math.tan(rad(t.pitch))+0.7),q=[t.py-t.pw,t.py+t.pw].flatMap((a,i)=>{const x=Math.sin(rad(a))*Rp,z=Math.cos(rad(a))*Rp;return i?[proj(x,top,z),proj(x,0,z)]:[proj(x,0,z),proj(x,top,z)]});
+    if(q.every(Boolean)){ctx.fillStyle='#3d4f5f';ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.strokeStyle='#5a7085';ctx.lineWidth=1.5*d;ctx.stroke()}
   }
   if(A.lb){ctx.fillStyle='#000';ctx.fillRect(0,0,L,H);ctx.fillRect(L+vw,0,W-L-vw,H);ctx.fillRect(0,0,W,T);ctx.fillRect(0,T+vh,W,H-T-vh)}
   const fl=A.flash&&performance.now()<A.flash.until,fc=fl?(A.flash.hit?'#9be59b':'#ff8a80'):null;
@@ -730,6 +967,8 @@ function draw(){
     if(A.z>=6)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{ctx.moveTo(cx+x*Rx*0.02,cy+y*R*0.02);ctx.lineTo(cx+x*Rx,cy+y*R)}); // sniper: thin full crosshair
     else{[[1,0],[-1,0]].forEach(([x])=>{ctx.moveTo(cx+x*Rx*0.12,cy);ctx.lineTo(cx+x*Rx,cy)});ctx.moveTo(cx,cy+R*0.12);ctx.lineTo(cx,cy+R)} // magnified: posts
     ctx.stroke();
+    if(A.t){const ta=rad(A.t.yaw),q=proj(Math.sin(ta)*WALL,EYE+WALL*Math.tan(rad(A.t.pitch)),Math.cos(ta)*WALL);
+      if(!q||Math.hypot((q[0]-cx)/Rx,(q[1]-cy)/R)>1)arrow(Rx*0.88,R*0.88,true)}
   }
   if(A.z){
     const rc=fc||'#ff2a1f';ctx.fillStyle=ctx.strokeStyle=rc;ctx.shadowColor=rc;ctx.shadowBlur=8*d;

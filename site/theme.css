@@ -104,3 +104,37 @@ footer .tipl,.sitefoot .tipl{color:var(--red)!important;font-weight:600}
 .unit button{font:600 14px Barlow,sans-serif;min-height:32px;min-width:40px;padding:0 10px;background:transparent;color:#B6C4CE;border:0;cursor:pointer}
 .unit button[aria-pressed=true]{background:var(--fill);color:#fff}
 @media(max-width:1180px){nav.site .links .unit{margin:12px 0 6px;align-self:flex-start}.unit button{min-height:40px;min-width:52px}}
+
+/* daily challenge */
+.dl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:20px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.dl-go{flex:0 1 240px;display:flex;flex-direction:column;gap:8px}
+.dl .scroll{flex:1 1 380px;min-width:0}
+.dl tr.me td{color:var(--red)}
+.dl th.n{text-align:right}
+/* aim test: vertical sens choice */
+.vsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.vsel span{font-size:14px;color:var(--mute);margin-right:4px}
+.vsel button{font:inherit;font-size:14px;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.vsel button[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+/* practice drills */
+.prac{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pcard{background:var(--panel);border:1px solid var(--line);padding:20px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pcard h3{margin:0}.pcard p{margin:0}.pcard .btn{margin-top:6px}
+/* option group titles, and the note after opening a share link */
+.flabel{font-weight:600;margin:14px 0 4px}.flabel .hint{font-weight:400;color:var(--mute);font-size:14px}
+.loaded{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel);padding:12px 16px;margin:0 0 18px}
+.loaded span{flex:1 1 260px}
+#aimbox:focus{outline:none}
+#aim .scr{overflow-y:auto}
+/* the Hipfire readout shares the word "hero" with the homepage banner; keep the banner's layout off it */
+.reads .read.hero{display:block;padding:0}
+/* small print, everywhere */
+.lab{font-size:14px;color:var(--mute)}.mute{color:var(--mute)}
+/* wide tables scroll inside their own box instead of stretching the page */
+.scroll{overflow-x:auto;max-width:100%}
+.dl .scroll{flex-basis:min(380px,100%)}
+.dl td:nth-child(2){overflow-wrap:anywhere;min-width:7ch}
+.dl-go p{margin:0}
+@media(max-width:520px){.dl td,.dl th{padding-inline:4px}}
+/* the players-helped number loads a moment later: keep its spot, so nothing jumps when it arrives */
+#helped{order:9}#helped[hidden]{display:block!important;visibility:hidden}

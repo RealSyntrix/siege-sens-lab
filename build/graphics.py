@@ -12,7 +12,7 @@ tr.vis td.val{color:var(--red)}
 .note{border-left:3px solid var(--red);padding:2px 0 2px 12px;color:var(--mute);font-size:15px}
 </style>''', 1)
     out = h + body + FOOT.replace('</body>', '<script>\n{\n' + script + '\n}\n</script>\n</body>')
-    open(os.path.join(D, fname), 'w').write(out)
+    open(os.path.join(D, fname), 'w').write(canon(out, fname))
 
 page('graphics.html', 'Best Siege graphics settings for your graphics card',
 'Rainbow Six Siege graphics settings for your graphics card, resolution and refresh rate, with shadows and the other settings that help you spot enemies kept where they need to be.',
@@ -23,15 +23,15 @@ page('graphics.html', 'Best Siege graphics settings for your graphics card',
   <label for="gpu">Graphics card</label>
   <select id="gpu"></select>
   <div class="g2">
-    <div><label>Resolution</label><div class="presets" id="res"><button data-v="0">1080p</button><button data-v="1">1440p</button><button data-v="2">4K</button></div></div>
-    <div><label>Monitor refresh rate</label><div class="presets" id="hz"><button data-v="60">60 Hz</button><button data-v="144">144 Hz</button><button data-v="165">165 Hz</button><button data-v="240">240 Hz</button><button data-v="360">360 Hz+</button></div></div>
+    <div><p class="flabel">Resolution</p><div class="presets" id="res" role="group" aria-label="Resolution"><button data-v="0">1080p</button><button data-v="1">1440p</button><button data-v="2">4K</button></div></div>
+    <div><p class="flabel">Monitor refresh rate</p><div class="presets" id="hz" role="group" aria-label="Monitor refresh rate"><button data-v="60">60 Hz</button><button data-v="144">144 Hz</button><button data-v="165">165 Hz</button><button data-v="240">240 Hz</button><button data-v="360">360 Hz+</button></div></div>
   </div>
   <p class="note" id="summary" style="margin-top:16px"></p>
   <p style="font-size:14px"><span class="tag vis">Visibility</span> helps you spot enemies, so don't lower it to gain FPS. <span class="tag cl">Clarity</span> removes blur and clutter. <span class="tag fps">FPS</span> mostly costs performance and looks.</p>
   <h2 style="margin-top:20px">Graphics</h2>
-  <div class="scroll"><table><tbody id="gfx"></tbody></table></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Graphics settings"><table><tbody id="gfx"></tbody></table></div>
   <h2>Display</h2>
-  <div class="scroll"><table><tbody id="disp"></tbody></table></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Display settings"><table><tbody id="disp"></tbody></table></div>
   <div class="actions"><button class="btn p" id="copy">Copy these settings</button><span class="hint" id="copied" aria-live="polite"></span></div>
 </div>
 <p class="mute" style="font-size:14px">Siege's menus change between seasons. If an option is named a little differently in your game, use the closest match.</p>
@@ -54,7 +54,7 @@ page('graphics.html', 'Best Siege graphics settings for your graphics card',
 <p>Siege also leans hard on your CPU at high frame rates. If lowering graphics settings barely changes your FPS, your CPU is likely the limit, not your graphics card, and the visibility settings above cost you almost nothing.</p>
 
 <h2>Stretched or native?</h2>
-<p>Lots of Siege players run 4:3 or 16:10 stretched because it makes models wider on screen. It doesn't change your graphics settings or your cm/360, but it does change how fast your aim looks left and right. Check your setup under <b>Display</b> in the <a href="/">calculator</a>.</p>
+<p>Lots of Siege players run 4:3 or 16:10 stretched because it makes models wider on screen. It doesn't change your graphics settings or your <span data-u="per">in/360</span>, but it does change how fast your aim looks left and right. Check your setup under <b>Display</b> in the <a href="/">calculator</a>.</p>
 ''',
 r"""
 const $=id=>document.getElementById(id);
@@ -69,14 +69,14 @@ const sel=$('gpu');
 GPUS.forEach(([g,t,list])=>{const og=document.createElement('optgroup');og.label=g;list.forEach(n=>{const o=document.createElement('option');o.value=t+'|'+n;o.textContent=n;og.appendChild(o)});sel.appendChild(og)});
 let st={gpu:'2|RTX 3060 / 3060 Ti',res:0,hz:144};
 try{Object.assign(st,JSON.parse(localStorage.getItem('sslGfx')||'{}'))}catch(e){}
-if([...sel.options].some(o=>o.value===st.gpu))sel.value=st.gpu;
+if([...sel.options].some(o=>o.value===st.gpu))sel.value=st.gpu;else{st.gpu='2|RTX 3060 / 3060 Ti';sel.value=st.gpu}if(![0,1,2].includes(st.res))st.res=0;if(![60,144,165,240,360].includes(st.hz))st.hz=144;
 const pick=(id,key)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{st[key]=+b.dataset.v;go()});
 pick('res','res');pick('hz','hz');sel.onchange=()=>{st.gpu=sel.value;go()};
 const row=(name,val,tag,why)=>`<tr class="${tag}"><td>${name}<span class="tag ${tag==='vis'?'vis':tag==='cl'?'cl':'fps'}">${tag==='vis'?'Visibility':tag==='cl'?'Clarity':'FPS'}</span><span class="why">${why}</span></td><td class="n val">${val}</td></tr>`;
 let rows=[];
 function go(){
-  document.querySelectorAll('#res button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.res));
-  document.querySelectorAll('#hz button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.hz));
+  document.querySelectorAll('#res button').forEach(b=>{const o=+b.dataset.v===st.res;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+  document.querySelectorAll('#hz button').forEach(b=>{const o=+b.dataset.v===st.hz;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
   const tier=+st.gpu.split('|')[0],card=st.gpu.split('|')[1];
   // looks settings scale with how much the card has to spare; visibility settings only drop on 4 GB entry cards
   const raw=tier-st.res-(st.hz>=360?1:0),e=Math.max(0,Math.min(4,raw));
@@ -117,6 +117,6 @@ function go(){
   try{localStorage.setItem('sslGfx',JSON.stringify(st))}catch(e){}
 }
 $('copy').onclick=async()=>{const t='Siege graphics settings ('+st.gpu.split('|')[1]+', '+['1080p','1440p','4K'][st.res]+', '+st.hz+' Hz): '+rows.map(r=>r[0]+' '+r[1]).join(' | ');
-  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('copied').textContent=t}};
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied';setTimeout(()=>{$('copied').textContent=''},2500)}catch(e){$('copied').textContent=t}};
 go();
 """)

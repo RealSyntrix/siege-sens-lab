@@ -5,14 +5,15 @@ def page(fname, title, desc, body, script, wide=False):
     if wide:
         h = h.replace('<main>', '<main class="wide">')
     out = h + body + FOOT.replace('</body>', '<script>\n{\n' + script + '\n}\n</script>\n</body>')
-    open(os.path.join(D, fname), 'w').write(out)
+    open(os.path.join(D, fname), 'w').write(canon(out, fname))
 
 COMMON_JS = r"""
 const $=id=>document.getElementById(id);
 const K=0.28647889757;
 const cm360=(sens,dpi,unit=0.02)=>360/(sens*unit*K)/dpi*2.54;
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'–';
-const num=id=>parseFloat($(id).value);
+const num=id=>{const v=parseFloat($(id).value);return v>0?v:NaN}; // blank, zero and negative all count as empty
+const saved=()=>{try{const s=JSON.parse(localStorage.getItem('sensLab')||'null');return s&&typeof s==='object'?s:null}catch(e){return null}};
 """
 
 # ---------------- eDPI ----------------
@@ -68,8 +69,8 @@ page('edpi.html', 'Siege eDPI calculator',
 <p>400 and 800 are the most common in Siege, and 1600 is growing. Higher DPI with a lower in-game sens gives slightly smoother tracking, but the difference is small. What matters most is your <span data-u="per">in/360</span>. When you switch DPI, use the tool above so your aim doesn't change.</p>
 <h2>Typical Siege ranges</h2>
 <div class="scroll"><table><thead><tr><th><span data-u="per">in/360</span></th><th>eDPI at 0.02</th><th>Feel</th></tr></thead><tbody>
-<tr><td>Under <span data-cm="25" data-d="0">10</span> <span data-u>in</span></td><td>Over about 6,300</td><td>Fast, wrist aim, aggressive entry</td></tr>
-<tr><td><span data-cm="25" data-d="0">10</span> to <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>About 4,000 to 6,300</td><td>Medium, where most competitive players sit</td></tr>
+<tr><td>Under <span data-cm="25" data-d="0">10</span> <span data-u>in</span></td><td>Over about 6,400</td><td>Fast, wrist aim, aggressive entry</td></tr>
+<tr><td><span data-cm="25" data-d="0">10</span> to <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>About 4,000 to 6,400</td><td>Medium, where most competitive players sit</td></tr>
 <tr><td>Over <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>Under about 4,000</td><td>Slow, arm aim, precise holds</td></tr>
 </tbody></table></div>
 ''',
@@ -86,8 +87,9 @@ function go(){
   const nd=num('newdpi'), exact=s*dpi/nd, r=Math.max(1,Math.round(exact));
   $('o-new').textContent=Number.isFinite(exact)?r:'–';
   $('o-newcm').innerHTML=fmt(U.v(cm360(r,nd,m)))+'<small>'+U.unit+'</small>';
-  $('o-newnote').textContent=Number.isFinite(exact)&&Math.abs(exact-r)>0.05?`The exact match is ${fmt(exact,2)}, but Siege only takes whole numbers. Your feel changes by about ${fmt(Math.abs(r-exact)/exact*100,0)}%.`:'This is an exact match.';
+  $('o-newnote').textContent=!Number.isFinite(exact)?'Fill in your DPI, sens and new DPI to get the matching sens.':r>100?`Siege only goes up to 100, so ${Math.round(nd)} DPI is too low to keep this feel.`:Math.abs(exact-r)>0.05?`The exact match is ${fmt(exact,2)}, but Siege only takes whole numbers. Your feel changes by about ${fmt(Math.abs(r-exact)/exact*100,0)}%.`:'This is an exact match.';
   const c2=cm360(num('sens2'),num('dpi2'),num('mult2')||0.02);
+  if(!Number.isFinite(c)||!Number.isFinite(c2))$('o-cmp').textContent='Fill in both setups with numbers above 0 to compare them.';
   if(Number.isFinite(c)&&Number.isFinite(c2)){
     const diff=(c2-c)/c*100;
     const r=c2/c;
@@ -95,6 +97,7 @@ function go(){
       `They turn at ${fmt(U.v(c2))} ${U.per} and you turn at ${fmt(U.v(c))} ${U.unit}. Their sens is ${r>1?'slower':'faster'}: they move the mouse ${r>1?fmt(r,2)+'× as far as you':'only '+fmt(r*100,0)+'% as far as you'} for the same turn.`;
   }
 }
+{const s=saved();if(s){if(s.dpi>0)$('dpi').value=s.dpi;if(s.hori>0)$('sens').value=s.hori;if(s.unit>0)$('mult').value=s.unit;if(s.dpi===1600)$('newdpi').value=800}} // start from the calculator's settings
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',go));addEventListener('unitchange',go);go();
 """)
 
@@ -153,7 +156,7 @@ page('fov.html', 'Siege FOV converter',
   <div class="g2">
     <div><label for="hfov">Horizontal FOV you want</label><input type="number" id="hfov" value="103" min="40" max="170" step="0.1"></div>
     <div><label for="ar2">Your aspect ratio</label><select id="ar2">
-      <option value="16/9">16:9</option><option value="16/10">16:10</option><option value="4/3">4:3</option><option value="5/4">5:4</option><option value="21/9">21:9</option></select></div>
+      <option value="16/9">16:9</option><option value="16/10">16:10</option><option value="3/2">3:2</option><option value="4/3">4:3</option><option value="5/4">5:4</option><option value="21/9">21:9</option><option value="32/9">32:9</option></select></div>
   </div>
   <div class="actions" id="presets"><button class="btn" data-h="103" data-a="16/9">Valorant (103°)</button><button class="btn" data-h="106.26" data-a="16/9">CS2 at 16:9 (106°)</button><button class="btn" data-h="90" data-a="4/3">CS2 stretched 4:3 (90°)</button></div>
   <div class="reads" style="margin-top:18px">
@@ -230,9 +233,9 @@ page('share.html', 'Siege settings share code',
     <div><label for="dpi">DPI</label><input type="number" id="dpi" value="800" min="50" step="50"></div>
     <div><label for="h">Horizontal sens</label><input type="number" id="h" value="10" min="1"></div>
     <div><label for="v">Vertical sens</label><input type="number" id="v" value="10" min="1"></div>
-    <div><label for="m">Multiplier</label><input type="number" id="m" value="0.02" min="0.001" step="0.001"></div>
+    <div><label for="m">Multiplier</label><input type="number" id="m" value="0.02" min="0.0001" step="0.001"></div>
     <div><label for="fov">FOV</label><input type="number" id="fov" value="90" min="60" max="90"></div>
-    <div><label for="ar">Aspect ratio</label><select id="ar"><option>16:9</option><option>16:10</option><option>4:3</option><option>5:4</option><option>21:9</option></select></div>
+    <div><label for="ar">Aspect ratio</label><select id="ar"><option>16:9</option><option>16:10</option><option>3:2</option><option>4:3</option><option>5:4</option><option>21:9</option><option>32:9</option></select></div>
   </div>
   <label for="mode">ADS mode</label>
   <select id="mode" style="max-width:280px"><option value="S">Standard (one value)</option><option value="A">Advanced (per zoom)</option></select>
@@ -286,7 +289,8 @@ function parse(c){
   const p=String(c).trim().split('-');if(p[0]!=='SSL1'||p.length<8)return null;
   const [dpi,h,v,m,fov]=p.slice(1,6).map(Number);const ar=p[6].replace('x',':');
   const mode=p[7][0],ads=p[7].slice(1).split('_').map(Number);
-  if([dpi,h,v,m,fov].some(x=>!Number.isFinite(x)||x<=0)||!/^[SA]$/.test(mode)||!ads.length||ads.some(x=>!Number.isFinite(x)||x<=0))return null;
+  if(!ok(dpi,LIM.dpi)||!ok(h,LIM.h)||!ok(v,LIM.v)||!ok(m,LIM.m)||!ok(fov,LIM.fov)||!/^[SA]$/.test(mode)||!ads.length||ads.length>4||!ads.every(x=>ok(x,[1,200])))return null;
+  if(![...$('ar').options].some(o=>o.value===ar))return null;
   return{dpi,h,v,m,fov,ar,mode,ads,name:p[8]||''};
 }
 function show(){
@@ -316,6 +320,9 @@ $('copyText').onclick=()=>{const c=build();if(!c)return;const s=parse(c);const a
 document.querySelectorAll('#maker input,#maker select').forEach(i=>i.addEventListener('input',show));
 $('paste').addEventListener('input',e=>view(e.target.value));addEventListener('unitchange',()=>view($('paste').value));
 const q=new URLSearchParams(location.search).get('c');if(q){$('paste').value=q;view(q)}
+// start from the calculator's settings, so your own code is ready right away
+{const s=saved();if(s){const put=(id,v)=>{if(v>0)$(id).value=v};put('dpi',s.dpi);put('h',s.hori);put('v',s.vert);put('m',s.unit);put('fov',s.fov);if([...$('ar').options].some(o=>o.value===s.ar))$('ar').value=s.ar;
+  put('ads',s.base);const sc=s.sc&&typeof s.sc==='object'?s.sc:{};[['a1','1.0x'],['a25','2.5x'],['a35','3.5x'],['a8','8.0x']].forEach(([id,z])=>put(id,sc[z]??s.base));if(Object.keys(sc).length)$('mode').value='A'}}
 show();
 """)
 print('ok')

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siege eDPI calculator | Siege Sens Lab</title>
+<link rel="canonical" href="https://siegesenslab.com/edpi.html">
+<meta property="og:url" content="https://siegesenslab.com/edpi.html">
 <meta name="description" content="Free Rainbow Six Siege eDPI calculator. Work out your eDPI and cm/360, compare with a friend, and keep the same feel when you change DPI.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -105,8 +107,8 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 <p>400 and 800 are the most common in Siege, and 1600 is growing. Higher DPI with a lower in-game sens gives slightly smoother tracking, but the difference is small. What matters most is your <span data-u="per">in/360</span>. When you switch DPI, use the tool above so your aim doesn't change.</p>
 <h2>Typical Siege ranges</h2>
 <div class="scroll"><table><thead><tr><th><span data-u="per">in/360</span></th><th>eDPI at 0.02</th><th>Feel</th></tr></thead><tbody>
-<tr><td>Under <span data-cm="25" data-d="0">10</span> <span data-u>in</span></td><td>Over about 6,300</td><td>Fast, wrist aim, aggressive entry</td></tr>
-<tr><td><span data-cm="25" data-d="0">10</span> to <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>About 4,000 to 6,300</td><td>Medium, where most competitive players sit</td></tr>
+<tr><td>Under <span data-cm="25" data-d="0">10</span> <span data-u>in</span></td><td>Over about 6,400</td><td>Fast, wrist aim, aggressive entry</td></tr>
+<tr><td><span data-cm="25" data-d="0">10</span> to <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>About 4,000 to 6,400</td><td>Medium, where most competitive players sit</td></tr>
 <tr><td>Over <span data-cm="40" data-d="0">16</span> <span data-u>in</span></td><td>Under about 4,000</td><td>Slow, arm aim, precise holds</td></tr>
 </tbody></table></div>
 </main>
@@ -118,7 +120,8 @@ const $=id=>document.getElementById(id);
 const K=0.28647889757;
 const cm360=(sens,dpi,unit=0.02)=>360/(sens*unit*K)/dpi*2.54;
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'–';
-const num=id=>parseFloat($(id).value);
+const num=id=>{const v=parseFloat($(id).value);return v>0?v:NaN}; // blank, zero and negative all count as empty
+const saved=()=>{try{const s=JSON.parse(localStorage.getItem('sensLab')||'null');return s&&typeof s==='object'?s:null}catch(e){return null}};
 
 const band=c=>c<25?'Fast':c<=40?'Medium':'Slow';
 function go(){
@@ -132,8 +135,9 @@ function go(){
   const nd=num('newdpi'), exact=s*dpi/nd, r=Math.max(1,Math.round(exact));
   $('o-new').textContent=Number.isFinite(exact)?r:'–';
   $('o-newcm').innerHTML=fmt(U.v(cm360(r,nd,m)))+'<small>'+U.unit+'</small>';
-  $('o-newnote').textContent=Number.isFinite(exact)&&Math.abs(exact-r)>0.05?`The exact match is ${fmt(exact,2)}, but Siege only takes whole numbers. Your feel changes by about ${fmt(Math.abs(r-exact)/exact*100,0)}%.`:'This is an exact match.';
+  $('o-newnote').textContent=!Number.isFinite(exact)?'Fill in your DPI, sens and new DPI to get the matching sens.':r>100?`Siege only goes up to 100, so ${Math.round(nd)} DPI is too low to keep this feel.`:Math.abs(exact-r)>0.05?`The exact match is ${fmt(exact,2)}, but Siege only takes whole numbers. Your feel changes by about ${fmt(Math.abs(r-exact)/exact*100,0)}%.`:'This is an exact match.';
   const c2=cm360(num('sens2'),num('dpi2'),num('mult2')||0.02);
+  if(!Number.isFinite(c)||!Number.isFinite(c2))$('o-cmp').textContent='Fill in both setups with numbers above 0 to compare them.';
   if(Number.isFinite(c)&&Number.isFinite(c2)){
     const diff=(c2-c)/c*100;
     const r=c2/c;
@@ -141,6 +145,7 @@ function go(){
       `They turn at ${fmt(U.v(c2))} ${U.per} and you turn at ${fmt(U.v(c))} ${U.unit}. Their sens is ${r>1?'slower':'faster'}: they move the mouse ${r>1?fmt(r,2)+'× as far as you':'only '+fmt(r*100,0)+'% as far as you'} for the same turn.`;
   }
 }
+{const s=saved();if(s){if(s.dpi>0)$('dpi').value=s.dpi;if(s.hori>0)$('sens').value=s.hori;if(s.unit>0)$('mult').value=s.unit;if(s.dpi===1600)$('newdpi').value=800}} // start from the calculator's settings
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',go));addEventListener('unitchange',go);go();
 
 }
