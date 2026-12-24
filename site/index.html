@@ -292,7 +292,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
 {
 const $=id=>document.getElementById(id);
 const K=0.28647889757; // deg per count per (sens×unit)
-const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{},fov:90,ar:'16:9',mon:'16:9',lb:0};
+const S={dpi:800,hori:10,vert:10,unit:0.02,base:50,pad:45,sc:{},fov:90,ar:'16:9',mon:'16:9',lb:0,vmode:'match'};
 // zoom levels currently in Siege's ADS menu
 const SCOPES=['1.0x','2.5x','3.5x','8.0x'];
 // How much higher players run magnified sights than their 1.0x. Fitted to the pro list: 169 of 172 pros run 2.5x higher,
@@ -532,7 +532,7 @@ const aimOK=matchMedia('(pointer:fine)').matches&&'requestPointerLock' in Elemen
 let lastTest=null;
 const A={on:false,state:'off'};
 const cv=$('aimc'),ctx=cv.getContext('2d');
-const TR=0.22,TRM=0.13,WALL=10,EYE=1.6,TIMEOUT=5000;
+const TR=0.22,TRM=0.13,WALL=10,EYE=1.6,TIMEOUT=5000,ROOM=18,RH=11,PLO=-7,PHI=32; // ROOM/RH: size of the open range drawn around you. PLO/PHI: lowest and highest a target can sit (degrees)
 // 8 flicks (big moves) and 6 micro adjustments (small corrections onto a head just off your crosshair)
 const TPLAN='ffmfmfmfmfmfmf'.split(''),DPLAN='ffmffmfmffmffmfmffmf'.split(''); // daily challenge: 20 targets
 let PLAN=TPLAN,TOTAL=PLAN.length;
@@ -555,7 +555,7 @@ function setRate(){
   // Same value = same on-screen speed in Siege, but players want magnified sights faster than that
   // (they still turn at the same real-world distances). Scaling by 1/zRatio makes the test land where players do.
   const gain=A.z?(g.cur/50)*(A.fov/A.baseFov)/zRatio(g.key==='std'?'1':g.key):1;
-  A.rate=hip*S.unit*K*gain;A.vrate=A.rate*S.vert/S.hori;
+  A.rate=hip*S.unit*K*gain;A.vrate=A.rate*(S.vmode==='own'?S.vert/S.hori:1); // vertical: same as horizontal, or the player's own vertical/horizontal ratio
 }
 const rateCm=()=>360/A.rate/S.dpi*2.54;
 function aimOpen(){
@@ -587,6 +587,8 @@ function hud(){
   $('aimhud').textContent=A.z?`${n} · ${A.stage.label} ${A.sens} · Hipfire ${A.hip} · ${dm}`:`${n} · Sens ${A.sens} · ${dm} · ${fmt(U.v(rateCm()))} ${U.per}`;
   $('aimhud2').textContent='Esc to pause';
 }
+const vsel=()=>`<div class="vsel" role="group" aria-label="Vertical sens"><span>Vertical sens</span><button type="button" data-v="match" aria-pressed="${S.vmode!=='own'}">Same as horizontal</button><button type="button" data-v="own" aria-pressed="${S.vmode==='own'}">My vertical (${S.vert})</button></div>`;
+function vbind(box){const bs=box.querySelectorAll('.vsel button');bs.forEach(b=>b.onclick=()=>{S.vmode=b.dataset.v;save();setRate();bs.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===S.vmode)))})}
 function screen(kind){
   A.state=kind;const box=$('aimbox'),mult=isDef()?'':` with a <b>${S.unit}</b> multiplier`;
   $('aimscr').hidden=kind==='run';
@@ -594,24 +596,27 @@ function screen(kind){
   if(kind==='intro'&&A.mode==='daily'){
     box.innerHTML=`<h2>Daily aim challenge</h2>
       <p>20 targets, the same for everyone today, at your own sens: <b>${A.sens}</b> at <b>${S.dpi} DPI</b>${mult}. Each hit scores 100, plus up to 200 more the faster you hit it. A miss or a timeout scores nothing.</p>
+      <p>Targets float all around the range, so you'll snap up, down and diagonally, not just left and right.</p>
+      ${vsel()}
       <p style="font-size:14px">Display: <b>${dispTxt()}</b>. Your best score today counts, so you can play as many times as you like. Resets at midnight UTC (7 PM Eastern).</p>
       <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
-    $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
+    vbind(box);$('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
   }
   if(kind==='intro'){
     const zl=A.stage.key==='std'?'1.0x':A.stage.key;
     box.innerHTML=A.z?`<h2>ADS aim test</h2>
       <p>Testing <b>${A.stage.label}</b> at <b>${A.sens}</b>, with hipfire locked at <b>${A.hip}</b> and <b>${S.dpi} DPI</b>${mult}. You're aiming down a ${zl} sight, zoomed and scaled the way Siege's ADS works.</p>
-      <p>A head pops up in your sight. Flick to it in one quick motion and click. Don't slow down to be careful. Some heads pop up just off your crosshair. Adjust onto those with one small, clean move, the way you'd fix crosshair placement in a fight. ${TOTAL} targets. There's no recoil here, so give it a quick check in T-Hunt after.</p>`
+      <p>A target pops up somewhere in your sight, above, below or to the side. Flick to it in one quick motion and click. Don't slow down to be careful. Some heads pop up just off your crosshair. Adjust onto those with one small, clean move, the way you'd fix crosshair placement in a fight. ${TOTAL} targets. There's no recoil here, so give it a quick check in T-Hunt after.</p>`
     :`<h2>Aim test</h2>
       <p>Testing <b>${A.sens}</b> horizontal sens at <b>${S.dpi} DPI</b>${mult}. That's <b>${fmt(U.v(rateCm()))} ${U.per}</b>, exactly how it turns in Siege.</p>
-      <p>A target pops up to the side. Flick to it in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. Some heads pop up just off your crosshair. Adjust onto those with one small, clean move. ${TOTAL} targets.</p>`;
+      <p>Targets float all around the range, like Siege's shooting range: high, low, left, right and diagonal. Flick to each one in one quick motion and click. Don't slow down to be careful, flick the way you would in a gunfight. Some heads pop up just off your crosshair. Adjust onto those with one small, clean move. ${TOTAL} targets.</p>`;
     box.innerHTML+=`
       <p style="font-size:14px">Display: <b>${dispTxt()}</b>. Change aspect ratio and letterbox under Display in the Calculator tab.</p>
+      ${vsel()}
       <label for="aimfov">Your Siege FOV <span class="hint">· 60 to 90</span></label><input type="number" id="aimfov" min="60" max="90" step="1" value="${A.baseFov}">
       <p style="font-size:14px;margin-top:12px">For accurate results, turn off mouse acceleration (on Windows, untick "Enhance pointer precision").</p>
       <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
-    $('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.baseFov=v;setFov(v);setRate()}};
+    vbind(box);$('aimfov').oninput=e=>{const v=parseFloat(e.target.value);if(v>=60&&v<=90){A.baseFov=v;setFov(v);setRate()}};
     $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
   }
   if(kind==='paused'){
@@ -667,18 +672,24 @@ document.addEventListener('pointerlockchange',()=>{
 });
 document.addEventListener('keydown',e=>{if(A.on&&e.key==='Escape'&&!locked()&&A.state!=='run')aimClose()});
 
+// put a target dyaw/dp degrees from where you're aiming. If that's too high or low, flip it to the other side vertically
+function place(dyaw,dp){let p=A.pitch+dp;if(p>PHI||p<PLO)p=A.pitch-dp;return{yaw:wrap(A.yaw+dyaw),pitch:Math.max(PLO,Math.min(PHI,p))}}
 function spawn(){
-  // hipfire: targets can be off screen. ADS: inside the sight, scaled to the zoom so they look like far-away heads
-  const rnd=A.rng||Math.random,h=hfov()/2,sc=A.z?A.fov/A.baseFov:1,side=rnd()<.5?-1:1;
-  let off;
-  if(A.z){const reach=A.z>1?Math.min(h,deg(Math.atan(Math.tan(rad(A.fov)/2)*0.9))):h;off=reach*(0.3+rnd()*0.55)*side}
-  else{const maxOff=A.mode==='daily'?45:Math.max(20,Math.min(70,h*0.8));off=(15+rnd()*(maxOff-15))*side}
-  const dy=-0.15+rnd()*0.55; // head height around eye level
-  const now=performance.now(),kind=PLAN[A.trials.length]||'f';
-  if(kind==='m'){ // a smaller head a few degrees off wherever you're aiming now
-    const mag=(1.2+rnd()*2.6)*sc,ang=(rnd()<.5?0:Math.PI)+(rnd()-.5)*1.2;
-    A.t={kind,yaw:wrap(A.yaw+mag*Math.cos(ang)),pitch:Math.max(-30,Math.min(30,A.pitch+mag*Math.sin(ang))),r:deg(Math.atan(TRM/WALL))*sc,born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
-  }else A.t={kind,yaw:wrap(A.yaw+off),pitch:deg(Math.atan2(dy,WALL))*sc,r:deg(Math.atan(TR/WALL))*sc,born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
+  // targets come from any direction: up, down, sideways and diagonal. Hipfire: can be off screen. ADS: inside the sight
+  const rnd=A.rng||Math.random,h=hfov()/2,sc=A.z?A.fov/A.baseFov:1,ang=rnd()*Math.PI*2,c=Math.cos(ang),sn=Math.sin(ang);
+  const now=performance.now(),kind=PLAN[A.trials.length]||'f';let pos,r;
+  if(kind==='m'){ // a smaller target a few degrees off wherever you're aiming now
+    const mag=(1.2+rnd()*2.6)*sc;pos=place(mag*c,mag*sn);r=deg(Math.atan(TRM/WALL))*sc;
+  }else if(A.z){
+    const reach=A.z>1?Math.min(h,deg(Math.atan(Math.tan(rad(A.fov)/2)*0.9))):h,m=reach*(0.3+rnd()*0.55);
+    pos=place(m*c,m*sn*0.8);r=deg(Math.atan(TR/WALL))*sc;
+  }else{
+    const maxOff=A.mode==='daily'?45:Math.max(20,Math.min(70,h*0.8)),m=15+rnd()*(maxOff-15);
+    // vertical reach is smaller than sideways (a range has a floor and a ceiling), but every flick has some height to it
+    let dy=m*c,dp=m*sn*0.55;const len=Math.hypot(dy,dp);if(len<12){dy*=12/len;dp*=12/len}
+    pos=place(dy,dp);r=deg(Math.atan(TR/WALL));
+  }
+  A.t={kind,yaw:pos.yaw,pitch:pos.pitch,r,born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
   hud();
 }
 document.addEventListener('mousemove',e=>{
@@ -690,15 +701,17 @@ document.addEventListener('mousemove',e=>{
 });
 cv.addEventListener('mousedown',e=>{
   if(e.button!==0||A.state!=='run'||!locked()||!A.t)return;
-  const t=A.t,hit=Math.hypot(wrap(A.yaw-t.yaw),A.pitch-t.pitch)<=t.r*1.15;
+  const t=A.t,hit=angDist(A.yaw,A.pitch,t.yaw,t.pitch)<=t.r*1.15;
   const r=analyze(t);r.hit=hit;r.ms=Math.round(performance.now()-t.born);A.trials.push(r);A.flash={hit,until:performance.now()+180};A.t=null;
   const nextM=PLAN[A.trials.length]==='m';
   if(A.trials.length>=TOTAL){document.exitPointerLock();screen('result')}else setTimeout(()=>{if(A.on&&A.state==='run'&&!A.t)spawn()},nextM?220:320);
 });
+// real angle between two aim directions (yaw/pitch in degrees)
+function angDist(y1,p1,y2,p2){const a=rad(p1),b=rad(p2);return deg(Math.acos(Math.min(1,Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(rad(wrap(y1-y2))))))}
 // find where the first fast movement stopped, measured along the line to the target
 function analyze(t){
-  const s=t.s,s0=s[0],dx=wrap(t.yaw-s0.y),dz=t.pitch-s0.p,D=Math.hypot(dx,dz),ux=dx/D,uz=dz/D;
-  const P=s.map(q=>({t:q.t,p:wrap(q.y-s0.y)*ux+(q.p-s0.p)*uz}));
+  const s=t.s,s0=s[0],cy=Math.cos(rad((t.pitch+s0.p)/2)),dx=wrap(t.yaw-s0.y)*cy,dz=t.pitch-s0.p,D=Math.hypot(dx,dz),ux=dx/D,uz=dz/D; // yaw scaled so up/down and sideways count the same
+  const P=s.map(q=>({t:q.t,p:wrap(q.y-s0.y)*cy*ux+(q.p-s0.p)*uz}));
   const j=P.findIndex(q=>q.p>=0.5*D);
   let settle,k=P.length-1;
   if(j<0)settle=Math.max(...P.map(q=>q.p));
@@ -760,29 +773,36 @@ function draw(){
   const C1=Math.cos(cyw),S1=Math.sin(cyw),C2=Math.cos(cp),S2=Math.sin(cp);
   const proj=(x,y,z)=>{y-=EYE;const X=x*C1-z*S1,Z=x*S1+z*C1,Y=y*C2-Z*S2,Z2=y*S2+Z*C2;return Z2<0.05?null:[cx+fx*X/Z2,cy-fy*Y/Z2,Z2]};
   const hy=cy+fy*Math.tan(cp);
-  ctx.fillStyle='#1b2a36';ctx.fillRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,hy-fy*2,0,hy);sky.addColorStop(0,'#0e1820');sky.addColorStop(1,'#1d2d3a');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#0b1218';ctx.fillRect(0,hy,W,H-hy);
   // floor spokes
   ctx.strokeStyle='rgba(159,177,191,.12)';ctx.lineWidth=1;
-  for(let a=0;a<360;a+=15){const s=Math.sin(rad(a)),c=Math.cos(rad(a)),p1=proj(s*1.5,0,c*1.5),p2=proj(s*WALL,0,c*WALL);if(p1&&p2){ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke()}}
+  for(let a=0;a<360;a+=15){const s=Math.sin(rad(a)),c=Math.cos(rad(a)),p1=proj(s*1.5,0,c*1.5),p2=proj(s*ROOM,0,c*ROOM);if(p1&&p2){ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke()}}
   // wall panels
   for(let a=0;a<360;a+=10){
-    const a1=rad(a),a2=rad(a+10),q=[proj(Math.sin(a1)*WALL,0,Math.cos(a1)*WALL),proj(Math.sin(a2)*WALL,0,Math.cos(a2)*WALL),proj(Math.sin(a2)*WALL,4,Math.cos(a2)*WALL),proj(Math.sin(a1)*WALL,4,Math.cos(a1)*WALL)];
+    const a1=rad(a),a2=rad(a+10),q=[proj(Math.sin(a1)*ROOM,0,Math.cos(a1)*ROOM),proj(Math.sin(a2)*ROOM,0,Math.cos(a2)*ROOM),proj(Math.sin(a2)*ROOM,RH,Math.cos(a2)*ROOM),proj(Math.sin(a1)*ROOM,RH,Math.cos(a1)*ROOM)];
     if(q.some(x=>!x))continue;
     ctx.fillStyle=(a/10)%2?'#24384a':'#2c4357';ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();
     if(a%90===0){ctx.strokeStyle='rgba(232,53,42,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);ctx.lineTo(q[3][0],q[3][1]);ctx.stroke()}
-    const e1=proj(Math.sin(a1)*WALL,EYE,Math.cos(a1)*WALL),e2=proj(Math.sin(a2)*WALL,EYE,Math.cos(a2)*WALL);
+    const e1=proj(Math.sin(a1)*ROOM,EYE,Math.cos(a1)*ROOM),e2=proj(Math.sin(a2)*ROOM,EYE,Math.cos(a2)*ROOM);
     if(e1&&e2){ctx.strokeStyle='rgba(238,243,247,.12)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e1[0],e1[1]);ctx.lineTo(e2[0],e2[1]);ctx.stroke()}
   }
   // target
   const d=Math.min(2,devicePixelRatio||1);
-  if(A.t){
-    const ta=rad(A.t.yaw),R=WALL*0.95,ty=EYE+R*Math.tan(rad(A.t.pitch)),p=proj(Math.sin(ta)*R,ty,Math.cos(ta)*R);
-    if(p&&p[0]>L&&p[0]<L+vw&&p[1]>T&&p[1]<T+vh){const tr=Math.tan(rad(A.t.r)),ry=Math.max(4,fy*tr),rx=Math.max(4,fx*tr);
-      ctx.fillStyle='#e8352a';ctx.beginPath();ctx.ellipse(p[0],p[1],rx,ry,0,0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle='#fff';ctx.lineWidth=2*d;ctx.beginPath();ctx.ellipse(p[0],p[1],rx*0.45,ry*0.45,0,0,Math.PI*2);ctx.stroke();
-    }else{const side=wrap(A.t.yaw-A.yaw)>0?1:-1,x=side>0?L+vw-30*d:L+30*d;
-      ctx.fillStyle='#e8352a';ctx.beginPath();ctx.moveTo(x+side*14*d,cy);ctx.lineTo(x-side*8*d,cy-14*d);ctx.lineTo(x-side*8*d,cy+14*d);ctx.closePath();ctx.fill()}
+  if(A.t){ // a floating ball, like the targets in Siege's shooting range, with a shadow on the floor under it
+    const ta=rad(A.t.yaw),R=WALL*0.95,sx=Math.sin(ta)*R,sz=Math.cos(ta)*R,ty=EYE+R*Math.tan(rad(A.t.pitch)),p=proj(sx,ty,sz);
+    if(p&&p[0]>L&&p[0]<L+vw&&p[1]>T&&p[1]<T+vh){
+      const rr=R/Math.cos(rad(A.t.pitch))*Math.tan(rad(A.t.r)),rx=Math.max(4,fx*rr/p[2]),ry=Math.max(4,fy*rr/p[2]),sh=proj(sx,0.01,sz);
+      if(sh&&ty>0.4){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(sh[0],sh[1],rx*0.9,ry*0.25,0,0,Math.PI*2);ctx.fill()}
+      const g=ctx.createRadialGradient(p[0]-rx*0.35,p[1]-ry*0.35,Math.min(rx,ry)*0.1,p[0],p[1],Math.max(rx,ry));
+      g.addColorStop(0,'#ff8a7a');g.addColorStop(0.45,'#e8352a');g.addColorStop(1,'#7a140e');
+      ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(p[0],p[1],rx,ry,0,0,Math.PI*2);ctx.fill();
+    }else{ // off screen: an arrow on the edge pointing the way to turn, up and down included
+      let vx=wrap(A.t.yaw-A.yaw)*Math.cos(rad(A.pitch)),vy=-(A.t.pitch-A.pitch);const n=Math.hypot(vx,vy)||1;vx/=n;vy/=n;
+      const m=34*d,ex=vw/2-m,ey=vh/2-m,k=Math.min(ex/Math.max(1e-6,Math.abs(vx)),ey/Math.max(1e-6,Math.abs(vy))),ax=cx+vx*k,ay=cy+vy*k,an=Math.atan2(vy,vx);
+      ctx.save();ctx.translate(ax,ay);ctx.rotate(an);ctx.fillStyle='#e8352a';ctx.beginPath();ctx.moveTo(14*d,0);ctx.lineTo(-8*d,-14*d);ctx.lineTo(-8*d,14*d);ctx.closePath();ctx.fill();ctx.restore();
+    }
   }
   if(A.lb){ctx.fillStyle='#000';ctx.fillRect(0,0,L,H);ctx.fillRect(L+vw,0,W-L-vw,H);ctx.fillRect(0,0,W,T);ctx.fillRect(0,T+vh,W,H-T-vh)}
   const fl=A.flash&&performance.now()<A.flash.until,fc=fl?(A.flash.hit?'#9be59b':'#ff8a80'):null;

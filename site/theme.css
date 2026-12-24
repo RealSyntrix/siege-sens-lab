@@ -111,3 +111,8 @@ footer .tipl,.sitefoot .tipl{color:var(--red)!important;font-weight:600}
 .dl .scroll{flex:1 1 380px;min-width:0}
 .dl tr.me td{color:var(--red)}
 .dl th.n{text-align:right}
+/* aim test: vertical sens choice */
+.vsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.vsel span{font-size:14px;color:var(--mute);margin-right:4px}
+.vsel button{font:inherit;font-size:14px;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.vsel button[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
