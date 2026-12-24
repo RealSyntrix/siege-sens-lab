@@ -532,7 +532,7 @@ const aimOK=matchMedia('(pointer:fine)').matches&&'requestPointerLock' in Elemen
 let lastTest=null;
 const A={on:false,state:'off'};
 const cv=$('aimc'),ctx=cv.getContext('2d');
-const TR=0.22,TRM=0.13,WALL=10,EYE=1.6,TIMEOUT=5000,ROOM=18,RH=11,PLO=-7,PHI=32; // ROOM/RH: size of the open range drawn around you. PLO/PHI: lowest and highest a target can sit (degrees)
+const TR=0.22,TRM=0.13,WALL=10,EYE=1.6,TIMEOUT=5000,ROOM=10.6,RH=5,PLO=-7,PHI=14; // ROOM/RH: the range's walls. PLO/PHI: lowest and highest a target can sit (degrees), keeping it in front of the wall, under the top and above the floor
 // 8 flicks (big moves) and 6 micro adjustments (small corrections onto a head just off your crosshair)
 const TPLAN='ffmfmfmfmfmfmf'.split(''),DPLAN='ffmffmfmffmffmfmffmf'.split(''); // daily challenge: 20 targets
 let PLAN=TPLAN,TOTAL=PLAN.length;
@@ -686,7 +686,7 @@ function spawn(){
   }else{
     const maxOff=A.mode==='daily'?45:Math.max(20,Math.min(70,h*0.8)),m=15+rnd()*(maxOff-15);
     // vertical reach is smaller than sideways (a range has a floor and a ceiling), but every flick has some height to it
-    let dy=m*c,dp=m*sn*0.55;const len=Math.hypot(dy,dp);if(len<12){dy*=12/len;dp*=12/len}
+    let dy=m*c,dp=m*sn*0.4;const len=Math.hypot(dy,dp);if(len<12){dy*=12/len;dp*=12/len}
     pos=place(dy,dp);r=deg(Math.atan(TR/WALL));
   }
   A.t={kind,yaw:pos.yaw,pitch:pos.pitch,r,born:now,s:[{t:now,y:A.yaw,p:A.pitch}]};
