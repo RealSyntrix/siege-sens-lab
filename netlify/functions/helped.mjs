@@ -32,7 +32,9 @@ async function total(store, force = false) {
 }
 
 export default async (req, context) => {
-  const store = getStore({ name: 'stats', consistency: 'strong' });
+  // preview deploys count into their own store, so testing never changes the real number
+  const ctx = context?.deploy?.context || 'production';
+  const store = getStore({ name: ctx === 'production' ? 'stats' : `stats-${ctx}`, consistency: 'strong' });
 
   if (req.method === 'GET') return json({ count: START + (await total(store)) }, 200, 'public, max-age=60');
   if (req.method !== 'POST') return json({ error: 'method not allowed' }, 405);
