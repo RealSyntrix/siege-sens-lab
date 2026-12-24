@@ -136,3 +136,5 @@ footer .tipl,.sitefoot .tipl{color:var(--red)!important;font-weight:600}
 .dl td:nth-child(2){overflow-wrap:anywhere;min-width:7ch}
 .dl-go p{margin:0}
 @media(max-width:520px){.dl td,.dl th{padding-inline:4px}}
+/* the players-helped number loads a moment later: keep its spot, so nothing jumps when it arrives */
+#helped{order:9}#helped[hidden]{display:block!important;visibility:hidden}
