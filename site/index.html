@@ -273,6 +273,15 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
       <div class="scroll"><table><thead><tr><th class="n">#</th><th>Player</th><th class="n">Score</th><th class="n">Hits</th><th class="n">Avg</th></tr></thead><tbody id="lbrows"><tr><td colspan="5" class="mute">Loading today's scores…</td></tr></tbody></table></div>
     </div>
   </section>
+  <section class="practice" id="practice" aria-labelledby="pracH" style="margin-top:48px">
+    <h2 id="pracH">Aim practice</h2>
+    <p class="mute" style="margin:0 0 14px">Two more drills at your own sens. Your best scores are saved on this device.</p>
+    <div class="prac">
+      <div class="pcard"><h3>Tracking</h3><p>Keep your crosshair on a strafing target for 30 seconds, like holding on a player crossing a doorway. Scored on how long you stay on it.</p><p class="lab" id="pbest-track"></p><button class="btn primary pgo" id="trackgo" type="button">Start tracking</button></div>
+      <div class="pcard"><h3>Peek</h3><p>20 targets peek out from cover for under a second, then duck back. Snap to each one and click before it's gone.</p><p class="lab" id="pbest-peek"></p><button class="btn primary pgo" id="peekgo" type="button">Start peek drill</button></div>
+    </div>
+    <p class="lab" id="pracnote" hidden>The drills need a mouse on a computer.</p>
+  </section>
   <section class="toolsec" aria-labelledby="toolsh" style="margin-top:48px">
     <h2 id="toolsh">Every tool for your aim</h2>
     <div class="tools">
@@ -471,6 +480,8 @@ function lbShow(d){
 }
 addEventListener('DOMContentLoaded',()=>{ // after the aim test code below is set up
   if(aimOK)$('dailygo').onclick=dailyOpen;else{$('dailygo').hidden=true;$('dailynote').hidden=false}
+  if(aimOK){$('trackgo').onclick=()=>practiceOpen('track');$('peekgo').onclick=()=>practiceOpen('peek')}else{document.querySelectorAll('.pgo').forEach(b=>b.hidden=true);$('pracnote').hidden=false}
+  showBests();
   fetch('/api/leaderboard').then(r=>r.ok?r.json():null).then(d=>d?lbShow(d):Promise.reject()).catch(()=>{$('lbrows').innerHTML='<tr><td colspan="5" class="mute">The leaderboard is taking a break. Try again later.</td></tr>'});
 });
 fetch('/api/helped').then(r=>r.ok?r.json():null).then(d=>d&&showHelped(d.count)).catch(()=>{});
@@ -564,6 +575,19 @@ function aimOpen(){
   Object.assign(A,{on:true,mode:'test',rng:Math.random,stage:g,baseFov:fovC(),ar:gAR(),lb:S.lb,yaw:0,pitch:0,trials:[],t:null});setRate();
   $('aim').hidden=false;document.body.style.overflow='hidden';size();screen('intro');requestAnimationFrame(loop);
 }
+// practice drills: tracking (30 s on a strafing target) and peek (20 targets that pop out from cover)
+const TRACK_S=30,PEEK_N=20,PEEK_LIFE=900,PEEK_SLIDE=110;
+function getBest(m){try{return JSON.parse(localStorage.getItem('sslBest_'+m)||'null')}catch(e){return null}}
+function setBest(m,v){try{localStorage.setItem('sslBest_'+m,JSON.stringify(v))}catch(e){}}
+function showBests(){const t=getBest('track'),p=getBest('peek');
+  $('pbest-track').textContent=t?`Your best: ${t.pct}% on target`:'';
+  $('pbest-peek').textContent=p?`Your best: ${p.score.toLocaleString()} (${p.hits}/${PEEK_N} hit)`:''}
+function practiceOpen(mode){
+  if(!aimOK)return;
+  PLAN=mode==='peek'?Array(PEEK_N).fill('p'):['t'];TOTAL=PLAN.length;
+  Object.assign(A,{on:true,mode,rng:Math.random,stage:{key:'hip',cur:S.hori,label:'Hipfire'},baseFov:fovC(),ar:gAR(),lb:S.lb,yaw:0,pitch:0,trials:[],t:null,onT:0,runT:0,last:0,hudT:0});setRate();
+  $('aim').hidden=false;document.body.style.overflow='hidden';size();screen('intro');requestAnimationFrame(loop);
+}
 function dailyOpen(){
   if(!aimOK)return;
   PLAN=DPLAN;TOTAL=PLAN.length;
@@ -583,6 +607,9 @@ function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(inne
 addEventListener('resize',()=>{if(A.on)size()});
 
 function hud(){
+  if(A.mode==='track'){const left=Math.max(0,Math.ceil(TRACK_S-A.runT)),pc=A.runT>0?Math.round(A.onT/A.runT*100):0;
+    $('aimhud').textContent=`Tracking · ${left} s left · ${pc}% on target · Sens ${A.sens} · ${S.dpi} DPI`;$('aimhud2').textContent='Esc to pause';return}
+  if(A.mode==='peek'){const i=Math.min(TOTAL,A.trials.length+1);$('aimhud').textContent=`Peek · target ${i} of ${TOTAL} · Sens ${A.sens} · ${S.dpi} DPI`;$('aimhud2').textContent='Esc to pause';return}
   const i=Math.min(TOTAL,A.trials.length+1),n=`${PLAN[i-1]==='m'?'Micro':'Flick'} · target ${i} of ${TOTAL}`,dm=`${S.dpi} DPI${isDef()?'':' · ×'+S.unit}`;
   $('aimhud').textContent=A.z?`${n} · ${A.stage.label} ${A.sens} · Hipfire ${A.hip} · ${dm}`:`${n} · Sens ${A.sens} · ${dm} · ${fmt(U.v(rateCm()))} ${U.per}`;
   $('aimhud2').textContent='Esc to pause';
@@ -593,6 +620,32 @@ function screen(kind){
   A.state=kind;const box=$('aimbox'),mult=isDef()?'':` with a <b>${S.unit}</b> multiplier`;
   $('aimscr').hidden=kind==='run';
   if(kind==='run'){hud();return}
+  if(kind==='intro'&&(A.mode==='track'||A.mode==='peek')){
+    box.innerHTML=(A.mode==='track'?`<h2>Tracking</h2>
+      <p>A target strafes around the range for ${TRACK_S} seconds, changing direction like a player would. Keep your crosshair on it the whole time. No clicking, just follow it. Your score is how much of the time you stayed on target.</p>`
+      :`<h2>Peek drill</h2>
+      <p>${PEEK_N} targets peek out from behind cover for under a second, then duck back. Snap to each one and click before it hides. Faster hits score more, up to 300 each.</p>`)+`
+      <p style="font-size:14px">Sens <b>${A.sens}</b> at <b>${S.dpi} DPI</b>${mult}. Display: <b>${dispTxt()}</b>.</p>
+      ${vsel()}
+      <div class="actions"><button class="btn primary" id="aimgo">Click to start</button><button class="btn" id="aimx">Cancel</button></div>`;
+    vbind(box);$('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
+  }
+  if(kind==='result'&&A.mode==='track'){
+    const pc=Math.round(A.onT/Math.max(0.001,A.runT)*100),b=getBest('track'),nb=!b||pc>b.pct;if(nb)setBest('track',{pct:pc});showBests();
+    box.innerHTML=`<h2>${pc}% on target</h2>
+      <p>You stayed on the target for ${fmt(A.onT)} of ${TRACK_S} seconds.${nb?' <b>New best!</b>':` Your best is ${b.pct}%.`}</p>
+      <p style="font-size:14px">Losing it when it changes direction usually means your sens is a little fast for tracking. Falling behind on long strafes usually means it's a little slow.</p>
+      <div class="actions"><button class="btn primary" id="aimre">Play again</button><button class="btn" id="aimx">Close</button></div>`;
+    $('aimre').onclick=()=>{Object.assign(A,{trials:[],t:null,onT:0,runT:0,last:0,yaw:0,pitch:0});screen('intro')};$('aimx').onclick=aimClose;return;
+  }
+  if(kind==='result'&&A.mode==='peek'){
+    const ms=A.trials.map(x=>x.hit?x.ms:null),score=ms.reduce((a,x)=>a+pts(x),0),hits=ms.filter(x=>x!=null),avg=hits.length?Math.round(hits.reduce((a,x)=>a+x,0)/hits.length):null;
+    const b=getBest('peek'),nb=!b||score>b.score;if(nb)setBest('peek',{score,hits:hits.length});showBests();
+    box.innerHTML=`<h2>Score: ${score.toLocaleString()}</h2>
+      <p>${hits.length} of ${TOTAL} hit${avg?` · ${(avg/1000).toFixed(2)} s average reaction`:''}.${nb?' <b>New best!</b>':` Your best is ${b.score.toLocaleString()}.`}</p>
+      <div class="actions"><button class="btn primary" id="aimre">Play again</button><button class="btn" id="aimx">Close</button></div>`;
+    $('aimre').onclick=()=>{Object.assign(A,{trials:[],t:null,yaw:0,pitch:0});screen('intro')};$('aimx').onclick=aimClose;return;
+  }
   if(kind==='intro'&&A.mode==='daily'){
     box.innerHTML=`<h2>Daily aim challenge</h2>
       <p>20 targets, the same for everyone today, at your own sens: <b>${A.sens}</b> at <b>${S.dpi} DPI</b>${mult}. Each hit scores 100, plus up to 200 more the faster you hit it. A miss or a timeout scores nothing.</p>
@@ -620,7 +673,7 @@ function screen(kind){
     $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
   }
   if(kind==='paused'){
-    box.innerHTML=`<h2>Paused</h2><p>${A.trials.length} of ${TOTAL} targets done.</p>
+    box.innerHTML=`<h2>Paused</h2><p>${A.mode==='track'?`${Math.max(0,Math.ceil(TRACK_S-A.runT))} seconds left.`:`${A.trials.length} of ${TOTAL} targets done.`}</p>
       <div class="actions"><button class="btn primary" id="aimgo">Resume</button><button class="btn" id="aimx">Quit test</button></div>`;
     $('aimgo').onclick=lock;$('aimx').onclick=aimClose;return;
   }
@@ -674,7 +727,17 @@ document.addEventListener('keydown',e=>{if(A.on&&e.key==='Escape'&&!locked()&&A.
 
 // put a target dyaw/dp degrees from where you're aiming. If that's too high or low, flip it to the other side vertically
 function place(dyaw,dp){let p=A.pitch+dp;if(p>PHI||p<PLO)p=A.pitch-dp;return{yaw:wrap(A.yaw+dyaw),pitch:Math.max(PLO,Math.min(PHI,p))}}
+function spawnPractice(){
+  const rnd=Math.random,now=performance.now();
+  if(A.mode==='track'){ // starts right on your crosshair, then strafes
+    A.t={kind:'t',yaw:A.yaw,pitch:Math.max(PLO+2,Math.min(PHI-2,A.pitch)),r:deg(Math.atan(0.3/WALL)),vy:0,vp:0,turn:now,born:now,s:[]};hud();return}
+  // peek: a pillar somewhere in view, the target slides out from one side of it after a short wait
+  const h=hfov()/2,ang=rnd()*Math.PI*2,m=6+rnd()*(Math.min(h*0.7,32)-6),pos=place(m*Math.cos(ang),m*Math.sin(ang)*0.4);
+  const r=deg(Math.atan(TR/WALL)),pw=deg(Math.atan(0.45/(WALL*0.85))),side=rnd()<.5?-1:1;
+  A.t={kind:'p',py:pos.yaw,yaw:pos.yaw,pitch:pos.pitch,r,pw,side,prog:0,born:now+350+rnd()*650,life:PEEK_LIFE,s:[{t:now,y:A.yaw,p:A.pitch}]};hud();
+}
 function spawn(){
+  if(A.mode==='track'||A.mode==='peek')return spawnPractice();
   // targets come from any direction: up, down, sideways and diagonal. Hipfire: can be off screen. ADS: inside the sight
   const rnd=A.rng||Math.random,h=hfov()/2,sc=A.z?A.fov/A.baseFov:1,ang=rnd()*Math.PI*2,c=Math.cos(ang),sn=Math.sin(ang);
   const now=performance.now(),kind=PLAN[A.trials.length]||'f';let pos,r;
@@ -700,7 +763,8 @@ document.addEventListener('mousemove',e=>{
   if(A.t)A.t.s.push({t:performance.now(),y:A.yaw,p:A.pitch});
 });
 cv.addEventListener('mousedown',e=>{
-  if(e.button!==0||A.state!=='run'||!locked()||!A.t)return;
+  if(e.button!==0||A.state!=='run'||!locked()||!A.t||A.mode==='track')return;
+  if(A.mode==='peek'&&A.t.prog<0.35)return; // still behind cover
   const t=A.t,hit=angDist(A.yaw,A.pitch,t.yaw,t.pitch)<=t.r*1.15;
   const r=analyze(t);r.hit=hit;r.ms=Math.round(performance.now()-t.born);A.trials.push(r);A.flash={hit,until:performance.now()+180};A.t=null;
   const nextM=PLAN[A.trials.length]==='m';
@@ -761,7 +825,20 @@ function verdict(){
 function loop(){
   if(!A.on)return;
   const now=performance.now();
-  if(A.state==='run'&&A.t&&now-A.t.born>TIMEOUT){A.trials.push({valid:false,hit:false,kind:A.t.kind});A.t=null;
+  const dt=A.last?Math.min(0.1,(now-A.last)/1000):0;A.last=now;
+  if(A.state==='run'&&A.t&&A.mode==='track'){
+    const t=A.t,rnd=Math.random;
+    if(now>=t.turn){t.vy=(rnd()<.5?-1:1)*(8+rnd()*22);t.vp=(rnd()-.5)*8;t.turn=now+400+rnd()*800} // change direction like a strafing player
+    t.yaw=wrap(t.yaw+t.vy*dt);t.pitch+=t.vp*dt;if(t.pitch>PHI-2||t.pitch<PLO+2){t.vp=-t.vp;t.pitch=Math.max(PLO+2,Math.min(PHI-2,t.pitch))}
+    t.on=angDist(A.yaw,A.pitch,t.yaw,t.pitch)<=t.r*1.15;A.runT+=dt;if(t.on)A.onT+=dt;
+    if(now-A.hudT>200){A.hudT=now;hud()}
+    if(A.runT>=TRACK_S){A.t=null;document.exitPointerLock();screen('result')}
+  }
+  if(A.state==='run'&&A.t&&A.mode==='peek'){ // slide out, hold, slide back behind cover
+    const t=A.t,e=now-t.born;t.prog=e<0?0:e<PEEK_SLIDE?e/PEEK_SLIDE:e>t.life-PEEK_SLIDE?Math.max(0,(t.life-e)/PEEK_SLIDE):1;
+    t.yaw=wrap(t.py+t.side*(t.pw+t.r*1.2)*t.prog);
+  }
+  if(A.state==='run'&&A.t&&A.mode!=='track'&&now-A.t.born>(A.t.life||TIMEOUT)){A.trials.push({valid:false,hit:false,kind:A.t.kind});A.t=null;
     if(A.trials.length>=TOTAL){document.exitPointerLock();screen('result')}else spawn()}
   draw();requestAnimationFrame(loop);
 }
@@ -796,13 +873,18 @@ function draw(){
       const rr=R/Math.cos(rad(A.t.pitch))*Math.tan(rad(A.t.r)),rx=Math.max(4,fx*rr/p[2]),ry=Math.max(4,fy*rr/p[2]),sh=proj(sx,0.01,sz);
       if(sh&&ty>0.4){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(sh[0],sh[1],rx*0.9,ry*0.25,0,0,Math.PI*2);ctx.fill()}
       const g=ctx.createRadialGradient(p[0]-rx*0.35,p[1]-ry*0.35,Math.min(rx,ry)*0.1,p[0],p[1],Math.max(rx,ry));
-      g.addColorStop(0,'#ff8a7a');g.addColorStop(0.45,'#e8352a');g.addColorStop(1,'#7a140e');
+      const onT=A.mode==='track'&&A.t.on; // tracking: the target lights up while you're on it
+      g.addColorStop(0,onT?'#c8ffd0':'#ff8a7a');g.addColorStop(0.45,onT?'#39c25a':'#e8352a');g.addColorStop(1,onT?'#0e5a22':'#7a140e');
       ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(p[0],p[1],rx,ry,0,0,Math.PI*2);ctx.fill();
     }else{ // off screen: an arrow on the edge pointing the way to turn, up and down included
       let vx=wrap(A.t.yaw-A.yaw)*Math.cos(rad(A.pitch)),vy=-(A.t.pitch-A.pitch);const n=Math.hypot(vx,vy)||1;vx/=n;vy/=n;
       const m=34*d,ex=vw/2-m,ey=vh/2-m,k=Math.min(ex/Math.max(1e-6,Math.abs(vx)),ey/Math.max(1e-6,Math.abs(vy))),ax=cx+vx*k,ay=cy+vy*k,an=Math.atan2(vy,vx);
       ctx.save();ctx.translate(ax,ay);ctx.rotate(an);ctx.fillStyle='#e8352a';ctx.beginPath();ctx.moveTo(14*d,0);ctx.lineTo(-8*d,-14*d);ctx.lineTo(-8*d,14*d);ctx.closePath();ctx.fill();ctx.restore();
     }
+  }
+  if(A.t&&A.mode==='peek'){ // the cover the target peeks from, drawn in front of it
+    const t=A.t,Rp=WALL*0.85,top=Math.max(2.4,EYE+Rp*Math.tan(rad(t.pitch))+0.7),q=[t.py-t.pw,t.py+t.pw].flatMap((a,i)=>{const x=Math.sin(rad(a))*Rp,z=Math.cos(rad(a))*Rp;return i?[proj(x,top,z),proj(x,0,z)]:[proj(x,0,z),proj(x,top,z)]});
+    if(q.every(Boolean)){ctx.fillStyle='#3d4f5f';ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.strokeStyle='#5a7085';ctx.lineWidth=1.5*d;ctx.stroke()}
   }
   if(A.lb){ctx.fillStyle='#000';ctx.fillRect(0,0,L,H);ctx.fillRect(L+vw,0,W-L-vw,H);ctx.fillRect(0,0,W,T);ctx.fillRect(0,T+vh,W,H-T-vh)}
   const fl=A.flash&&performance.now()<A.flash.until,fc=fl?(A.flash.hit?'#9be59b':'#ff8a80'):null;

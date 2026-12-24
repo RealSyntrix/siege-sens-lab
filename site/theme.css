@@ -116,3 +116,7 @@ footer .tipl,.sitefoot .tipl{color:var(--red)!important;font-weight:600}
 .vsel span{font-size:14px;color:var(--mute);margin-right:4px}
 .vsel button{font:inherit;font-size:14px;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
 .vsel button[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+/* practice drills */
+.prac{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pcard{background:var(--panel);border:1px solid var(--line);padding:20px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pcard h3{margin:0}.pcard p{margin:0}.pcard .btn{margin-top:6px}
